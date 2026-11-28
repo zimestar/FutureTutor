@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DailyIframe, { type DailyCall, type DailyParticipant, type DailyParticipantsObject } from "@daily-co/daily-js";
 import {
   ArrowLeft, Camera, CameraOff, CheckCircle2, Clock3, Headphones,
-  LoaderCircle, Maximize2, Mic, MicOff, Minimize2, MonitorUp, PhoneOff,
-  RefreshCw, ScreenShare, ScreenShareOff, Settings, ShieldCheck,
+  LoaderCircle, Maximize2, Mic, MicOff, Minimize2, MonitorUp, NotebookPen, PenLine, PhoneOff,
+  RefreshCw, ScreenShare, ScreenShareOff, Settings, ShieldCheck, Wifi, WifiOff,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getVideoClassroomStateAction, requestVideoJoinCredentialAction, type VideoJoinActionError } from "@/lib/actions/video";
 import { cn } from "@/lib/utils";
@@ -28,6 +28,11 @@ import { ConfirmationDialog, Dialog } from "@/components/ui/Dialog";
 import { Select } from "@/components/ui/Input";
 import { Logo } from "@/components/marketing/Logo";
 import { ParticipantTile, WaitingSlotTile } from "@/components/video/ParticipantTile";
+import { ClassroomWhiteboard } from "@/components/video/ClassroomWhiteboard";
+import { ClassroomNotes } from "@/components/video/ClassroomNotes";
+import { useWhiteboard } from "@/components/video/useWhiteboard";
+
+type NetworkQuality = "good" | "low" | "very-low";
 
 type PermissionState = "checking" | "ready" | "partial" | "denied" | "unsupported";
 type RoleKey = "tutor" | "student";
@@ -75,7 +80,9 @@ export function VideoClassroom(props: VideoClassroomProps) {
   const [left, setLeft] = useState(false);
   const [screenShareError, setScreenShareError] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const [networkQuality, setNetworkQuality] = useState<NetworkQuality>("good");
   const controls = controlsForVideoRole(props.participantRole);
+  const board = useWhiteboard(callRef, props.participantRole, connection === "connected");
   const scheduledEndAt = useMemo(() => new Date(props.scheduledEndAtIso), [props.scheduledEndAtIso]);
 
   const refreshParticipants = useCallback(() => {
@@ -172,6 +179,12 @@ export function VideoClassroom(props: VideoClassroomProps) {
     call.on("available-devices-updated", onAvailableDevicesUpdated);
     call.on("selected-devices-updated", onSelectedDevicesUpdated);
     call.on("nonfatal-error", onNonFatalError);
+    // CLASSROOM-NET — Daily's own network quality estimate, shown in the header.
+    const onNetworkQuality = (event: unknown) => {
+      const threshold = typeof event === "object" && event && "threshold" in event ? String((event as { threshold: unknown }).threshold) : "";
+      if (threshold === "good" || threshold === "low" || threshold === "very-low") setNetworkQuality(threshold);
+    };
+    call.on("network-quality-change", onNetworkQuality);
 
     if (props.participantRole === "OBSERVER") {
       // Observer readiness is the initial state; the provider token, not a
@@ -362,8 +375,19 @@ export function VideoClassroom(props: VideoClassroomProps) {
           </p>
           <p className="truncate text-xs text-white/65">{props.scheduledTime}</p>
         </div>
+        {connection === "connected" && (
+          <div
+            className={cn("ml-auto flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold", networkQuality === "good" ? "bg-mint/20 text-mint" : networkQuality === "low" ? "bg-amber-400/20 text-amber-300" : "bg-red-500/20 text-red-300")}
+            role="status"
+            data-testid="network-quality"
+            title={t(`network.${networkQuality}Hint`)}
+          >
+            {networkQuality === "very-low" ? <WifiOff className="size-4" aria-hidden="true" /> : <Wifi className="size-4" aria-hidden="true" />}
+            <span className="hidden sm:inline">{t(`network.${networkQuality}`)}</span>
+          </div>
+        )}
         {connection !== "prejoin" && (
-          <div className="ml-auto flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs font-bold tabular-nums" aria-label={t("timer.label")}>
+          <div className={cn("flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs font-bold tabular-nums", connection !== "connected" && "ml-auto")} aria-label={t("timer.label")}>
             <Clock3 className="size-4" aria-hidden="true" /> {formatCallDuration(elapsed)}
           </div>
         )}
@@ -390,6 +414,8 @@ export function VideoClassroom(props: VideoClassroomProps) {
         />
       ) : (
         <ConnectedClassroom
+          bookingId={props.bookingId}
+          board={board}
           role={props.participantRole}
           connection={connection}
           isSharing={Boolean(screenSharingParticipant)}
@@ -450,6 +476,7 @@ function PreJoin({
   onVideoDevice: (value: string) => void; onJoin: () => void;
 }) {
   const t = useTranslations("videoClassroom");
+  const locale = useLocale();
   const observer = participantRole === "OBSERVER";
   return (
     <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:py-10" data-testid="video-prejoin">
@@ -498,18 +525,22 @@ function PreJoin({
           {observer ? t("actions.joinObserver") : t("actions.join")}
         </Button>
         {!controls.canPublishAudio && !controls.canPublishVideo && <p className="mt-3 text-center text-xs text-text-muted">{t("observer.controlsNote")}</p>}
+        {!observer && (
+          <a href={`/${locale}/online-classroom/test`} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm font-bold text-blue hover:text-blue-hover">{t("actions.testEquipment")}</a>
+        )}
       </section>
     </div>
   );
 }
 
 function ConnectedClassroom({
-  role, connection, isSharing, localIsSharing, sharerName, screenSharingParticipant,
+  bookingId, board, role, connection, isSharing, localIsSharing, sharerName, screenSharingParticipant,
   tutorParticipant, studentParticipant, localParticipant, tutorName, studentName,
   remoteAudioParticipants, microphoneOn, cameraOn, canPublishAudio, canPublishVideo, canShareScreen,
   joinError, screenShareError, audioDevices, videoDevices, selectedAudio, selectedVideo, devicePermission,
   onMicrophone, onCamera, onToggleShare, onAudioDevice, onVideoDevice, onLeave, onRetry,
 }: {
+  bookingId: string; board: ReturnType<typeof useWhiteboard>;
   role: VideoParticipantRole; connection: VideoConnectionState; isSharing: boolean; localIsSharing: boolean;
   sharerName: string | null; screenSharingParticipant?: DailyParticipant;
   tutorParticipant?: DailyParticipant; studentParticipant?: DailyParticipant; localParticipant?: DailyParticipant;
@@ -528,6 +559,11 @@ function ConnectedClassroom({
   const [fullscreenSupported] = useState(() => typeof document !== "undefined" && Boolean(document.fullscreenEnabled));
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  // CLASSROOM-WB — a screen share takes the stage first; otherwise the
+  // whiteboard does when it is open. Cameras move to the side rail.
+  const boardOnStage = board.open && !isSharing;
+  const railMode = isSharing || boardOnStage;
 
   useEffect(() => {
     function onFullscreenChange() {
@@ -592,11 +628,17 @@ function ConnectedClassroom({
   return (
     <div className="relative flex min-h-[calc(100dvh-4.5rem)] flex-col p-3 sm:p-5">
       <section className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900" aria-label={t("classroom.videoRegion")}>
-        {isSharing ? (
+        {railMode ? (
           <div className="grid h-full grid-rows-[1fr_auto] gap-2 p-2 lg:grid-cols-[1fr_14rem] lg:grid-rows-1 lg:gap-3">
-            <div ref={shareStageRef} className="relative min-h-[14rem] overflow-hidden rounded-xl bg-black">
-              <ScreenShareVideo participant={screenSharingParticipant} sharerLabel={sharerName ? t("classroom.sharingStatus", { name: sharerName }) : null} />
-            </div>
+            {isSharing ? (
+              <div ref={shareStageRef} className="relative min-h-[14rem] overflow-hidden rounded-xl bg-black">
+                <ScreenShareVideo participant={screenSharingParticipant} sharerLabel={sharerName ? t("classroom.sharingStatus", { name: sharerName }) : null} />
+              </div>
+            ) : (
+              <div className="relative min-h-[18rem] overflow-hidden">
+                <ClassroomWhiteboard board={board} canDraw={!observer} canClear={role === "TUTOR"} />
+              </div>
+            )}
             <div className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
               <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-white/15 lg:h-auto lg:w-full lg:flex-1">
                 {renderSlot(studentParticipant, studentName, "student", true)}
@@ -649,6 +691,12 @@ function ConnectedClassroom({
         )}
       </section>
 
+      {notesOpen && (
+        <div className="fixed inset-x-3 bottom-24 top-20 z-30 sm:inset-x-auto sm:right-5 sm:w-96">
+          <ClassroomNotes bookingId={bookingId} onClose={() => setNotesOpen(false)} />
+        </div>
+      )}
+
       {joinError && connection !== "disconnected" && <SafeError error={joinError} inverse />}
       {screenShareError && <p role="alert" className="mt-2 text-center text-xs font-semibold text-white/85">{t("errors.screenShareError")}</p>}
       <nav className="mx-auto mt-3 flex min-h-16 flex-wrap items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/8 px-3 py-2 backdrop-blur sm:mt-4 sm:px-5" aria-label={t("controls.label")}>
@@ -663,6 +711,23 @@ function ConnectedClassroom({
             disabled={shareDisabledByOther}
           />
         )}
+        {!observer && (
+          <span className="relative">
+            <RoundControl
+              icon={PenLine}
+              active={board.open}
+              label={board.open ? t("controls.closeWhiteboard") : t("controls.openWhiteboard")}
+              onClick={() => board.setOpen(!board.open)}
+            />
+            {board.unseen && !board.open && <span className="pointer-events-none absolute -right-0.5 -top-0.5 size-3 rounded-full bg-coral ring-2 ring-navy" aria-hidden="true" />}
+          </span>
+        )}
+        <RoundControl
+          icon={NotebookPen}
+          active={notesOpen}
+          label={notesOpen ? t("controls.closeNotes") : t("controls.openNotes")}
+          onClick={() => setNotesOpen((v) => !v)}
+        />
         {(canPublishAudio || canPublishVideo) && (
           <RoundControl
             icon={Settings}

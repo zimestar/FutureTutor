@@ -1,7 +1,7 @@
 import { CalendarDays, CheckCircle2, Clock3, LayoutDashboard, MapPin, Monitor, Search, UsersRound, Video } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { SessionCheckInPanel } from "@/components/session/SessionCheckInPanel";
 import { SessionGraceCountdown } from "@/components/session/SessionGraceCountdown";
@@ -123,6 +123,7 @@ export default async function SessionPage({ params }: { params: Promise<{ locale
                     <h2 id="video-classroom-title" className="text-lg font-extrabold text-text-primary">{t("video.title")}</h2>
                     <p className="mt-1 text-sm leading-6 text-text-secondary">{t(`video.${videoEntryState}`, { opensAt: dateTime(context.checkInWindowOpensAt) })}</p>
                     {context.viewerRole === "GUARDIAN" && <p className="mt-2 text-xs font-semibold text-text-muted">{t("video.observer")}</p>}
+                    {context.viewerRole !== "GUARDIAN" && <Link href="/online-classroom/test" className="mt-2 inline-flex text-sm font-bold text-blue hover:text-blue-hover">{t("video.testEquipment")}</Link>}
                   </div>
                 </div>
                 {videoEntryState === "ready" && (
