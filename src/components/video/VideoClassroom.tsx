@@ -654,10 +654,10 @@ function ConnectedClassroom({
                the mobile-style "full-bleed + floating corner" pattern that
                human QA found made desktop feel unfinished/off-balance. */}
             <div className="hidden h-full items-center justify-center gap-4 p-4 lg:flex" data-testid="desktop-participant-grid">
-              <div className="aspect-video max-h-full min-w-0 max-w-2xl flex-1 basis-0 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-pop">
+              <div className="aspect-video max-h-full min-w-0 max-w-[56rem] flex-1 basis-0 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-pop">
                 {renderSlot(primary, primaryName, primaryRoleKey, false)}
               </div>
-              <div className="aspect-video max-h-full min-w-0 max-w-2xl flex-1 basis-0 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-pop">
+              <div className="aspect-video max-h-full min-w-0 max-w-[56rem] flex-1 basis-0 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-pop">
                 {renderSlot(secondary, secondaryName, secondaryRoleKey, false)}
               </div>
             </div>
