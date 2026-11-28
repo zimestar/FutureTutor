@@ -59,7 +59,10 @@ export async function startStripeOnboardingAction(formData: FormData): Promise<v
 
   let url: string;
   try {
-    url = await createOnboardingLink(tutorProfile.id, returnUrl, refreshUrl);
+    url = await createOnboardingLink(tutorProfile.id, returnUrl, refreshUrl, {
+      businessUrl: `${baseUrl}/${locale === "fr" ? "fr" : "en"}/tutors/${tutorProfile.slug}`,
+      locale: locale === "fr" ? "fr" : "en",
+    });
   } catch (error) {
     console.error("Failed to create Stripe onboarding link", error);
     redirect(`/${locale}/tutor/payouts?onboarding=error`);

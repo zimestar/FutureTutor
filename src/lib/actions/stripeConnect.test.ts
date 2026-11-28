@@ -137,7 +137,7 @@ describe("startStripeOnboardingAction — Stripe Connect authorization hardening
 
   it("APPROVED Tutor -> reaches the Connect service and redirects to the returned onboarding URL", async () => {
     mocks.auth.mockResolvedValue(sessionFor("TUTOR"));
-    mocks.findUnique.mockResolvedValue({ id: "tutor-profile-1", applicationStatus: "APPROVED" });
+    mocks.findUnique.mockResolvedValue({ id: "tutor-profile-1", slug: "matthew-a", applicationStatus: "APPROVED" });
     mocks.createOnboardingLink.mockResolvedValue("https://connect.stripe.com/setup/fake-link");
 
     await expect(startStripeOnboardingAction(formData("fr"))).rejects.toThrow(
@@ -147,7 +147,9 @@ describe("startStripeOnboardingAction — Stripe Connect authorization hardening
     expect(mocks.createOnboardingLink).toHaveBeenCalledWith(
       "tutor-profile-1",
       "http://localhost:3100/fr/tutor/payouts?onboarding=return",
-      "http://localhost:3100/fr/tutor/payouts?onboarding=refresh"
+      "http://localhost:3100/fr/tutor/payouts?onboarding=refresh",
+      // CONNECT-PREFILL — the tutor's public profile and language reach Stripe.
+      { businessUrl: "http://localhost:3100/fr/tutors/matthew-a", locale: "fr" }
     );
     expect(mocks.redirect).toHaveBeenCalledTimes(1);
   });
@@ -188,7 +190,8 @@ describe("startStripeOnboardingAction — Stripe Connect authorization hardening
     expect(mocks.createOnboardingLink).toHaveBeenCalledWith(
       "tutor-profile-1",
       expect.any(String),
-      expect.any(String)
+      expect.any(String),
+      expect.objectContaining({ locale: expect.any(String) })
     );
   });
 });

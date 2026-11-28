@@ -108,7 +108,18 @@ export function deriveInitialStatusFromV2Account(account: Stripe.V2.Core.Account
  * created account instead of risking a duplicate). The advancing update is
  * a guarded compare-and-swap on the exact epoch just used, so two concurrent
  * requests hitting the same confirmed rejection can't double-advance. */
-export async function ensureConnectAccount(tutorProfileId: string): Promise<string> {
+/** CONNECT-PREFILL — what FutureTutor already knows about the tutor, sent
+ * once at account creation so the Stripe form does not ask for it again. */
+export interface ConnectAccountPrefill {
+  /** Public FutureTutor profile URL, used as the "business website". */
+  businessUrl?: string;
+  locale?: "fr" | "en";
+}
+
+export const CONNECT_PRODUCT_DESCRIPTION =
+  "Private tutoring sessions (online and in person) booked and paid through the FutureTutor marketplace; FutureTutor collects payment from families and transfers the tutor's earnings.";
+
+export async function ensureConnectAccount(tutorProfileId: string, prefill: ConnectAccountPrefill = {}): Promise<string> {
   // BETA-LAUNCHFIX1 — the single authoritative choke point: checked here,
   // not only in startStripeOnboardingAction, so that ANY caller of this
   // function (present or future) is stopped before any Stripe SDK network
@@ -157,6 +168,11 @@ export async function ensureConnectAccount(tutorProfileId: string): Promise<stri
           country: accountCountry,
         },
         defaults: {
+          ...(prefill.locale ? { locales: [prefill.locale === "fr" ? "fr-CA" : "en-CA"] } : {}),
+          profile: {
+            product_description: CONNECT_PRODUCT_DESCRIPTION,
+            ...(prefill.businessUrl ? { business_url: prefill.businessUrl } : {}),
+          },
           responsibilities: {
             fees_collector: "application",
             losses_collector: "application",
@@ -214,8 +230,8 @@ export async function ensureConnectAccount(tutorProfileId: string): Promise<stri
  * §6): still a single-use, redirect-based, Stripe-hosted URL — no embedded
  * ConnectJS component required, preserving the existing tutor-facing UX
  * unchanged. */
-export async function createOnboardingLink(tutorProfileId: string, returnUrl: string, refreshUrl: string): Promise<string> {
-  const accountId = await ensureConnectAccount(tutorProfileId);
+export async function createOnboardingLink(tutorProfileId: string, returnUrl: string, refreshUrl: string, prefill: ConnectAccountPrefill = {}): Promise<string> {
+  const accountId = await ensureConnectAccount(tutorProfileId, prefill);
   const stripe = getStripeClient();
   const link = await stripe.v2.core.accountLinks.create({
     account: accountId,
