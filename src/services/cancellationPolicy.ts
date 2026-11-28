@@ -57,18 +57,25 @@ export function describeCancellationConsequence(input: {
   now: Date;
   amountCents: number;
   currency: string;
+  /** STRIPE-QA — the viewer's language (the preview was English-only). */
+  locale?: string;
 }): string {
+  const fr = input.locale === "fr";
   if (input.isTutorViewer) {
-    return "Cancelling this session issues the customer a full refund.";
+    return fr ? "L'annulation de cette séance rembourse intégralement le client." : "Cancelling this session issues the customer a full refund.";
   }
   if (input.paymentStatus === "PENDING" || input.paymentStatus === "REQUIRES_ACTION" || input.paymentStatus === "AUTHORIZED") {
-    return "Cancel now — no charge was ever completed; any pending hold will be released.";
+    return fr
+      ? "Annuler maintenant — aucun paiement n'a été finalisé; toute autorisation en attente sera libérée."
+      : "Cancel now — no charge was ever completed; any pending hold will be released.";
   }
   const { tier, refundCents } = calculateCancellationRefund(input.sessionStartAt, input.now, input.amountCents);
-  const amount = `${(refundCents / 100).toFixed(2)} ${input.currency}`;
-  if (tier === "FULL_REFUND") return `Cancel now — Full refund: ${amount}`;
-  if (tier === "PARTIAL_REFUND") return `Cancel now — 50% refund: ${amount}`;
-  return "Cancel now — No refund under the cancellation policy";
+  const amount = fr
+    ? `${(refundCents / 100).toFixed(2).replace(".", ",")} $ ${input.currency === "CAD" ? "CA" : input.currency}`
+    : `${(refundCents / 100).toFixed(2)} ${input.currency}`;
+  if (tier === "FULL_REFUND") return fr ? `Annuler maintenant — remboursement intégral : ${amount}` : `Cancel now — Full refund: ${amount}`;
+  if (tier === "PARTIAL_REFUND") return fr ? `Annuler maintenant — remboursement de 50 % : ${amount}` : `Cancel now — 50% refund: ${amount}`;
+  return fr ? "Annuler maintenant — aucun remboursement selon la politique d'annulation" : "Cancel now — No refund under the cancellation policy";
 }
 
 const CANCELLABLE_STATUSES = ["DRAFT", "PENDING_PAYMENT", "CONFIRMED"] as const;

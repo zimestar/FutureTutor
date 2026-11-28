@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { useLocale } from "next-intl";
 import { runStripePaymentConfirmation } from "./stripePaymentConfirmation";
 
 // Module-level cache — loadStripe should only ever be called once per
@@ -106,8 +107,10 @@ export function StripePaymentForm({
   pendingLabel: string;
   errorMessage: string;
 }) {
+  // STRIPE-QA — the card form follows the page language (was always English).
+  const locale = useLocale();
   return (
-    <Elements stripe={getStripePromise(publishableKey)} options={{ clientSecret, appearance: STRIPE_APPEARANCE }}>
+    <Elements stripe={getStripePromise(publishableKey)} options={{ clientSecret, appearance: STRIPE_APPEARANCE, locale: locale === "fr" ? "fr-CA" : "en-CA" }}>
       <InnerForm onAuthorized={onAuthorized} submitLabel={submitLabel} pendingLabel={pendingLabel} errorMessage={errorMessage} />
     </Elements>
   );

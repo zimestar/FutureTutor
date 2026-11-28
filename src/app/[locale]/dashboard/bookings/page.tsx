@@ -174,6 +174,7 @@ export default async function StudentBookingsPage({
                             label={t("cancelCta")}
                             cancellingLabel={t("cancelling")}
                             consequencePreview={describeCancellationConsequence({
+                              locale,
                               isTutorViewer: false,
                               paymentStatus: booking.payment?.status === "CAPTURED" ? "CAPTURED" : null,
                               sessionStartAt: booking.startAt,
