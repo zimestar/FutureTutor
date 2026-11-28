@@ -3652,7 +3652,8 @@
         "line": "Ligne",
         "rect": "Rectangle",
         "ellipse": "Cercle",
-        "eraser": "Gomme"
+        "eraser": "Gomme",
+        "text": "Texte et maths"
       },
       "color": "Couleur {color}",
       "size": "Épaisseur {size}",
@@ -3660,7 +3661,11 @@
       "clear": "Tout effacer (pour tous)",
       "download": "Télécharger le tableau (image)",
       "canvas": "Tableau blanc partagé : dessinez avec la souris, le doigt ou un stylet",
-      "canvasReadOnly": "Tableau blanc partagé (lecture seule)"
+      "canvasReadOnly": "Tableau blanc partagé (lecture seule)",
+      "mathToolbar": "Symboles mathématiques",
+      "textHint": "Touchez le tableau pour écrire.",
+      "mathHint": "Symboles :",
+      "textPlaceholder": "Écrivez puis Entrée (ex. : f(x) = 3x^2 + 1, sqrt(9), x_1, >=)"
     },
     "notes": {
       "title": "Mes notes",

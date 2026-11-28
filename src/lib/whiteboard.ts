@@ -11,7 +11,7 @@
 export const WHITEBOARD_ASPECT = 16 / 9;
 export const WHITEBOARD_COLORS = ["#0f172a", "#2563eb", "#dc2626", "#16a34a", "#f59e0b", "#8b5cf6"] as const;
 export const WHITEBOARD_SIZES = [2, 5, 10] as const;
-export type WhiteboardTool = "pen" | "highlighter" | "line" | "rect" | "ellipse" | "eraser";
+export type WhiteboardTool = "pen" | "highlighter" | "line" | "rect" | "ellipse" | "eraser" | "text";
 
 export interface Stroke {
   id: string;
@@ -20,7 +20,11 @@ export interface Stroke {
   size: number;
   /** Flat list [x0, y0, x1, y1, …], normalized 0..1, 3 decimals. */
   points: number[];
+  /** Text tool only: the typed text (math shorthand already converted). */
+  text?: string;
 }
+
+export const MAX_TEXT_CHARS = 200;
 
 /** Messages sent through Daily's app-message channel. `wb` marks ours. */
 export type WhiteboardMessage =
@@ -46,7 +50,7 @@ export function isWhiteboardMessage(data: unknown): data is WhiteboardMessage {
   return typeof kind === "string" && ["begin", "points", "shape", "remove", "clear", "show", "sync-request", "sync"].includes(kind);
 }
 
-const TOOLS: readonly WhiteboardTool[] = ["pen", "highlighter", "line", "rect", "ellipse", "eraser"];
+const TOOLS: readonly WhiteboardTool[] = ["pen", "highlighter", "line", "rect", "ellipse", "eraser", "text"];
 
 /** Validate a stroke received from another participant (never trust the wire). */
 export function sanitizeStroke(raw: unknown): Stroke | null {
@@ -57,6 +61,10 @@ export function sanitizeStroke(raw: unknown): Stroke | null {
   if (typeof s.color !== "string" || !/^#[0-9a-f]{6}$/i.test(s.color)) return null;
   if (typeof s.size !== "number" || s.size < 1 || s.size > 40) return null;
   if (!Array.isArray(s.points) || s.points.length > 20000 || s.points.some((p) => typeof p !== "number" || !Number.isFinite(p))) return null;
+  if (s.tool === "text") {
+    if (typeof s.text !== "string" || !s.text.trim() || s.text.length > MAX_TEXT_CHARS) return null;
+    return { id: s.id, tool: "text", color: s.color, size: s.size, points: s.points.slice(0, 2).map(round3), text: s.text };
+  }
   return { id: s.id, tool: s.tool as WhiteboardTool, color: s.color, size: s.size, points: s.points.map(round3) };
 }
 
@@ -111,4 +119,36 @@ export function chunkSync(strokes: Stroke[], on: boolean): WhiteboardMessage[] {
 /** Shapes keep only their two corner points. */
 export function isShape(tool: WhiteboardTool): boolean {
   return tool === "line" || tool === "rect" || tool === "ellipse";
+}
+
+/** Font size (px on a 1000px-wide board) for the text tool's three sizes. */
+export function textFontPx(size: number): number {
+  return 14 + size * 3;
+}
+
+/** Math symbols offered in one click under the text tool. */
+export const MATH_SYMBOLS = ["²", "³", "ⁿ", "√", "π", "≤", "≥", "≠", "±", "×", "÷", "∞", "θ", "°", "∫", "Σ", "→", "½"] as const;
+
+const SUPERSCRIPT: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺", "-": "⁻", "n": "ⁿ", "x": "ˣ", "(": "⁽", ")": "⁾" };
+const SUBSCRIPT: Record<string, string> = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+
+/**
+ * Turn typed math shorthand into readable symbols:
+ * x^2 → x², x^-1 → x⁻¹, x_1 → x₁, sqrt( → √(, >= → ≥, <= → ≤, != → ≠,
+ * +- → ±, pi → π, theta → θ, infinity/inf → ∞, -> → →.
+ */
+export function toMathText(input: string): string {
+  return input
+    .replace(/\^\{([0-9+\-nx()]+)\}/g, (_, g: string) => [...g].map((c) => SUPERSCRIPT[c] ?? c).join(""))
+    .replace(/\^([0-9+\-nx()]+)/g, (_, g: string) => [...g].map((c) => SUPERSCRIPT[c] ?? c).join(""))
+    .replace(/_([0-9]+)/g, (_, g: string) => [...g].map((c) => SUBSCRIPT[c] ?? c).join(""))
+    .replace(/sqrt\s*\(/gi, "√(")
+    .replace(/>=/g, "≥")
+    .replace(/<=/g, "≤")
+    .replace(/!=/g, "≠")
+    .replace(/\+-/g, "±")
+    .replace(/->/g, "→")
+    .replace(/\bpi\b/gi, "π")
+    .replace(/\btheta\b/gi, "θ")
+    .replace(/\b(infinity|inf)\b/gi, "∞");
 }

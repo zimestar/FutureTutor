@@ -3652,7 +3652,8 @@
         "line": "Line",
         "rect": "Rectangle",
         "ellipse": "Circle",
-        "eraser": "Eraser"
+        "eraser": "Eraser",
+        "text": "Text and math"
       },
       "color": "Colour {color}",
       "size": "Thickness {size}",
@@ -3660,7 +3661,11 @@
       "clear": "Clear the board (for everyone)",
       "download": "Download the board (image)",
       "canvas": "Shared whiteboard: draw with a mouse, finger or stylus",
-      "canvasReadOnly": "Shared whiteboard (view only)"
+      "canvasReadOnly": "Shared whiteboard (view only)",
+      "mathToolbar": "Math symbols",
+      "textHint": "Tap the board to write.",
+      "mathHint": "Symbols:",
+      "textPlaceholder": "Type, then Enter (e.g. f(x) = 3x^2 + 1, sqrt(9), x_1, >=)"
     },
     "notes": {
       "title": "My notes",

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyMessage, chunkSync, isWhiteboardMessage, MAX_MESSAGE_CHARS, sanitizeStroke, type Stroke } from "@/lib/whiteboard";
+import { applyMessage, chunkSync, isWhiteboardMessage, MAX_MESSAGE_CHARS, sanitizeStroke, toMathText, type Stroke } from "@/lib/whiteboard";
 
 const stroke = (id: string, n = 4): Stroke => ({ id, tool: "pen", color: "#2563eb", size: 5, points: Array.from({ length: n }, (_, i) => (i % 10) / 10) });
 
@@ -47,5 +47,15 @@ describe("CLASSROOM-WB — shared whiteboard sync", () => {
     expect(notes).not.toContain("sendAppMessage");
     const classroom = readFileSync("src/components/video/VideoClassroom.tsx", "utf8");
     expect(classroom).not.toMatch(/chat/i);
+  });
+
+  it("syncs typed text and converts math shorthand", () => {
+    const text = { id: "t-1", tool: "text" as const, color: "#dc2626", size: 5, points: [0.2, 0.3], text: toMathText("f(x) = 3x^2 - 2x + 1") };
+    expect(text.text).toBe("f(x) = 3x² - 2x + 1");
+    expect(applyMessage([], { wb: "begin", stroke: text })[0]).toMatchObject({ tool: "text", text: "f(x) = 3x² - 2x + 1" });
+    expect(sanitizeStroke({ ...text, text: "" })).toBeNull();
+    expect(sanitizeStroke({ ...text, text: "x".repeat(201) })).toBeNull();
+    expect(toMathText("sqrt(16) >= x_1 != pi, x^{n+1}, a +- b -> inf")).toBe("√(16) ≥ x₁ ≠ π, xⁿ⁺¹, a ± b → ∞");
+    expect(toMathText("pizza")).toBe("pizza");
   });
 });

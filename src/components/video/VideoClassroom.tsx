@@ -488,9 +488,8 @@ function PreJoin({
             <p className="mt-2 max-w-md text-sm leading-6 text-white/70">{t("observer.description")}</p>
           </div>
         ) : (
-          <ParticipantTile participant={localParticipant} cameraOn={cameraOn} name={participantName} muted local cameraOffLabel={t("prejoin.previewUnavailable")} />
+          <ParticipantTile participant={localParticipant} cameraOn={cameraOn} name={`${t("prejoin.you")} · ${participantName}`} muted local cameraOffLabel={t("prejoin.previewUnavailable")} />
         )}
-        {!observer && <div className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold backdrop-blur">{t("prejoin.you")}</div>}
       </section>
 
       <section className="rounded-2xl bg-white p-5 text-navy shadow-pop sm:p-7">
@@ -626,7 +625,7 @@ function ConnectedClassroom({
       : t("controls.startShare");
 
   return (
-    <div className="relative flex min-h-[calc(100dvh-4.5rem)] flex-col p-3 sm:p-5">
+    <div className="relative flex h-[calc(100dvh-4.5rem)] min-h-[30rem] flex-col p-3 sm:p-5">
       <section className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900" aria-label={t("classroom.videoRegion")}>
         {railMode ? (
           <div className="grid h-full grid-rows-[1fr_auto] gap-2 p-2 lg:grid-cols-[1fr_14rem] lg:grid-rows-1 lg:gap-3">

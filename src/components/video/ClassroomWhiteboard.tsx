@@ -1,21 +1,31 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Circle, Download, Eraser, Highlighter, Minus, Pencil, Square, Trash2, Undo2 } from "lucide-react";
+import { Circle, Download, Eraser, Highlighter, Minus, Pencil, Square, Trash2, Type, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { isShape, round3, WHITEBOARD_ASPECT, WHITEBOARD_COLORS, WHITEBOARD_SIZES, type Stroke, type WhiteboardTool } from "@/lib/whiteboard";
+import { isShape, MATH_SYMBOLS, MAX_TEXT_CHARS, round3, textFontPx, toMathText, WHITEBOARD_ASPECT, WHITEBOARD_COLORS, WHITEBOARD_SIZES, type Stroke, type WhiteboardTool } from "@/lib/whiteboard";
 import type { useWhiteboard } from "@/components/video/useWhiteboard";
 
 type Board = ReturnType<typeof useWhiteboard>;
 
-const TOOL_ICONS: Record<WhiteboardTool, typeof Pencil> = { pen: Pencil, highlighter: Highlighter, line: Minus, rect: Square, ellipse: Circle, eraser: Eraser };
-const TOOL_ORDER: WhiteboardTool[] = ["pen", "highlighter", "line", "rect", "ellipse", "eraser"];
+const TOOL_ICONS: Record<WhiteboardTool, typeof Pencil> = { pen: Pencil, highlighter: Highlighter, text: Type, line: Minus, rect: Square, ellipse: Circle, eraser: Eraser };
+const TOOL_ORDER: WhiteboardTool[] = ["pen", "highlighter", "text", "line", "rect", "ellipse", "eraser"];
 
 function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, w: number, h: number) {
   const p = stroke.points;
   if (p.length < 2) return;
   const scale = w / 1000; // sizes are expressed for a 1000px-wide board
+  if (stroke.tool === "text") {
+    if (!stroke.text) return;
+    ctx.save();
+    ctx.fillStyle = stroke.color;
+    ctx.textBaseline = "top";
+    ctx.font = `600 ${Math.max(8, textFontPx(stroke.size) * scale)}px "Cambria Math", "STIX Two Math", "Segoe UI", system-ui, sans-serif`;
+    ctx.fillText(stroke.text, p[0] * w, p[1] * h);
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -48,6 +58,24 @@ export function ClassroomWhiteboard({ board, canDraw, canClear }: { board: Board
   const [color, setColor] = useState<string>(WHITEBOARD_COLORS[0]);
   const [width, setWidth] = useState<number>(WHITEBOARD_SIZES[1]);
   const active = useRef<{ id: string; buffer: number[]; last: number; start: [number, number] } | null>(null);
+  const [draft, setDraft] = useState<{ x: number; y: number; value: string } | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  function commitDraft() {
+    if (draft && draft.value.trim()) {
+      board.begin({ tool: "text", color, size: width, points: [draft.x, draft.y], text: toMathText(draft.value.trim()).slice(0, MAX_TEXT_CHARS) });
+    }
+    setDraft(null);
+  }
+
+  function insertSymbol(symbol: string) {
+    if (!draft) return;
+    const input = inputRef.current;
+    const at = input?.selectionStart ?? draft.value.length;
+    const value = (draft.value.slice(0, at) + symbol + draft.value.slice(at)).slice(0, MAX_TEXT_CHARS);
+    setDraft({ ...draft, value });
+    requestAnimationFrame(() => { input?.focus(); input?.setSelectionRange(at + symbol.length, at + symbol.length); });
+  }
 
   // Fit the 16:9 board inside the stage.
   useEffect(() => {
@@ -86,17 +114,23 @@ export function ClassroomWhiteboard({ board, canDraw, canClear }: { board: Board
 
   function onDown(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (!canDraw) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
     const [x, y] = point(event);
+    if (tool === "text") {
+      if (draft?.value.trim()) commitDraft();
+      setDraft({ x, y, value: "" });
+      requestAnimationFrame(() => inputRef.current?.focus());
+      return;
+    }
+    event.currentTarget.setPointerCapture(event.pointerId);
     const id = board.begin({ tool, color, size: width, points: isShape(tool) ? [x, y, x, y] : [x, y] });
-    active.current = { id, buffer: [], last: Date.now(), start: [x, y] };
+    active.current = { id, buffer: [], last: event.timeStamp, start: [x, y] };
   }
 
   function onMove(event: ReactPointerEvent<HTMLCanvasElement>) {
     const current = active.current;
     if (!current) return;
     const [x, y] = point(event);
-    const now = Date.now();
+    const now = event.timeStamp;
     const broadcast = now - current.last > 40;
     if (isShape(tool)) {
       board.setShape(current.id, [...current.start, x, y], broadcast);
@@ -169,7 +203,33 @@ export function ClassroomWhiteboard({ board, canDraw, canClear }: { board: Board
           </span>
         </div>
       )}
+      {canDraw && tool === "text" && (
+        <div className="flex flex-wrap items-center gap-1 rounded-xl bg-white/10 p-1.5" role="toolbar" aria-label={t("mathToolbar")}>
+          <span className="px-1.5 text-xs font-bold text-white/70">{draft ? t("mathHint") : t("textHint")}</span>
+          {MATH_SYMBOLS.map((symbol) => (
+            <button key={symbol} type="button" disabled={!draft} onMouseDown={(e) => e.preventDefault()} onClick={() => insertSymbol(symbol)}
+              className="flex h-8 min-w-8 items-center justify-center rounded-lg bg-white/10 px-1.5 text-base font-semibold text-white hover:bg-white/20 disabled:opacity-40">
+              {symbol}
+            </button>
+          ))}
+        </div>
+      )}
       <div ref={stageRef} className="flex min-h-[14rem] flex-1 items-center justify-center overflow-hidden rounded-xl bg-neutral-800">
+        <div className="relative" style={{ width: size.w, height: size.h }}>
+        {draft && (
+          <input
+            ref={inputRef}
+            value={draft.value}
+            maxLength={MAX_TEXT_CHARS}
+            onChange={(e) => setDraft({ ...draft, value: e.target.value })}
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); commitDraft(); } if (e.key === "Escape") setDraft(null); }}
+            onBlur={commitDraft}
+            placeholder={t("textPlaceholder")}
+            aria-label={t("textPlaceholder")}
+            className="absolute z-10 min-w-40 rounded border-2 border-dashed border-blue bg-white/90 px-1 py-0.5 font-semibold outline-none"
+            style={{ left: draft.x * size.w, top: draft.y * size.h, color, fontSize: Math.max(12, textFontPx(width) * (size.w / 1000)), maxWidth: size.w - draft.x * size.w }}
+          />
+        )}
         <canvas
           ref={canvasRef}
           style={{ width: size.w, height: size.h }}
@@ -181,6 +241,7 @@ export function ClassroomWhiteboard({ board, canDraw, canClear }: { board: Board
           aria-label={canDraw ? t("canvas") : t("canvasReadOnly")}
           role="img"
         />
+        </div>
       </div>
     </div>
   );
