@@ -3430,6 +3430,80 @@
       "save": "Save Changes"
     }
   },
+  "equipmentCheck": {
+    "metaTitle": "Test my equipment for the online classroom | FutureTutor",
+    "metaDescription": "Check your camera, microphone, speakers and connection before your online tutoring session.",
+    "breadcrumb": "Test my equipment",
+    "eyebrow": "Online classroom",
+    "title": "Test my equipment",
+    "description": "In one minute, make sure everything works before the session. Nothing is recorded or sent: the test runs entirely in your browser.",
+    "permissions": {
+      "denied": "Camera and microphone access is blocked. Click the lock icon in the address bar, allow camera and microphone, then try again."
+    },
+    "camera": {
+      "title": "Camera",
+      "waiting": "Allow camera access in your browser's prompt…",
+      "none": "No camera detected.",
+      "mirror": "Preview (mirrored)",
+      "pending": "Checking…",
+      "ok": "Your camera works.",
+      "warn": "The camera is not responding well.",
+      "fail": "Camera unavailable or blocked."
+    },
+    "microphone": {
+      "title": "Microphone",
+      "speak": "Speak normally: the bar should move.",
+      "level": "Microphone level",
+      "heard": "Your voice comes through clearly.",
+      "pending": "Checking…",
+      "ok": "Your microphone picks up your voice.",
+      "warn": "Microphone found: speak to test it.",
+      "fail": "Microphone unavailable or blocked."
+    },
+    "speakers": {
+      "title": "Speakers or headphones",
+      "instructions": "Click “Play a sound”. Can you hear it?",
+      "play": "Play a sound",
+      "yes": "Yes, I hear it",
+      "no": "No",
+      "pending": "Play the sound, then confirm.",
+      "ok": "You can hear sound.",
+      "warn": "To be confirmed.",
+      "fail": "Check the volume and audio output, or plug in headphones."
+    },
+    "network": {
+      "title": "Connection",
+      "latency": "{ms} ms delay",
+      "pending": "Measuring…",
+      "ok": "Fast, stable connection.",
+      "warn": "Connection works but is slow: close other tabs or downloads.",
+      "fail": "Connection too slow or down. Move closer to your router or use a cable."
+    },
+    "browser": {
+      "title": "Browser",
+      "pending": "Checking…",
+      "ok": "Your browser is supported.",
+      "warn": "Browser partly supported.",
+      "fail": "Browser not supported: use the latest Chrome, Edge, Firefox or Safari."
+    },
+    "devices": {
+      "camera": "Camera",
+      "microphone": "Microphone"
+    },
+    "status": {
+      "pending": "In progress",
+      "ok": "OK",
+      "warn": "Check",
+      "fail": "Problem"
+    },
+    "summary": {
+      "ready": "All set!",
+      "readyText": "Your equipment is ready for the online classroom.",
+      "checking": "Checking your equipment",
+      "checkingText": "Follow the hints. For speakers, play the sound and confirm."
+    },
+    "retry": "Run the test again"
+  },
   "videoClassroom": {
     "eyebrow": "FutureTutor classroom",
     "prejoin": {
@@ -3442,7 +3516,8 @@
       "back": "Back to session",
       "join": "Join classroom",
       "joinObserver": "Join as observer",
-      "retry": "Try again"
+      "retry": "Try again",
+      "testEquipment": "Test my equipment"
     },
     "devices": {
       "microphone": "Microphone",
@@ -3473,7 +3548,11 @@
       "fullscreen": "Fullscreen",
       "exitFullscreen": "Exit fullscreen",
       "settings": "Settings",
-      "leave": "Leave"
+      "leave": "Leave",
+      "openWhiteboard": "Open the whiteboard",
+      "closeWhiteboard": "Close the whiteboard",
+      "openNotes": "Open my notes",
+      "closeNotes": "Close my notes"
     },
     "settings": {
       "title": "Audio & video",
@@ -3556,6 +3635,41 @@
       "description": "You can review the session details or return while access remains open.",
       "authorityNote": "Leaving the call does not decide the official session outcome.",
       "return": "Return to session details"
+    },
+    "network": {
+      "good": "Good connection",
+      "low": "Weak connection",
+      "very-low": "Very weak connection",
+      "goodHint": "Your connection is stable.",
+      "lowHint": "Video may stutter. Close other tabs or move closer to your router.",
+      "very-lowHint": "Very unstable connection. Try turning your camera off to keep audio."
+    },
+    "whiteboard": {
+      "toolbar": "Whiteboard tools",
+      "tools": {
+        "pen": "Pen",
+        "highlighter": "Highlighter",
+        "line": "Line",
+        "rect": "Rectangle",
+        "ellipse": "Circle",
+        "eraser": "Eraser"
+      },
+      "color": "Colour {color}",
+      "size": "Thickness {size}",
+      "undo": "Undo my last stroke",
+      "clear": "Clear the board (for everyone)",
+      "download": "Download the board (image)",
+      "canvas": "Shared whiteboard: draw with a mouse, finger or stylus",
+      "canvasReadOnly": "Shared whiteboard (view only)"
+    },
+    "notes": {
+      "title": "My notes",
+      "close": "Close notes",
+      "privacy": "Private: saved only on this device, never shared.",
+      "placeholder": "Key points, homework, questions for next time…",
+      "saved": "Saved on this device",
+      "saving": "Saving…",
+      "download": "Download"
     }
   },
   "sessionExperience": {
@@ -3570,7 +3684,8 @@
       "ended": "The classroom access window has ended.",
       "unavailable": "Video is not available for this session.",
       "observer": "You will join in observer mode with camera and microphone disabled.",
-      "action": "Open classroom"
+      "action": "Open classroom",
+      "testEquipment": "Test my equipment before the session"
     },
     "bookingNoShow": "Session did not start",
     "bookingCompleted": "Session completed",
@@ -4628,7 +4743,7 @@
     "hero": {
       "eyebrow": "FutureTutor library",
       "title": "Your child's curriculum, chapter by chapter",
-      "description": "Choose the province, grade and subject: see what is taught this year, with clear sheets to support your child at home.",
+      "description": "Choose the province, grade and subject: Grades 1 to 12 in math, science, French, English and social studies, with clear sheets to support your child at home.",
       "primary": "Start with Alberta",
       "secondary": "Find a tutor"
     },
@@ -4659,10 +4774,15 @@
     },
     "province": {
       "eyebrow": "Step 2",
-      "title": "Choose the course",
+      "title": "Choose the grade and subject",
       "chapters": "{count, plural, one {# chapter} other {# chapters}}",
       "sheets": "{count, plural, =0 {Sheets in preparation} one {# sheet available} other {# sheets available}}",
-      "official": "See the official programs"
+      "official": "See the official programs",
+      "gradeNav": "Jump to grade",
+      "elementary": "Elementary",
+      "junior": "Junior high",
+      "senior": "Senior high",
+      "summary": "{courses} courses · {sheets} sheets"
     },
     "course": {
       "officialTitle": "Official program",
@@ -4700,6 +4820,16 @@
       "title": "Curriculum library",
       "text": "Province, grade, subject: find this year's chapters and sheets to help your child.",
       "cta": "Open the library"
+    },
+    "subjects": {
+      "math": "Mathematics",
+      "science": "Science",
+      "biology": "Biology",
+      "chemistry": "Chemistry",
+      "physics": "Physics",
+      "english": "English Language Arts",
+      "french": "French",
+      "social": "Social Studies"
     }
   },
   "assistant": {

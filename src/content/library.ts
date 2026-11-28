@@ -13,6 +13,7 @@
  */
 
 import { divisibilitySheet, decimalOperationsSheet, percentsSheet, fractionsDecimalsSheet, fractionsAddSubtractSheet, compareOrderSheet, linearRelationsSheet, expressionsSheet, circlesSheet, areaSheet, constructionsSheet, cartesianPlaneSheet, transformationsSheet, centralTendencySheet, circleGraphsSheet, probabilitySheet } from "@/content/librarySheetsMath7";
+import { albertaExtraCourses } from "@/content/alberta";
 import { measurementUnitsSheet, surfaceAreaVolumeSheet, trigonometrySheet, factorsRootsSheet, irrationalNumbersSheet, exponentsSheet, polynomialMultiplicationSheet, factoringSheet, relationsFunctionsSheet, slopeSheet, linearRelations10cSheet } from "@/content/librarySheetsMath10c";
 
 export interface L {
@@ -55,9 +56,21 @@ export interface LibraryStrand {
   chapters: LibraryChapter[];
 }
 
+/** LIBRARY-3 — school subjects covered by the library. */
+export type LibrarySubject = "math" | "science" | "biology" | "chemistry" | "physics" | "english" | "french" | "social";
+
+export const librarySubjects: readonly LibrarySubject[] = ["math", "science", "biology", "chemistry", "physics", "english", "french", "social"];
+
+/** Tutor search subject for a library subject (social studies has none). */
+export function tutorSubjectFor(subject: LibrarySubject): string | null {
+  return subject === "social" ? null : subject;
+}
+
 export interface LibraryCourse {
   slug: string;
-  subject: "math";
+  subject: LibrarySubject;
+  /** School grade, 1 to 12. */
+  grade: number;
   title: L;
   level: L;
   /** Official program name and status, as published by the province. */
@@ -285,6 +298,7 @@ const ch = (slug: string, fr: string, en: string, goalFr: string, goalEn: string
 const albertaMath7: LibraryCourse = {
   slug: "math-7",
   subject: "math",
+  grade: 7,
   title: { fr: "Mathématiques 7e année", en: "Grade 7 Mathematics" },
   level: { fr: "7e année", en: "Grade 7" },
   officialName: { fr: "Mathematics (7–9), Grade 7", en: "Mathematics (7–9), Grade 7" },
@@ -338,6 +352,7 @@ const albertaMath7: LibraryCourse = {
 const albertaMath10C: LibraryCourse = {
   slug: "math-10c",
   subject: "math",
+  grade: 10,
   title: { fr: "Mathématiques 10C", en: "Mathematics 10C" },
   level: { fr: "10e année (secondaire 2e cycle)", en: "Grade 10 (senior high)" },
   officialName: { fr: "Mathematics 10C (MAT1791)", en: "Mathematics 10C (MAT1791)" },
@@ -377,13 +392,18 @@ const albertaMath10C: LibraryCourse = {
   ],
 };
 
+/** Grade first, then the order of `librarySubjects`, then slug (20-1 before 30-1). */
+function sortCourses(courses: LibraryCourse[]): LibraryCourse[] {
+  return [...courses].sort((a, b) => a.grade - b.grade || librarySubjects.indexOf(a.subject) - librarySubjects.indexOf(b.subject) || a.slug.localeCompare(b.slug));
+}
+
 export const libraryProvinces: readonly LibraryProvince[] = [
   {
     slug: "alberta",
     name: { fr: "Alberta", en: "Alberta" },
     available: true,
     officialHomeUrl: "https://curriculum.learnalberta.ca/curriculum/en/area/MAT",
-    courses: [albertaMath7, albertaMath10C],
+    courses: sortCourses([albertaMath7, albertaMath10C, ...albertaExtraCourses]),
   },
   { slug: "british-columbia", name: { fr: "Colombie-Britannique", en: "British Columbia" }, available: false, courses: [] },
   { slug: "ontario", name: { fr: "Ontario", en: "Ontario" }, available: false, courses: [] },

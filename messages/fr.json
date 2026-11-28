@@ -3430,6 +3430,80 @@
       "save": "Enregistrer les modifications"
     }
   },
+  "equipmentCheck": {
+    "metaTitle": "Tester mon équipement pour la classe en ligne | FutureTutor",
+    "metaDescription": "Vérifiez votre caméra, votre micro, vos haut-parleurs et votre connexion avant votre séance de tutorat en ligne.",
+    "breadcrumb": "Tester mon équipement",
+    "eyebrow": "Classe en ligne",
+    "title": "Tester mon équipement",
+    "description": "En une minute, vérifiez que tout fonctionne avant la séance. Rien n'est enregistré ni envoyé : le test se fait entièrement dans votre navigateur.",
+    "permissions": {
+      "denied": "L'accès à la caméra et au micro est bloqué. Cliquez sur l'icône de cadenas dans la barre d'adresse, autorisez la caméra et le micro, puis réessayez."
+    },
+    "camera": {
+      "title": "Caméra",
+      "waiting": "Autorisez l'accès à la caméra dans la fenêtre de votre navigateur…",
+      "none": "Aucune caméra détectée.",
+      "mirror": "Aperçu (effet miroir)",
+      "pending": "Vérification…",
+      "ok": "Votre caméra fonctionne.",
+      "warn": "La caméra répond mal.",
+      "fail": "Caméra indisponible ou bloquée."
+    },
+    "microphone": {
+      "title": "Micro",
+      "speak": "Parlez à voix normale : la barre doit bouger.",
+      "level": "Niveau du micro",
+      "heard": "Votre voix est bien captée.",
+      "pending": "Vérification…",
+      "ok": "Votre micro capte bien votre voix.",
+      "warn": "Micro détecté : parlez pour le tester.",
+      "fail": "Micro indisponible ou bloqué."
+    },
+    "speakers": {
+      "title": "Haut-parleurs ou écouteurs",
+      "instructions": "Cliquez sur « Jouer un son ». L'entendez-vous?",
+      "play": "Jouer un son",
+      "yes": "Oui, je l'entends",
+      "no": "Non",
+      "pending": "Jouez le son puis confirmez.",
+      "ok": "Vous entendez bien le son.",
+      "warn": "À confirmer.",
+      "fail": "Vérifiez le volume, la sortie audio ou branchez des écouteurs."
+    },
+    "network": {
+      "title": "Connexion",
+      "latency": "délai {ms} ms",
+      "pending": "Mesure en cours…",
+      "ok": "Connexion rapide et stable.",
+      "warn": "Connexion correcte mais lente : fermez les autres onglets ou téléchargements.",
+      "fail": "Connexion trop lente ou coupée. Rapprochez-vous du routeur ou utilisez un câble."
+    },
+    "browser": {
+      "title": "Navigateur",
+      "pending": "Vérification…",
+      "ok": "Votre navigateur est compatible.",
+      "warn": "Navigateur partiellement compatible.",
+      "fail": "Navigateur non compatible : utilisez la dernière version de Chrome, Edge, Firefox ou Safari."
+    },
+    "devices": {
+      "camera": "Caméra",
+      "microphone": "Micro"
+    },
+    "status": {
+      "pending": "En cours",
+      "ok": "OK",
+      "warn": "À vérifier",
+      "fail": "Problème"
+    },
+    "summary": {
+      "ready": "Tout est prêt!",
+      "readyText": "Votre équipement est prêt pour la classe en ligne.",
+      "checking": "Vérification de votre équipement",
+      "checkingText": "Suivez les indications. Pour les haut-parleurs, jouez le son puis confirmez."
+    },
+    "retry": "Relancer le test"
+  },
   "videoClassroom": {
     "eyebrow": "Classe FutureTutor",
     "prejoin": {
@@ -3442,7 +3516,8 @@
       "back": "Retour à la séance",
       "join": "Rejoindre la classe",
       "joinObserver": "Rejoindre comme observateur",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "testEquipment": "Tester mon équipement"
     },
     "devices": {
       "microphone": "Microphone",
@@ -3473,7 +3548,11 @@
       "fullscreen": "Plein écran",
       "exitFullscreen": "Quitter le plein écran",
       "settings": "Paramètres",
-      "leave": "Quitter"
+      "leave": "Quitter",
+      "openWhiteboard": "Ouvrir le tableau blanc",
+      "closeWhiteboard": "Fermer le tableau blanc",
+      "openNotes": "Ouvrir mes notes",
+      "closeNotes": "Fermer mes notes"
     },
     "settings": {
       "title": "Audio et vidéo",
@@ -3556,6 +3635,41 @@
       "description": "Vous pouvez consulter les détails de la séance ou revenir pendant que l’accès demeure ouvert.",
       "authorityNote": "Quitter l’appel ne détermine pas le résultat officiel de la séance.",
       "return": "Retour aux détails de la séance"
+    },
+    "network": {
+      "good": "Connexion bonne",
+      "low": "Connexion faible",
+      "very-low": "Connexion très faible",
+      "goodHint": "Votre connexion est stable.",
+      "lowHint": "La vidéo peut être saccadée. Fermez les autres onglets ou rapprochez-vous du routeur.",
+      "very-lowHint": "Connexion très instable. Essayez de couper votre caméra pour garder le son."
+    },
+    "whiteboard": {
+      "toolbar": "Outils du tableau blanc",
+      "tools": {
+        "pen": "Crayon",
+        "highlighter": "Surligneur",
+        "line": "Ligne",
+        "rect": "Rectangle",
+        "ellipse": "Cercle",
+        "eraser": "Gomme"
+      },
+      "color": "Couleur {color}",
+      "size": "Épaisseur {size}",
+      "undo": "Annuler mon dernier trait",
+      "clear": "Tout effacer (pour tous)",
+      "download": "Télécharger le tableau (image)",
+      "canvas": "Tableau blanc partagé : dessinez avec la souris, le doigt ou un stylet",
+      "canvasReadOnly": "Tableau blanc partagé (lecture seule)"
+    },
+    "notes": {
+      "title": "Mes notes",
+      "close": "Fermer les notes",
+      "privacy": "Privées : enregistrées seulement sur cet appareil, jamais partagées.",
+      "placeholder": "Points à retenir, devoirs, questions pour la prochaine séance…",
+      "saved": "Enregistré sur cet appareil",
+      "saving": "Enregistrement…",
+      "download": "Télécharger"
     }
   },
   "sessionExperience": {
@@ -3570,7 +3684,8 @@
       "ended": "La période d’accès à la classe est terminée.",
       "unavailable": "La vidéo n’est pas offerte pour cette séance.",
       "observer": "Vous rejoindrez la classe en mode observateur, avec la caméra et le microphone désactivés.",
-      "action": "Ouvrir la classe"
+      "action": "Ouvrir la classe",
+      "testEquipment": "Tester mon équipement avant la séance"
     },
     "bookingNoShow": "La séance n'a pas commencé",
     "bookingCompleted": "Séance terminée",
@@ -4628,7 +4743,7 @@
     "hero": {
       "eyebrow": "Bibliothèque FutureTutor",
       "title": "Le programme de votre enfant, chapitre par chapitre",
-      "description": "Choisissez la province, le niveau et la matière : vous voyez ce qui est enseigné cette année, avec des fiches claires pour accompagner votre enfant à la maison.",
+      "description": "Choisissez la province, le niveau et la matière : de la 1re à la 12e année, en mathématiques, sciences, français, anglais et études sociales, avec des fiches claires pour accompagner votre enfant.",
       "primary": "Commencer par l'Alberta",
       "secondary": "Trouver un tuteur"
     },
@@ -4659,10 +4774,15 @@
     },
     "province": {
       "eyebrow": "Étape 2",
-      "title": "Choisissez le cours",
+      "title": "Choisissez le niveau et la matière",
       "chapters": "{count, plural, one {# chapitre} other {# chapitres}}",
       "sheets": "{count, plural, =0 {Fiches en préparation} one {# fiche disponible} other {# fiches disponibles}}",
-      "official": "Voir les programmes officiels"
+      "official": "Voir les programmes officiels",
+      "gradeNav": "Aller au niveau",
+      "elementary": "Primaire",
+      "junior": "Secondaire 1er cycle",
+      "senior": "Secondaire 2e cycle",
+      "summary": "{courses} cours · {sheets} fiches"
     },
     "course": {
       "officialTitle": "Programme officiel",
@@ -4700,6 +4820,16 @@
       "title": "Bibliothèque par programme scolaire",
       "text": "Province, niveau, matière : retrouvez les chapitres de l'année et des fiches pour aider votre enfant.",
       "cta": "Ouvrir la bibliothèque"
+    },
+    "subjects": {
+      "math": "Mathématiques",
+      "science": "Sciences",
+      "biology": "Biologie",
+      "chemistry": "Chimie",
+      "physics": "Physique",
+      "english": "Anglais (ELA)",
+      "french": "Français",
+      "social": "Études sociales"
     }
   },
   "assistant": {

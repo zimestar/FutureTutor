@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/ui/Navigation";
 import { Button } from "@/components/ui/Button";
 import { DotCluster, HalfCircles, Sparkle } from "@/components/marketing/Decor";
 import { Link } from "@/i18n/navigation";
-import { getLibraryChapter, getLibraryProvince, libraryProvinces, pick } from "@/content/library";
+import { getLibraryChapter, getLibraryProvince, libraryProvinces, pick, tutorSubjectFor } from "@/content/library";
 import { publicPageMetadata } from "@/lib/publicMetadata";
 
 type Params = { locale: string; province: string; course: string; chapter: string };
@@ -56,6 +56,8 @@ export default async function LibraryChapterPage({ params }: { params: Promise<P
   const sheet = chapter.sheet;
   const p = (text: { fr: string; en: string }) => pick(text, locale);
   const courseHref = `/resources/library/${province.slug}/${course.slug}`;
+  const tutorSubject = tutorSubjectFor(course.subject);
+  const findTutorsHref = tutorSubject ? `/find-tutors?subject=${encodeURIComponent(tSubjects(tutorSubject))}` : "/find-tutors";
 
   return (
     <MarketingShell>
@@ -197,7 +199,7 @@ export default async function LibraryChapterPage({ params }: { params: Promise<P
               <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-28 rounded-full bg-sun" />
               <p className="relative text-lg font-extrabold">{t("sheet.helpTitle")}</p>
               <p className="relative mt-2 text-sm leading-6 text-white/85">{t("sheet.helpText")}</p>
-              <Button href={`/find-tutors?subject=${encodeURIComponent(tSubjects(course.subject))}`} variant="inverse" className="relative mt-5 h-auto min-h-12 w-full whitespace-normal py-3 text-center leading-snug">
+              <Button href={findTutorsHref} variant="inverse" className="relative mt-5 h-auto min-h-12 w-full whitespace-normal py-3 text-center leading-snug">
                 {t("sheet.helpCta")} <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
             </div>
