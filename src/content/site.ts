@@ -17,10 +17,13 @@ export const site = {
   country: "Canada",
   twitterHandle: "@futuretutor",
   // SEO-1 — the one Open Graph/Twitter share image every public page uses.
-  // A horizontal wordmark rather than a 1200x630 "large image" card asset —
-  // real dimensions declared below so platforms render it correctly sized
-  // rather than guessing; still strictly better than the zero-image state
-  // this fixes (see publicMetadata.ts). A dedicated 1200x630 share image is
-  // a SEO-2 design task, not something to fabricate in this mission.
-  ogImage: { url: "/brand/logo-horizontal-light.png", width: 471, height: 103 },
+  // SEO-4 — dedicated 1200x630 share cards (home page visual language), one
+  // per language; ogImage is the French default, ogImageFor() picks by locale.
+  ogImage: { url: "/brand/og-fr.jpg", width: 1200, height: 630 },
+  ogImageEn: { url: "/brand/og-en.jpg", width: 1200, height: 630 },
 } as const;
+
+/** SEO-4 — the share card in the page's language. */
+export function ogImageFor(locale: string) {
+  return locale === "en" ? site.ogImageEn : site.ogImage;
+}

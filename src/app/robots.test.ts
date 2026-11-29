@@ -15,8 +15,9 @@ describe("robots()", () => {
   const result = robots();
 
   it("the Sitemap: directive uses the real, DNS-resolving production hostname (regression for the www.futuretutor.ca defect)", () => {
-    expect(result.sitemap).toBe(`${site.url}/sitemap.xml`);
-    expect(result.sitemap).not.toContain("www.futuretutor.ca");
+    // SEO-4 — the main sitemap plus the tutor-profile sitemap.
+    expect(result.sitemap).toEqual([`${site.url}/sitemap.xml`, `${site.url}/sitemap-tutors.xml`]);
+    for (const url of result.sitemap as string[]) expect(url).not.toContain("www.futuretutor.ca");
   });
 
   it("still allows crawling of public content generally", () => {

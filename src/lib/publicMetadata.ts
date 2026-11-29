@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { ogImageFor, site } from "@/content/site";
 import { routing } from "@/i18n/routing";
 
 export function publicPageMetadata({
@@ -46,8 +46,8 @@ export function publicPageMetadata({
       siteName: site.name,
       title,
       description,
-      images: [{ url: site.ogImage.url, width: site.ogImage.width, height: site.ogImage.height, alt: site.name }],
+      images: [{ url: ogImageFor(locale).url, width: ogImageFor(locale).width, height: ogImageFor(locale).height, alt: site.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [site.ogImage.url] },
+    twitter: { card: "summary_large_image", title, description, images: [ogImageFor(locale).url] },
   };
 }

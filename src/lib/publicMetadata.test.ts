@@ -53,14 +53,14 @@ describe("publicPageMetadata", () => {
     const images = result.openGraph?.images as Array<{ url: string }> | undefined;
     expect(images).toBeDefined();
     expect(images!.length).toBeGreaterThan(0);
-    expect(images![0].url).toBe(site.ogImage.url);
+    expect(images![0].url).toBe(site.ogImageEn.url);
   });
 
   it("SEO-1 — Twitter card is summary_large_image with a real image, matching the root layout's own choice", () => {
     const result = publicPageMetadata({ locale: "en", path: "/about", title: "t", description: "d" });
     const twitter = result.twitter as { card?: string; images?: string[] } | undefined;
     expect(twitter?.card).toBe("summary_large_image");
-    expect(twitter?.images).toEqual([site.ogImage.url]);
+    expect(twitter?.images).toEqual([site.ogImageEn.url]);
   });
 
   it("SEO-1 — defaults to indexable (robots unset) when `index` is omitted, unchanged behavior for every existing caller", () => {

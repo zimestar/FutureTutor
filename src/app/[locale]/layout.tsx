@@ -5,7 +5,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { site } from "@/content/site";
+import { ogImageFor, site } from "@/content/site";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ConsentBanner } from "@/components/marketing/ConsentBanner";
 import "../globals.css";
@@ -85,9 +85,9 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: site.ogImage.url,
-          width: site.ogImage.width,
-          height: site.ogImage.height,
+          url: ogImageFor(locale).url,
+          width: ogImageFor(locale).width,
+          height: ogImageFor(locale).height,
           alt: site.name,
         },
       ],
@@ -97,7 +97,7 @@ export async function generateMetadata({
       site: site.twitterHandle,
       title,
       description,
-      images: [site.ogImage.url],
+      images: [ogImageFor(locale).url],
     },
     robots: {
       index: true,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { chapterStructuredData, jsonLdString } from "@/lib/libraryStructuredData";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, ExternalLink, HeartHandshake, Lightbulb, PenLine, Target, TriangleAlert } from "lucide-react";
@@ -61,6 +62,8 @@ export default async function LibraryChapterPage({ params }: { params: Promise<P
 
   return (
     <MarketingShell>
+      {/* SEO-4 — breadcrumb + LearningResource structured data. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(chapterStructuredData(locale, province, course, chapter)) }} />
       <Section className="border-b border-border bg-white py-3.5 md:py-3.5">
         <Breadcrumbs
           items={[

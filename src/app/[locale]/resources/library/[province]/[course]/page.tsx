@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { courseStructuredData, jsonLdString } from "@/lib/libraryStructuredData";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, ExternalLink, FileCheck2, Hourglass } from "lucide-react";
@@ -41,6 +42,8 @@ export default async function LibraryCoursePage({ params }: { params: Promise<Pa
 
   return (
     <MarketingShell>
+      {/* SEO-4 — breadcrumb + Course structured data. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(courseStructuredData(locale, province, course)) }} />
       <Section className="border-b border-border bg-white py-3.5 md:py-3.5">
         <Breadcrumbs
           items={[
