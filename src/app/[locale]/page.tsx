@@ -1,3 +1,4 @@
+import { SiteBanner } from "@/components/marketing/SiteBanner";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/marketing/Header";
@@ -70,6 +71,7 @@ export default async function Home({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
+      <SiteBanner placement="HOME" locale={locale} />
       <Header />
       <main id="main" className="flex-1">
         <TrackPageView event="futuretutor_page_view" properties={{ locale: locale as Locale, page_type: "homepage" }} />

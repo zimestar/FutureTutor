@@ -34,6 +34,9 @@ export interface BookableStudentOption {
   academicLevelId: string | null;
 }
 
+/** PROMO1 — a code chosen on a site banner is remembered here until used. */
+export const PROMO_STORAGE_KEY = "ft-promo-code";
+
 export function BookingWidget({
   tutorProfileId,
   timezone,
@@ -91,6 +94,35 @@ export function BookingWidget({
   const [requestedMode, setRequestedMode] = useState<"ONLINE" | "IN_PERSON" | "">(
     tutorLearningMode === "BOTH" ? "" : tutorLearningMode
   );
+  // PROMO1 — the code applied to the quote. Part of the quote key: changing it
+  // creates a new quote (and a new payment), never a stale amount.
+  const [promoCode, setPromoCode] = useState("");
+  const [promoDraft, setPromoDraft] = useState("");
+  useEffect(() => {
+    let saved = "";
+    try {
+      saved = new URLSearchParams(window.location.search).get("promo") ?? window.localStorage.getItem(PROMO_STORAGE_KEY) ?? "";
+    } catch {
+      /* blocked storage: the field still works */
+    }
+    const code = saved.trim().toUpperCase().slice(0, 30);
+    if (code) queueMicrotask(() => setPromoCode(code));
+  }, []);
+  const applyPromo = () => {
+    const code = promoDraft.trim().toUpperCase().slice(0, 30);
+    if (!code) return;
+    setPromoCode(code);
+    setPromoDraft("");
+  };
+  const removePromo = () => {
+    setPromoCode("");
+    try {
+      window.localStorage.removeItem(PROMO_STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+  };
+
   // Keyed by the exact selection it was fetched for — a stale quote from a
   // superseded selection is detected during render (a pure comparison)
   // rather than cleared via a synchronous setState inside the effect body.
@@ -104,7 +136,7 @@ export function BookingWidget({
   // explicitly picked Online or In person.
   const quoteKey =
     selectedSlot && subjectId && studentProfileId && academicLevelId && requestedMode
-      ? `${studentProfileId}|${selectedSlot}|${subjectId}|${academicLevelId}|${requestedMode}`
+      ? `${studentProfileId}|${selectedSlot}|${subjectId}|${academicLevelId}|${requestedMode}|${promoCode}`
       : null;
   const quote = quoteState && quoteState.key === quoteKey ? quoteState.result : null;
   const selectedStudent = bookableStudents.find((s) => s.id === studentProfileId) ?? null;
@@ -184,13 +216,14 @@ export function BookingWidget({
         academicLevelId: academicLevelId || undefined,
         startAt: selectedSlot,
         tutoringMode: requestedMode || undefined,
+        promoCode: promoCode || undefined,
       });
       if (!cancelled) setQuoteState({ key: quoteKey, result });
     });
     return () => {
       cancelled = true;
     };
-  }, [quoteKey, selectedSlot, subjectId, academicLevelId, tutorProfileId, studentProfileId, requestedMode]);
+  }, [quoteKey, selectedSlot, subjectId, academicLevelId, tutorProfileId, studentProfileId, requestedMode, promoCode]);
 
   // In live mode, once a real quote exists, prepare (or reuse) the Payment
   // + PaymentIntent for it so the card form can render.
@@ -502,6 +535,17 @@ export function BookingWidget({
                   <span>+{formatCents(adjustment.amountCents)}</span>
                 </div>
               ))}
+              {quote.discountCents > 0 && quote.promoCode && (
+                <div className="flex items-center justify-between gap-2 font-semibold text-[#047857]" data-testid="promo-discount">
+                  <span className="inline-flex items-center gap-2">
+                    {t("promo.applied", { code: quote.promoCode })}
+                    <button type="button" onClick={removePromo} className="text-xs font-semibold text-slate underline underline-offset-2 hover:text-navy">
+                      {t("promo.remove")}
+                    </button>
+                  </span>
+                  <span>−{formatCents(quote.discountCents)}</span>
+                </div>
+              )}
               {quote.taxConfigured && (
                 <div className="flex justify-between text-slate">
                   <span>{t("tax")}</span>
@@ -512,6 +556,37 @@ export function BookingWidget({
                 <span>{t("total")}</span>
                 <span data-testid="total-price">{formatCents(quote.totalCents)}</span>
               </div>
+              {quote.promoRefusal && (
+                <p className="mt-1 rounded-lg bg-sun-50 px-3 py-2 text-xs text-[#8a5a00]" role="status">
+                  {t(`promo.refusals.${quote.promoRefusal}`, { code: promoCode })}{" "}
+                  <button type="button" onClick={removePromo} className="font-semibold underline underline-offset-2">
+                    {t("promo.remove")}
+                  </button>
+                </p>
+              )}
+              {!quote.promoCode && !quote.promoRefusal && (
+                <div className="mt-2 flex gap-2">
+                  <label htmlFor="promo-code" className="sr-only">{t("promo.label")}</label>
+                  <input
+                    id="promo-code"
+                    value={promoDraft}
+                    onChange={(event) => setPromoDraft(event.target.value.toUpperCase())}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        applyPromo();
+                      }
+                    }}
+                    placeholder={t("promo.placeholder")}
+                    maxLength={30}
+                    autoComplete="off"
+                    className="h-9 min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 text-sm uppercase tracking-wide text-navy placeholder:normal-case placeholder:tracking-normal focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/20"
+                  />
+                  <button type="button" onClick={applyPromo} disabled={!promoDraft.trim()} className="h-9 shrink-0 rounded-lg border border-blue/30 bg-blue-50 px-3 text-sm font-semibold text-blue hover:bg-blue-100 disabled:opacity-40">
+                    {t("promo.apply")}
+                  </button>
+                </div>
+              )}
             </div>
           )}
           {!quotePending && quote && !quote.success && (

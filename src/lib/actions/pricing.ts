@@ -10,6 +10,7 @@ import { canInitiatePaidBooking } from "@/services/studentAuthorization";
 import { createPriceQuoteSchema } from "@/schemas/pricing";
 import { createCustomerPriceQuote, PricingRuleNotFoundError, type PriceAdjustment } from "@/services/customerPricing";
 import { createTutorPayoutQuote, TutorPayoutRuleNotFoundError, NegativeSpreadError } from "@/services/tutorPayout";
+import { applyPromotionToQuote, type PromoRefusal } from "@/services/promotions";
 
 const SESSION_DURATION_MINUTES = 60;
 
@@ -26,6 +27,11 @@ export type PriceQuoteResult =
       totalCents: number;
       currency: string;
       expiresAt: string;
+      /** PROMO1 — discount already subtracted from totalCents (0 when none). */
+      discountCents: number;
+      promoCode: string | null;
+      /** Why a requested code was not applied (the quote keeps its full price). */
+      promoRefusal: PromoRefusal | null;
     }
   | { success: false; error: string };
 
@@ -36,6 +42,8 @@ export async function createPriceQuoteAction(input: {
   academicLevelId?: string;
   startAt: string;
   tutoringMode?: "ONLINE" | "IN_PERSON";
+  /** PROMO1 — optional promotional code, applied before any payment exists. */
+  promoCode?: string;
 }): Promise<PriceQuoteResult> {
   const t = await getTranslations("booking.errors");
 
@@ -145,6 +153,12 @@ export async function createPriceQuoteAction(input: {
       customerQuote.id
     );
 
+    // PROMO1 — the code is applied to this fresh quote (never to the tutor's
+    // payout), capped to keep the platform's minimum margin.
+    const promo = input.promoCode?.trim()
+      ? await applyPromotionToQuote({ customerPriceQuoteId: customerQuote.id, tutorPayoutCents: payoutQuote.totalPayoutCents, rawCode: input.promoCode, userId: session.user.id })
+      : null;
+
     return {
       success: true,
       customerPriceQuoteId: customerQuote.id,
@@ -152,11 +166,14 @@ export async function createPriceQuoteAction(input: {
       basePriceCents: customerQuote.basePriceCents,
       adjustments: customerQuote.breakdown as unknown as PriceAdjustment[],
       subtotalCents: customerQuote.subtotalCents,
-      taxCents: customerQuote.taxCents,
+      taxCents: promo?.applied ? promo.taxCents : customerQuote.taxCents,
       taxConfigured: customerQuote.taxConfigured,
-      totalCents: customerQuote.totalCents,
+      totalCents: promo?.applied ? promo.totalCents : customerQuote.totalCents,
       currency: customerQuote.currency,
       expiresAt: customerQuote.expiresAt.toISOString(),
+      discountCents: promo?.applied ? promo.discountCents : 0,
+      promoCode: promo?.applied ? promo.code : null,
+      promoRefusal: promo && !promo.applied ? promo.reason : null,
     };
   } catch (error) {
     if (error instanceof PricingRuleNotFoundError || error instanceof TutorPayoutRuleNotFoundError) {

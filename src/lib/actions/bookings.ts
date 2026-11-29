@@ -1,5 +1,6 @@
 "use server";
 
+import { PromotionUnavailableError } from "@/services/promotions";
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
@@ -295,6 +296,8 @@ export async function createBookingAction(
     // never distinguishing the reason for an unauthorized caller.
     if (error instanceof NotAuthorizedForLearnerError) return { error: t("notAStudent") };
     if (error instanceof QuoteLearnerMismatchError) return { error: t("invalidInput") };
+    // PROMO1 — the code ran out (or was already used) between the price and the payment.
+    if (error instanceof PromotionUnavailableError) return { error: t("promoNoLongerAvailable") };
     // BETA-1 / P1-02 — reserveBookingPendingPayment now authoritatively
     // validates and consumes both quotes, and validates the Payment,
     // BEFORE this transaction commits — so these errors (previously only

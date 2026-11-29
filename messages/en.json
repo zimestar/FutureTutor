@@ -1516,6 +1516,7 @@
       "documents": "Documents",
       "training": "Training",
       "exam": "Exam",
+      "promotions": "Promotions",
       "pricing": "Pricing",
       "quickMatch": "Quick Match",
       "matchingLeads": "Families to match",
@@ -2018,6 +2019,18 @@
       "tools": { "get_daily_briefing": "Today's briefing", "search_users": "Account search", "get_user_overview": "Account details", "list_tutor_applications": "Applications", "get_tutor": "Tutor file", "find_tutors": "Tutor search", "list_matching_leads": "Families to match", "list_bookings": "Bookings", "get_revenue_summary": "Revenue", "list_admins": "Administrators", "prepare_update_matching_lead": "Preparing: matching request", "prepare_send_email": "Preparing: email", "prepare_tutor_application_step": "Preparing: application", "prepare_review_tutor_document": "Preparing: document", "prepare_account_suspension": "Preparing: account", "prepare_invite_admin": "Preparing: admin invitation", "prepare_admin_access": "Preparing: admin access" },
       "action": { "proposed": "Proposed action", "confirm": "Confirm", "cancel": "Cancel", "running": "Running…", "status": { "PENDING": "Waiting for your confirmation", "EXECUTING": "Running", "EXECUTED": "✓ Done", "CANCELLED": "Cancelled", "FAILED": "Failed", "EXPIRED": "Expired" } },
       "errors": { "FAILED": "I couldn't answer. Try again in a moment.", "BUSY": "Claude is very busy right now. Try again in a minute.", "UPSTREAM": "The Claude service isn't responding. Try again in a moment.", "RATE_LIMITED": "Many requests in one hour. Please wait a bit.", "NOT_CONFIGURED": "The assistant isn't configured on this environment.", "FORBIDDEN": "This assistant is reserved to the super administrator.", "REFUSED": "I can't help with that request.", "TOO_MANY_STEPS": "That request needed too many steps. Try splitting it.", "NOT_FOUND": "This action no longer exists.", "INVALID_ACTION": "This action is no longer valid. Ask the assistant again.", "INVALID_REQUEST": "Invalid request." }
+    },
+    "promotions": {
+      "title": "Promotions", "description": "Promo codes and site banners. Discounts come out of FutureTutor's margin: the tutor is always paid in full.",
+      "codesTitle": "Promo codes", "createTitle": "Create a promo code", "empty": "No promo code yet.", "create": "Create the code", "saving": "Saving…", "saved": "Saved.",
+      "activate": "Activate", "deactivate": "Deactivate", "noEnd": "no end", "firstBookingOnlyShort": "First session only",
+      "marginNote": "The discount is automatically capped so every session keeps the platform's minimum margin. A code can be used once per account.",
+      "types": { "AMOUNT": "Fixed amount ($)", "PERCENT": "Percentage (%)" },
+      "fields": { "code": "Code", "name": "Internal name", "namePlaceholder": "E.g. Welcome – first session", "type": "Discount type", "amountDollars": "Discount amount ($)", "percent": "Percentage (%)", "maxDiscountDollars": "Maximum discount ($, optional)", "maxRedemptions": "Max. uses", "unlimited": "Unlimited", "startsAt": "Start", "endsAt": "End (optional)", "firstBookingOnly": "Only for an account's first paid session" },
+      "table": { "code": "Code", "discount": "Discount", "uses": "Uses", "cost": "Total cost", "period": "Period", "status": "Status" },
+      "statuses": { "live": "Live", "scheduled": "Scheduled", "expired": "Expired", "exhausted": "Used up", "inactive": "Off" },
+      "banner": { "placements": { "HOME": "Banner – home and tutor search", "TUTOR_LANDING": "Banner – Become a tutor page" }, "active": "Show the banner", "on": "Shown", "off": "Hidden", "messageFr": "Message (French)", "messageEn": "Message (English)", "ctaLabelFr": "Button (French)", "ctaLabelEn": "Button (English)", "ctaHref": "Button link (site page)", "promoCode": "Promo code shown (optional)", "save": "Save the banner" },
+      "errors": { "generic": "Couldn't save. Try again.", "forbidden": "You're not allowed to edit promotions.", "invalidCode": "Invalid code: 3 to 30 characters, letters, digits, - or _.", "invalidName": "Enter an internal name.", "invalidAmount": "Invalid amount (between $1 and $200).", "invalidPercent": "Invalid percentage (between 1 and 100).", "invalidDates": "The end must be after the start.", "codeExists": "This code already exists.", "messageRequired": "The message is required in both languages.", "invalidLink": "The link must be a site page, e.g. /find-tutors.", "invalid": "Invalid request." }
     },
     "matchingLeads": {
       "title": "Families to match", "description": "Families who could not find a tutor. Contact them within 24 hours and assign a tutor.",
@@ -2885,7 +2898,12 @@
       "confirmingLabel": "Cancelling…",
       "irreversibleNote": "This action cannot be undone."
     },
+    "promo": {
+      "label": "Promo code", "placeholder": "Have a promo code?", "apply": "Apply", "remove": "Remove", "applied": "Code {code}",
+      "refusals": { "INVALID_CODE": "This code isn't valid.", "NOT_FOUND": "The code {code} doesn't exist.", "INACTIVE": "The code {code} is no longer active.", "NOT_STARTED": "The code {code} isn't valid yet.", "EXPIRED": "The code {code} has expired.", "EXHAUSTED": "The code {code} has reached its usage limit.", "ALREADY_USED": "You've already used the code {code}.", "FIRST_BOOKING_ONLY": "The code {code} is for a first session only.", "NOT_APPLICABLE": "The code {code} doesn't apply to this session." }
+    },
     "errors": {
+      "promoNoLongerAvailable": "This promo code is no longer available. The price was recalculated without the discount: check the total before paying.",
       "notAStudent": "Only students can book sessions.",
       "invalidInput": "Please choose a subject and a time slot.",
       "slotTaken": "That slot was just taken — please pick another time.",
@@ -4087,6 +4105,7 @@
     "intro": "Thank you! We received your tutor request.", "next": "Someone on our matching team is reviewing your needs and will contact you within 24 hours with a tutor proposal.",
     "noAction": "There's nothing else you need to do. Questions? Write to support@futuretutor.ca.", "cta": "See tutors", "footer": "You receive this email because you made a matching request on FutureTutor."
   },
+  "promoBanner": { "label": "Promotional offer", "dismiss": "Dismiss the offer" },
   "adminAlertEmail": {
     "categoryLabel": "Category",
     "immediateDangerLabel": "Immediate danger reported",

@@ -1,3 +1,4 @@
+import { recordPromotionRedemption } from "@/services/promotions";
 import "server-only";
 import { Prisma } from "@/generated/prisma/client";
 import type { TutorApplicationStatus } from "@/generated/prisma/enums";
@@ -288,7 +289,9 @@ export async function reserveBookingPendingPayment(
     input.customerPriceQuoteId
   );
 
-  const grossSpreadCents = customerQuote.subtotalCents - payoutQuote.totalPayoutCents;
+  // PROMO1 — a promotional discount is paid by the platform: it lowers the
+  // spread, never the tutor's payout.
+  const grossSpreadCents = customerQuote.subtotalCents - (customerQuote.discountCents ?? 0) - payoutQuote.totalPayoutCents;
 
   const booking = await tx.booking.create({
     data: {
@@ -313,6 +316,7 @@ export async function reserveBookingPendingPayment(
       tutorPayoutAdjustmentCents: payoutQuote.adjustmentsTotalCents,
       tutorPayoutCents: payoutQuote.totalPayoutCents,
       grossSpreadCents,
+      promotionDiscountCents: customerQuote.discountCents ?? 0,
       customerPricingVersion: customerQuote.pricingVersion,
       tutorPayoutVersion: payoutQuote.payoutVersion,
       tutoringRequestId: input.tutoringRequestId ?? null,
@@ -328,6 +332,11 @@ export async function reserveBookingPendingPayment(
   await tx.bookingStatusHistory.create({
     data: { bookingId: booking.id, toStatus: "PENDING_PAYMENT" },
   });
+
+  // PROMO1 — record the use of the code (once per account), inside this same
+  // transaction: a code that ran out meanwhile aborts the booking before any
+  // Stripe capture.
+  await recordPromotionRedemption(tx, { customerPriceQuote: customerQuote, bookingId: booking.id, userId: input.actorUserId });
 
   // Exclusive attachment — the pre-check above already confirmed
   // payment.bookingId === null moments ago inside this same transaction,

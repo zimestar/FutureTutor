@@ -1028,6 +1028,8 @@ model Booking {
   tutorPayoutAdjustmentCents Int?
   tutorPayoutCents           Int?
   grossSpreadCents           Int?
+  /// PROMO1 — discount granted on this booking (already in totalCents; paid by the platform, never by the tutor).
+  promotionDiscountCents     Int     @default(0)
   customerPricingVersion     String?
   tutorPayoutVersion         String?
 
@@ -1387,6 +1389,9 @@ model CustomerPriceQuote {
   taxCents                 Int
   taxConfigured            Boolean             @default(false)
   totalCents               Int
+  /// PROMO1 — promotion applied to this quote (already subtracted from totalCents).
+  promotionId              String?
+  discountCents            Int                 @default(0)
   pricingVersion           String
   marketplaceConfigVersion String
   contextHash              String
@@ -2877,4 +2882,68 @@ model AdminAssistantAction {
 
   @@index([userId, createdAt])
   @@index([status])
+}
+
+// PROMO1 — promotional codes. The discount is taken from the platform's
+// margin only (the tutor is always paid in full) and capped so the session
+// keeps MarketplacePricingSettings.minimumGrossSpreadCents. A code is used
+// once per account; a redemption is recorded when the booking is created.
+enum PromotionDiscountType {
+  AMOUNT
+  PERCENT
+}
+
+model Promotion {
+  id               String                @id @default(cuid())
+  code             String                @unique
+  name             String
+  discountType     PromotionDiscountType
+  /// Cents for AMOUNT, percent (1–100) for PERCENT.
+  discountValue    Int
+  /// Optional ceiling for PERCENT codes, in cents.
+  maxDiscountCents Int?
+  firstBookingOnly Boolean               @default(true)
+  maxRedemptions   Int?
+  startsAt         DateTime              @default(now())
+  endsAt           DateTime?
+  isActive         Boolean               @default(true)
+  createdByUserId  String?
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  redemptions PromotionRedemption[]
+}
+
+model PromotionRedemption {
+  id                   String   @id @default(cuid())
+  promotionId          String
+  userId               String
+  customerPriceQuoteId String   @unique
+  bookingId            String?  @unique
+  discountCents        Int
+  createdAt            DateTime @default(now())
+
+  promotion Promotion @relation(fields: [promotionId], references: [id], onDelete: Restrict)
+
+  @@unique([promotionId, userId])
+  @@index([userId])
+}
+
+// PROMO1 — promotional banners on public pages, edited from /admin/promotions.
+// placement: HOME (home page + tutor search) or TUTOR_LANDING (become a tutor).
+model SiteBanner {
+  id              String    @id @default(cuid())
+  placement       String    @unique
+  messageFr       String
+  messageEn       String
+  ctaLabelFr      String?
+  ctaLabelEn      String?
+  ctaHref         String?
+  promoCode       String?
+  isActive        Boolean   @default(false)
+  startsAt        DateTime?
+  endsAt          DateTime?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 }

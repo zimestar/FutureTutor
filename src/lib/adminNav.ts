@@ -37,6 +37,8 @@ const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; pe
   // of the same financial visibility as /admin/payments).
   { key: "financialOps", href: "/admin/financial-ops", group: "financeGroup", permission: "ADMIN_PAYMENTS_READ" },
   { key: "pricing", href: "/admin/pricing", group: "financeGroup", permission: "ADMIN_PRICING_READ" },
+  // PROMO1 — promotional codes and site banners.
+  { key: "promotions", href: "/admin/promotions", group: "financeGroup", permission: "ADMIN_PRICING_READ" },
   { key: "admins", href: "/admin/admins", group: "settingsGroup", permission: "ADMIN_ADMINS_VIEW" },
 ];
 

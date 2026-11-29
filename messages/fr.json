@@ -1516,6 +1516,7 @@
       "documents": "Documents",
       "training": "Formation",
       "exam": "Examen",
+      "promotions": "Promotions",
       "pricing": "Tarification",
       "quickMatch": "Jumelage rapide",
       "matchingLeads": "Familles à jumeler",
@@ -2018,6 +2019,18 @@
       "tools": { "get_daily_briefing": "Briefing du jour", "search_users": "Recherche de comptes", "get_user_overview": "Fiche du compte", "list_tutor_applications": "Candidatures", "get_tutor": "Dossier du tuteur", "find_tutors": "Recherche de tuteurs", "list_matching_leads": "Familles à jumeler", "list_bookings": "Réservations", "get_revenue_summary": "Revenus", "list_admins": "Administrateurs", "prepare_update_matching_lead": "Préparation : demande de jumelage", "prepare_send_email": "Préparation : courriel", "prepare_tutor_application_step": "Préparation : candidature", "prepare_review_tutor_document": "Préparation : document", "prepare_account_suspension": "Préparation : compte", "prepare_invite_admin": "Préparation : invitation admin", "prepare_admin_access": "Préparation : accès admin" },
       "action": { "proposed": "Action proposée", "confirm": "Confirmer", "cancel": "Annuler", "running": "Exécution en cours…", "status": { "PENDING": "En attente de votre confirmation", "EXECUTING": "En cours", "EXECUTED": "✓ Fait", "CANCELLED": "Annulée", "FAILED": "Échec", "EXPIRED": "Expirée" } },
       "errors": { "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.", "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.", "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.", "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.", "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.", "FORBIDDEN": "Cet assistant est réservé au super administrateur.", "REFUSED": "Je ne peux pas répondre à cette demande.", "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper.", "NOT_FOUND": "Cette action n'existe plus.", "INVALID_ACTION": "Cette action n'est plus valide. Redemandez-la à l'assistant.", "INVALID_REQUEST": "Demande invalide." }
+    },
+    "promotions": {
+      "title": "Promotions", "description": "Codes promo et bandes promotionnelles du site. Les rabais sont pris sur la marge de FutureTutor : le tuteur est toujours payé en entier.",
+      "codesTitle": "Codes promo", "createTitle": "Créer un code promo", "empty": "Aucun code promo pour l'instant.", "create": "Créer le code", "saving": "Enregistrement…", "saved": "Enregistré.",
+      "activate": "Activer", "deactivate": "Désactiver", "noEnd": "sans fin", "firstBookingOnlyShort": "Première séance seulement",
+      "marginNote": "Le rabais est automatiquement plafonné pour que chaque séance garde la marge minimale de la plateforme. Un code s'utilise une seule fois par compte.",
+      "types": { "AMOUNT": "Montant fixe ($)", "PERCENT": "Pourcentage (%)" },
+      "fields": { "code": "Code", "name": "Nom interne", "namePlaceholder": "Ex. : Bienvenue – première séance", "type": "Type de rabais", "amountDollars": "Montant du rabais ($)", "percent": "Pourcentage (%)", "maxDiscountDollars": "Rabais maximum ($, facultatif)", "maxRedemptions": "Nombre max. d'utilisations", "unlimited": "Illimité", "startsAt": "Début", "endsAt": "Fin (facultatif)", "firstBookingOnly": "Réservé à la première séance payée d'un compte" },
+      "table": { "code": "Code", "discount": "Rabais", "uses": "Utilisations", "cost": "Coût total", "period": "Période", "status": "Statut" },
+      "statuses": { "live": "En cours", "scheduled": "Programmé", "expired": "Expiré", "exhausted": "Épuisé", "inactive": "Désactivé" },
+      "banner": { "placements": { "HOME": "Bande – accueil et recherche de tuteurs", "TUTOR_LANDING": "Bande – page « Devenir tuteur »" }, "active": "Afficher la bande", "on": "Affichée", "off": "Masquée", "messageFr": "Message (français)", "messageEn": "Message (anglais)", "ctaLabelFr": "Bouton (français)", "ctaLabelEn": "Bouton (anglais)", "ctaHref": "Lien du bouton (page du site)", "promoCode": "Code promo affiché (facultatif)", "save": "Enregistrer la bande" },
+      "errors": { "generic": "Impossible d'enregistrer. Réessayez.", "forbidden": "Vous n'avez pas le droit de modifier les promotions.", "invalidCode": "Code invalide : 3 à 30 caractères, lettres, chiffres, - ou _.", "invalidName": "Indiquez un nom interne.", "invalidAmount": "Montant invalide (entre 1 $ et 200 $).", "invalidPercent": "Pourcentage invalide (entre 1 et 100).", "invalidDates": "La fin doit être après le début.", "codeExists": "Ce code existe déjà.", "messageRequired": "Le message est obligatoire dans les deux langues.", "invalidLink": "Le lien doit être une page du site, par ex. /find-tutors.", "invalid": "Demande invalide." }
     },
     "matchingLeads": {
       "title": "Familles à jumeler", "description": "Familles qui n'ont pas trouvé de tuteur. Recontactez-les sous 24 h et assignez-leur un tuteur.",
@@ -2885,7 +2898,12 @@
       "confirmingLabel": "Annulation…",
       "irreversibleNote": "Cette action est définitive."
     },
+    "promo": {
+      "label": "Code promo", "placeholder": "Vous avez un code promo ?", "apply": "Appliquer", "remove": "Retirer", "applied": "Code {code}",
+      "refusals": { "INVALID_CODE": "Ce code n'est pas valide.", "NOT_FOUND": "Le code {code} n'existe pas.", "INACTIVE": "Le code {code} n'est plus actif.", "NOT_STARTED": "Le code {code} n'est pas encore valable.", "EXPIRED": "Le code {code} a expiré.", "EXHAUSTED": "Le code {code} a atteint son nombre d'utilisations.", "ALREADY_USED": "Vous avez déjà utilisé le code {code}.", "FIRST_BOOKING_ONLY": "Le code {code} est réservé à une première séance.", "NOT_APPLICABLE": "Le code {code} ne s'applique pas à cette séance." }
+    },
     "errors": {
+      "promoNoLongerAvailable": "Ce code promo n'est plus disponible. Le prix a été recalculé sans le rabais : vérifiez le total avant de payer.",
       "notAStudent": "Seuls les élèves peuvent réserver des séances.",
       "invalidInput": "Veuillez choisir une matière et un créneau horaire.",
       "slotTaken": "Ce créneau vient d'être pris — veuillez en choisir un autre.",
@@ -4087,6 +4105,7 @@
     "intro": "Merci ! Nous avons bien reçu votre demande de tuteur.", "next": "Une personne de notre équipe de jumelage étudie votre besoin et vous recontacte sous 24 h avec une proposition de tuteur.",
     "noAction": "Vous n'avez rien d'autre à faire. Pour toute question, écrivez à support@futuretutor.ca.", "cta": "Voir les tuteurs", "footer": "Vous recevez ce courriel parce que vous avez fait une demande de jumelage sur FutureTutor."
   },
+  "promoBanner": { "label": "Offre promotionnelle", "dismiss": "Fermer l'offre" },
   "adminAlertEmail": {
     "categoryLabel": "Catégorie",
     "immediateDangerLabel": "Danger immédiat signalé",

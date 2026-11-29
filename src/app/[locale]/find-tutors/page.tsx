@@ -1,3 +1,4 @@
+import { SiteBanner } from "@/components/marketing/SiteBanner";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
@@ -24,7 +25,7 @@ export default async function FindTutorsPage({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "findTutorsPage.intro" });
   return (
-    <MarketingShell>
+    <MarketingShell banner={<SiteBanner placement="HOME" locale={locale} />}>
       <TrackPageView event="futuretutor_page_view" properties={{ locale: locale as Locale, page_type: "find_tutors" }} />
       <TutorDirectory locale={locale} searchParams={resolvedSearchParams} />
       <Section className="bg-white pt-0">

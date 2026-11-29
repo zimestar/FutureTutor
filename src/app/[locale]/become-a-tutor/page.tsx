@@ -1,3 +1,4 @@
+import { SiteBanner } from "@/components/marketing/SiteBanner";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CalendarRange, CheckCircle2, FileCheck2, MapPin, Presentation, UserRoundCheck } from "lucide-react";
@@ -25,7 +26,7 @@ export default async function BecomeATutorPage({ params }: { params: Promise<{ l
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "publicExperience.forTutors" });
   return (
-    <MarketingShell>
+    <MarketingShell banner={<SiteBanner placement="TUTOR_LANDING" locale={locale} />}>
       <TrackPageView event="futuretutor_page_view" properties={{ locale: locale as Locale, page_type: "become_tutor" }} />
       <MarketingPageHero tone="coral" eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} primary={{ label: t("hero.primary"), href: "/signup" }} secondary={{ label: t("hero.secondary"), href: "/tutor-resources" }} image="/images/tutor-online-board.webp" imageAlt={t("hero.imageAlt")} imagePosition="58% center" />
       <Section className="bg-white">
