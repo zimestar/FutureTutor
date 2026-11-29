@@ -4108,6 +4108,173 @@
     "noAction": "Vous n'avez rien d'autre à faire. Pour toute question, écrivez à support@futuretutor.ca.", "cta": "Voir les tuteurs", "footer": "Vous recevez ce courriel parce que vous avez fait une demande de jumelage sur FutureTutor."
   },
   "promoBanner": { "label": "Offre promotionnelle", "dismiss": "Fermer l'offre" },
+  "tutorLanding": {
+    "hero": {
+      "eyebrow": "Devenir tuteur FutureTutor",
+      "titleStart": "Enseignez ce que vous aimez,",
+      "titleEmphasis": "à votre rythme.",
+      "description": "Rejoignez une plateforme canadienne qui vous trouve des élèves, vous fournit les outils et vous paie automatiquement après chaque séance.",
+      "range": "De {min} à {max} de l'heure, selon le niveau",
+      "primary": "Postuler maintenant",
+      "secondary": "Estimer mes revenus",
+      "imageAlt": "Une tutrice donne une séance en ligne avec un casque devant son ordinateur",
+      "cardPayoutTitle": "Versement envoyé",
+      "cardPayoutMeta": "24 h après la séance, automatiquement",
+      "cardRequest": "Nouvelle demande de tutorat",
+      "trust": {
+        "payout": "Versement 24 h après chaque séance",
+        "schedule": "Vous choisissez vos horaires",
+        "classroom": "Classe virtuelle incluse",
+        "training": "Formation offerte"
+      }
+    },
+    "simulator": {
+      "eyebrow": "Simulateur de revenus",
+      "title": "Combien pouvez-vous gagner ?",
+      "description": "Calculé avec la vraie grille de rémunération de FutureTutor. Choisissez un niveau, vos heures par semaine et votre palier.",
+      "levelLabel": "Niveau enseigné",
+      "hoursLabel": "Heures de tutorat par semaine",
+      "hoursValue": "{count} h",
+      "tierLabel": "Votre palier",
+      "tierHelp": "Tout le monde commence au palier Nouveau. L'équipe vous fait progresser selon votre expérience, vos évaluations et vos séances.",
+      "tiers": {
+        "NEW": "Nouveau",
+        "VERIFIED": "Vérifié",
+        "SENIOR": "Senior",
+        "ELITE": "Élite"
+      },
+      "monthLabel": "Revenu estimé par mois",
+      "hourLabel": "Par heure",
+      "weekLabel": "Par semaine",
+      "growth": "Au palier Élite, le même horaire rapporterait environ {amount} par mois.",
+      "disclaimer": "Estimation : montant versé par FutureTutor avant vos impôts. Vos revenus réels dépendent des séances réservées."
+    },
+    "benefits": {
+      "eyebrow": "Pourquoi FutureTutor",
+      "title": "Tout ce qu'il faut pour enseigner sereinement",
+      "items": {
+        "pay": {
+          "title": "Payé rapidement",
+          "text": "Votre versement est lancé automatiquement 24 h après chaque séance terminée, directement sur votre compte bancaire via Stripe."
+        },
+        "schedule": {
+          "title": "Vos horaires, vos règles",
+          "text": "Indiquez vos disponibilités ; les familles réservent seulement dans vos créneaux. Vous gardez la main sur votre agenda."
+        },
+        "families": {
+          "title": "Les familles viennent à vous",
+          "text": "Votre profil est visible dans la recherche, et le jumelage rapide vous propose des demandes qui vous correspondent."
+        },
+        "tools": {
+          "title": "Des outils intégrés",
+          "text": "Classe virtuelle, tableau blanc partagé, bibliothèque de fiches et Ika, l'assistant IA : rien à installer."
+        },
+        "training": {
+          "title": "Formation et accompagnement",
+          "text": "Une formation offerte avant vos premières séances, et une équipe disponible pour vous aider."
+        },
+        "growth": {
+          "title": "Une rémunération qui progresse",
+          "text": "Quatre paliers : votre taux horaire augmente à mesure que vous gagnez en expérience et en évaluations."
+        }
+      }
+    },
+    "tiers": {
+      "eyebrow": "Progression",
+      "title": "Quatre paliers, un seul objectif : vous faire grandir",
+      "description": "Votre palier est attribué par l'équipe FutureTutor selon votre expérience, vos évaluations et le nombre de séances données.",
+      "step": "Palier {number}",
+      "names": {
+        "NEW": "Nouveau",
+        "VERIFIED": "Vérifié",
+        "SENIOR": "Senior",
+        "ELITE": "Élite"
+      },
+      "how": {
+        "NEW": "Votre point de départ dès l'approbation de votre profil.",
+        "VERIFIED": "Diplômes et expérience confirmés par l'équipe.",
+        "SENIOR": "Une expérience solide et d'excellentes évaluations des familles.",
+        "ELITE": "Les tuteurs les plus expérimentés et les mieux notés de la plateforme."
+      }
+    },
+    "process": {
+      "eyebrow": "Comment ça marche",
+      "title": "De la candidature à votre première séance",
+      "description": "Un parcours clair, en ligne, pour garantir aux familles des tuteurs de confiance.",
+      "step": "Étape {number}",
+      "items": {
+        "profile": {
+          "title": "Créez votre profil",
+          "text": "Matières, niveaux, expérience et disponibilités, en quelques minutes."
+        },
+        "documents": {
+          "title": "Vos documents",
+          "text": "Déposez votre relevé de notes ou votre diplôme ; l'équipe les vérifie."
+        },
+        "training": {
+          "title": "La formation",
+          "text": "Des modules courts sur la plateforme, la sécurité et la pédagogie."
+        },
+        "exam": {
+          "title": "Examen et entretien",
+          "text": "Un court examen en ligne et un échange avec notre équipe."
+        },
+        "start": {
+          "title": "Vos premières séances",
+          "text": "Profil approuvé et visible : les familles peuvent vous réserver."
+        }
+      }
+    },
+    "profile": {
+      "eyebrow": "Qui nous recherchons",
+      "title": "Des personnes passionnées qui savent expliquer",
+      "description": "Étudiants avancés, enseignants, professionnels : si vous maîtrisez une matière et aimez transmettre, votre place est ici.",
+      "items": {
+        "knowledge": "Une solide maîtrise des matières que vous souhaitez enseigner",
+        "studies": "Des études en cours ou terminées (un justificatif est demandé)",
+        "language": "Enseigner en français, en anglais ou dans les deux langues",
+        "equipment": "Un ordinateur, une webcam et une connexion stable pour les séances en ligne",
+        "care": "Patience, bienveillance et envie d'aider chaque élève à progresser"
+      },
+      "local": "Vous êtes à Edmonton ? Découvrez notre communauté locale.",
+      "localCta": "Tutorat à Edmonton"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": {
+        "earn": {
+          "q": "Combien vais-je gagner ?",
+          "a": "Votre taux horaire dépend du niveau enseigné et de votre palier. Utilisez le simulateur ci-dessus : il est calculé avec la vraie grille de rémunération de FutureTutor."
+        },
+        "paid": {
+          "q": "Quand et comment suis-je payé ?",
+          "a": "Après chaque séance terminée, votre versement est lancé automatiquement 24 h plus tard vers votre compte bancaire, via Stripe. Le délai d'arrivée dépend ensuite de votre banque."
+        },
+        "experience": {
+          "q": "Faut-il déjà avoir enseigné ?",
+          "a": "Non. Une solide maîtrise de vos matières et l'envie d'expliquer suffisent ; la formation offerte vous prépare à vos premières séances."
+        },
+        "duration": {
+          "q": "Combien de temps prend la validation ?",
+          "a": "Cela dépend surtout de vous : le temps de déposer vos documents, de suivre la formation, de passer l'examen et l'entretien. Notre équipe traite chaque étape rapidement."
+        },
+        "mode": {
+          "q": "Les séances sont-elles en ligne ou en personne ?",
+          "a": "Les séances se donnent en ligne pour le moment, dans notre classe virtuelle intégrée. Le tutorat en personne arrivera bientôt."
+        },
+        "hours": {
+          "q": "Combien d'heures dois-je donner ?",
+          "a": "Aucun minimum : vous indiquez vos disponibilités et vous acceptez les séances qui vous conviennent."
+        }
+      }
+    },
+    "cta": {
+      "title": "Prêt à faire la différence ?",
+      "description": "Créez votre profil en quelques minutes. Notre équipe vous accompagne à chaque étape.",
+      "primary": "Postuler maintenant",
+      "secondary": "Ressources pour tuteurs"
+    }
+  },
   "adminAlertEmail": {
     "categoryLabel": "Catégorie",
     "immediateDangerLabel": "Danger immédiat signalé",

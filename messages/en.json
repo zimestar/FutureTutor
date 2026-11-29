@@ -4108,6 +4108,173 @@
     "noAction": "There's nothing else you need to do. Questions? Write to support@futuretutor.ca.", "cta": "See tutors", "footer": "You receive this email because you made a matching request on FutureTutor."
   },
   "promoBanner": { "label": "Promotional offer", "dismiss": "Dismiss the offer" },
+  "tutorLanding": {
+    "hero": {
+      "eyebrow": "Become a FutureTutor tutor",
+      "titleStart": "Teach what you love,",
+      "titleEmphasis": "on your schedule.",
+      "description": "Join a Canadian platform that finds you students, gives you the tools and pays you automatically after every session.",
+      "range": "From {min} to {max} an hour, depending on the level",
+      "primary": "Apply now",
+      "secondary": "Estimate my earnings",
+      "imageAlt": "A tutor wearing a headset teaches an online session at her laptop",
+      "cardPayoutTitle": "Payout sent",
+      "cardPayoutMeta": "24 h after the session, automatically",
+      "cardRequest": "New tutoring request",
+      "trust": {
+        "payout": "Paid 24 h after every session",
+        "schedule": "You choose your hours",
+        "classroom": "Virtual classroom included",
+        "training": "Free training"
+      }
+    },
+    "simulator": {
+      "eyebrow": "Earnings simulator",
+      "title": "How much can you earn?",
+      "description": "Calculated with FutureTutor's real pay grid. Pick a level, your hours per week and your tier.",
+      "levelLabel": "Level you teach",
+      "hoursLabel": "Tutoring hours per week",
+      "hoursValue": "{count} h",
+      "tierLabel": "Your tier",
+      "tierHelp": "Everyone starts at the New tier. The team moves you up based on your experience, reviews and sessions.",
+      "tiers": {
+        "NEW": "New",
+        "VERIFIED": "Verified",
+        "SENIOR": "Senior",
+        "ELITE": "Elite"
+      },
+      "monthLabel": "Estimated earnings per month",
+      "hourLabel": "Per hour",
+      "weekLabel": "Per week",
+      "growth": "At the Elite tier, the same schedule would bring about {amount} a month.",
+      "disclaimer": "Estimate: amount paid by FutureTutor before your taxes. Actual earnings depend on the sessions booked."
+    },
+    "benefits": {
+      "eyebrow": "Why FutureTutor",
+      "title": "Everything you need to teach with peace of mind",
+      "items": {
+        "pay": {
+          "title": "Paid quickly",
+          "text": "Your payout is sent automatically 24 h after each completed session, straight to your bank account through Stripe."
+        },
+        "schedule": {
+          "title": "Your hours, your rules",
+          "text": "Set your availability; families only book inside your time slots. You stay in control of your calendar."
+        },
+        "families": {
+          "title": "Families come to you",
+          "text": "Your profile shows up in search, and quick match sends you requests that fit you."
+        },
+        "tools": {
+          "title": "Built-in tools",
+          "text": "Virtual classroom, shared whiteboard, a library of study sheets and Ika, the AI assistant: nothing to install."
+        },
+        "training": {
+          "title": "Training and support",
+          "text": "Free training before your first sessions, and a team ready to help you."
+        },
+        "growth": {
+          "title": "Pay that grows with you",
+          "text": "Four tiers: your hourly rate goes up as you gain experience and reviews."
+        }
+      }
+    },
+    "tiers": {
+      "eyebrow": "Progression",
+      "title": "Four tiers, one goal: helping you grow",
+      "description": "Your tier is set by the FutureTutor team based on your experience, your reviews and the number of sessions you've given.",
+      "step": "Tier {number}",
+      "names": {
+        "NEW": "New",
+        "VERIFIED": "Verified",
+        "SENIOR": "Senior",
+        "ELITE": "Elite"
+      },
+      "how": {
+        "NEW": "Your starting point as soon as your profile is approved.",
+        "VERIFIED": "Degrees and experience confirmed by the team.",
+        "SENIOR": "Solid experience and excellent reviews from families.",
+        "ELITE": "The most experienced, best-rated tutors on the platform."
+      }
+    },
+    "process": {
+      "eyebrow": "How it works",
+      "title": "From application to your first session",
+      "description": "A clear online path so families get tutors they can trust.",
+      "step": "Step {number}",
+      "items": {
+        "profile": {
+          "title": "Create your profile",
+          "text": "Subjects, levels, experience and availability, in a few minutes."
+        },
+        "documents": {
+          "title": "Your documents",
+          "text": "Upload your transcript or diploma; the team reviews them."
+        },
+        "training": {
+          "title": "Training",
+          "text": "Short modules on the platform, safety and teaching."
+        },
+        "exam": {
+          "title": "Exam and interview",
+          "text": "A short online exam and a conversation with our team."
+        },
+        "start": {
+          "title": "Your first sessions",
+          "text": "Profile approved and visible: families can book you."
+        }
+      }
+    },
+    "profile": {
+      "eyebrow": "Who we're looking for",
+      "title": "Passionate people who know how to explain",
+      "description": "Advanced students, teachers, professionals: if you master a subject and love passing it on, you belong here.",
+      "items": {
+        "knowledge": "Solid command of the subjects you want to teach",
+        "studies": "Current or completed studies (proof is requested)",
+        "language": "Teaching in French, English or both",
+        "equipment": "A computer, a webcam and a stable connection for online sessions",
+        "care": "Patience, kindness and the drive to help every student progress"
+      },
+      "local": "Based in Edmonton? Discover our local community.",
+      "localCta": "Tutoring in Edmonton"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "earn": {
+          "q": "How much will I earn?",
+          "a": "Your hourly rate depends on the level you teach and your tier. Use the simulator above: it is calculated with FutureTutor's real pay grid."
+        },
+        "paid": {
+          "q": "When and how am I paid?",
+          "a": "After each completed session, your payout is sent automatically 24 h later to your bank account through Stripe. How long it takes to arrive then depends on your bank."
+        },
+        "experience": {
+          "q": "Do I need teaching experience?",
+          "a": "No. A solid command of your subjects and the wish to explain are enough; the free training prepares you for your first sessions."
+        },
+        "duration": {
+          "q": "How long does approval take?",
+          "a": "Mostly up to you: the time to upload your documents, complete the training, and take the exam and interview. Our team handles each step quickly."
+        },
+        "mode": {
+          "q": "Are sessions online or in person?",
+          "a": "Sessions are online for now, in our built-in virtual classroom. In-person tutoring is coming soon."
+        },
+        "hours": {
+          "q": "How many hours do I have to give?",
+          "a": "No minimum: you set your availability and accept the sessions that suit you."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to make a difference?",
+      "description": "Create your profile in a few minutes. Our team supports you at every step.",
+      "primary": "Apply now",
+      "secondary": "Resources for tutors"
+    }
+  },
   "adminAlertEmail": {
     "categoryLabel": "Category",
     "immediateDangerLabel": "Immediate danger reported",

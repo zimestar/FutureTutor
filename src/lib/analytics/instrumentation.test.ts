@@ -193,11 +193,25 @@ describe("DATA-2 financial reachability — zero across every file this mission 
     ["components", "marketing", "TrackedLink.tsx"],
   ];
 
+  // TUTOR-LANDING2 — the one deliberate exception: become-a-tutor shows the
+  // public pay grid (earnings simulator) through the read-only
+  // src/lib/tutorEarnings.ts module. Those references are removed before the
+  // check, and that module is held to "read the grid, nothing else" below.
+  const READ_ONLY_RATE_CARD = /TutorEarningsSimulator|loadTutorPayoutGrid|@\/lib\/tutorEarnings|cardPayout\w*|"payout"/g;
+
   it.each(dataTwoFiles.map((segments) => ({ segments, label: segments.join("/") })))(
     "$label never references Stripe/payment/pricing/financial symbols",
     ({ segments }) => {
-      const source = readFileSync(join(root, ...segments), "utf8");
+      const source = readFileSync(join(root, ...segments), "utf8").replace(READ_ONLY_RATE_CARD, "");
       expect(source).not.toMatch(/stripe|calculateCustomerPrice|TutorEarning|TutorTransfer|refund|payout/i);
     },
   );
+
+  it("the earnings simulator only reads the pay grid (no Stripe, no money, no writes)", () => {
+    const rateCard = readFileSync(join(root, "lib", "tutorEarnings.ts"), "utf8");
+    expect(rateCard).toContain("db.tutorBasePayoutRule.findMany");
+    expect(rateCard).not.toMatch(/stripe|TutorTransfer|tutorEarning\.|refund|\.(create|update|upsert|delete)\w*\(/i);
+    const simulator = readFileSync(join(root, "components", "marketing", "TutorEarningsSimulator.tsx"), "utf8");
+    expect(simulator).not.toMatch(/@\/lib\/db|stripe|"use server"|fetch\(/i);
+  });
 });
