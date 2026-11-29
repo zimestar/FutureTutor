@@ -10,8 +10,10 @@ type AdminNavGroup = "overviewGroup" | "peopleGroup" | "activityGroup" | "trustG
  * DESIGN-SYSTEM2 — the admin sidebar, by purpose. Each item still requires its
  * own permission; a group with no permitted item simply disappears.
  */
-const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; permission: AdminPermission; activePrefix?: string }> = [
+const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; permission: AdminPermission; activePrefix?: string; superAdminOnly?: boolean }> = [
   { key: "overview", href: "/admin", group: "overviewGroup", permission: "ADMIN_DASHBOARD_VIEW" },
+  // ADMIN-AI1 — Claude in the dashboard; phase 1 is reserved to the super administrator.
+  { key: "adminAssistant", href: "/admin/assistant", group: "overviewGroup", permission: "ADMIN_DASHBOARD_VIEW", superAdminOnly: true },
   // One entry for tutors: the applications board and the full list are two
   // tabs of the same section (see AdminTutorsTabs).
   { key: "tutors", href: "/admin/tutors/pipeline", group: "peopleGroup", permission: "ADMIN_TUTORS_READ", activePrefix: "/admin/tutors" },
@@ -43,7 +45,7 @@ export async function adminNavItems(tNav: (key: string) => string, user: AdminNa
     ? new Set(items.map((item) => item.permission))
     : new Set((await db.adminPermissionAssignment.findMany({ where: { userId: user.id }, select: { permission: true } })).map((row) => row.permission));
   return items
-    .filter((item) => allowed.has(item.permission))
+    .filter((item) => allowed.has(item.permission) && (!item.superAdminOnly || user.role === "SUPER_ADMIN"))
     .map((item) => ({
       label: tNav(item.key),
       href: item.href,

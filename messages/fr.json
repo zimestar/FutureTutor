@@ -1491,6 +1491,7 @@
     },
     "nav": {
       "overview": "Aperçu",
+      "adminAssistant": "Assistant IA",
       "assistant": "Ika · Assistant IA",
       "safetyReports": "Signalements de sécurité",
       "peopleGroup": "Tuteurs et familles",
@@ -1999,6 +2000,24 @@
   },
   "admin": {
     "roles": {"STUDENT": "Élève", "PARENT": "Parent", "TUTOR": "Tuteur", "ADMIN": "Administrateur", "SUPER_ADMIN": "Super-administrateur"},
+    "assistant": {
+      "title": "Assistant FutureTutor", "subtitle": "Propulsé par Claude · consultation seulement pour l'instant",
+      "greeting": "Bonjour {name} 👋", "intro": "Posez une question ou dictez-la. Je consulte la plateforme et je vous réponds.",
+      "briefingPrompt": "Bonjour ! Fais-moi le briefing du jour : ce qui demande mon attention aujourd'hui, du plus urgent au moins urgent, et par quoi je devrais commencer.",
+      "placeholder": "Demandez n'importe quoi sur la plateforme…", "listening": "Je vous écoute… parlez, puis appuyez sur Envoyer.",
+      "micStart": "Dicter au micro", "micStop": "Arrêter la dictée", "send": "Envoyer", "newConversation": "Nouvelle conversation", "thinking": "Je consulte la plateforme…",
+      "footnote": "L'assistant ne modifie rien pour l'instant et ne touche jamais à l'argent. Vérifiez les informations importantes.",
+      "notConfigured": "L'assistant n'est pas encore configuré sur cet environnement (clé ANTHROPIC_ADMIN_API_KEY manquante).",
+      "suggestions": {
+        "briefing": { "label": "Briefing du jour", "prompt": "Fais-moi le briefing du jour." },
+        "leads": { "label": "Familles à jumeler", "prompt": "Quelles familles attendent un tuteur ? Pour chacune, propose-moi les tuteurs qui correspondent." },
+        "applications": { "label": "Candidatures en attente", "prompt": "Quels candidats tuteurs attendent une action de l'équipe, et que dois-je faire pour chacun ?" },
+        "revenue": { "label": "Revenus du mois", "prompt": "Résume-moi les revenus des 30 derniers jours : encaissé, remboursé, payé aux tuteurs et marge." },
+        "sessions": { "label": "Séances de la semaine", "prompt": "Quelles séances sont prévues cette semaine, et y a-t-il des problèmes ?" }
+      },
+      "tools": { "get_daily_briefing": "Briefing du jour", "search_users": "Recherche de comptes", "get_user_overview": "Fiche du compte", "list_tutor_applications": "Candidatures", "get_tutor": "Dossier du tuteur", "find_tutors": "Recherche de tuteurs", "list_matching_leads": "Familles à jumeler", "list_bookings": "Réservations", "get_revenue_summary": "Revenus" },
+      "errors": { "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.", "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.", "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.", "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.", "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.", "FORBIDDEN": "Cet assistant est réservé au super administrateur.", "REFUSED": "Je ne peux pas répondre à cette demande.", "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper." }
+    },
     "matchingLeads": {
       "title": "Familles à jumeler", "description": "Familles qui n'ont pas trouvé de tuteur. Recontactez-les sous 24 h et assignez-leur un tuteur.",
       "empty": "Aucune demande dans cette catégorie.", "overdue": "En retard (+24 h)", "back": "Retour aux demandes",
