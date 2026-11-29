@@ -13,7 +13,7 @@ import { CANADIAN_PROVINCES_AND_TERRITORIES } from "@/lib/canadianProvinces";
 /** DESIGN-SYSTEM3 — `initialRole` lets a page link preselect the account
  * type (e.g. "Create a parent account" -> /signup?role=parent). The visitor
  * can still change it; nothing is submitted without their action. */
-export function SignupForm({ initialRole = "STUDENT", referralToken }: { initialRole?: "STUDENT" | "TUTOR" | "PARENT"; /** REFERRAL1 — invitation link token, kept only for a tutor signup. */ referralToken?: string } = {}) {
+export function SignupForm({ initialRole = "STUDENT", referralToken, familyReferralCode }: { initialRole?: "STUDENT" | "TUTOR" | "PARENT"; /** REFERRAL1 — invitation link token, kept only for a tutor signup. */ referralToken?: string; /** FAMILY-REFERRAL1 — another family's link code, kept only for a parent or student signup. */ familyReferralCode?: string } = {}) {
   const t = useTranslations("auth.signup");
   // BETA-UX-PROVINCES1 — display-only full names for the canonical
   // AB/BC/... codes; the <option value> (submitted/stored) stays the
@@ -62,7 +62,12 @@ export function SignupForm({ initialRole = "STUDENT", referralToken }: { initial
         ))}
         <input type="hidden" name="role" value={role} />
         {referralToken && role === "TUTOR" && <input type="hidden" name="ref" value={referralToken} />}
+        {familyReferralCode && role !== "TUTOR" && <input type="hidden" name="parrain" value={familyReferralCode} />}
       </div>
+
+      {familyReferralCode && role !== "TUTOR" && (
+        <p className="rounded-xl border border-mint-100 bg-mint-50 px-4 py-3 text-sm font-semibold text-navy">{t("familyReferralNotice")}</p>
+      )}
 
       <div className="grid grid-cols-2 gap-4">
         <div>

@@ -1,6 +1,7 @@
 "use server";
 
 import { attachReferralOnSignup } from "@/services/tutorReferrals";
+import { attachFamilyReferralOnSignup } from "@/services/familyReferrals";
 import bcrypt from "bcryptjs";
 import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -151,6 +152,11 @@ export async function registerAction(
   if (role === "TUTOR") {
     const ref = formData.get("ref");
     await attachReferralOnSignup({ userId: newUser.id, email, token: typeof ref === "string" ? ref : null });
+  }
+  // FAMILY-REFERRAL1 — a family that signed up from another family's link gets its welcome code.
+  if (role === "PARENT" || role === "STUDENT") {
+    const parrain = formData.get("parrain");
+    await attachFamilyReferralOnSignup({ userId: newUser.id, role, rawCode: typeof parrain === "string" ? parrain : null, locale: locale === "en" ? "en" : "fr" });
   }
 
   // BETA-EMAILVERIFY1 — no auto sign-in. The account exists with

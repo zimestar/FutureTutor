@@ -8,6 +8,7 @@ import { adminNavItems } from "@/lib/adminNav";
 import { requireActiveAdmin, requireAdminPermission } from "@/services/adminPermissions";
 import { advanceReferrals, listReferralsForAdmin, TUTOR_REFERRAL_QUALIFYING_SESSIONS } from "@/services/tutorReferrals";
 import { PayReferralBonusButton } from "@/components/admin/PayReferralBonusButton";
+import { listFamilyReferralsForAdmin } from "@/services/familyReferrals";
 
 /**
  * REFERRAL1 — tutor referrals and their bonuses. Viewing needs
@@ -26,7 +27,7 @@ export default async function AdminReferralsPage({ params }: { params: Promise<{
   const admin = await requireActiveAdmin(session);
   // Bring statuses up to date before showing them (idempotent).
   await advanceReferrals().catch(() => undefined);
-  const [t, tNav, referrals] = await Promise.all([getTranslations({ locale, namespace: "admin.referrals" }), getTranslations({ locale, namespace: "dashboard.nav" }), listReferralsForAdmin()]);
+  const [t, tNav, referrals, tFam, familyReferrals] = await Promise.all([getTranslations({ locale, namespace: "admin.referrals" }), getTranslations({ locale, namespace: "dashboard.nav" }), listReferralsForAdmin(), getTranslations({ locale, namespace: "familyReferralsAdmin" }), listFamilyReferralsForAdmin()]);
   const money = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" });
   const day = new Intl.DateTimeFormat(locale === "fr" ? "fr-CA" : "en-CA", { dateStyle: "medium", timeZone: "America/Edmonton" });
   const due = referrals.filter((r) => r.status === "QUALIFIED");
@@ -100,6 +101,58 @@ export default async function AdminReferralsPage({ params }: { params: Promise<{
           </table>
         </div>
       )}
+
+      {/* FAMILY-REFERRAL1 — families invited by families (rewards are personal codes, nothing to pay). */}
+      <section className="mt-12" aria-labelledby="family-referrals-title">
+        <h2 id="family-referrals-title" className="text-xl font-bold text-navy">{tFam("title")}</h2>
+        <p className="mt-1 max-w-3xl text-sm text-slate">{tFam("description")}</p>
+        {familyReferrals.length === 0 ? (
+          <p className="mt-4 rounded-xl border border-dashed border-neutral-300 bg-white p-8 text-center text-slate">{tFam("empty")}</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-off-white text-xs uppercase tracking-wide text-slate">
+                <tr>
+                  <th className="px-4 py-3">{tFam("referrer")}</th>
+                  <th className="px-4 py-3">{tFam("referee")}</th>
+                  <th className="px-4 py-3">{tFam("signedUp")}</th>
+                  <th className="px-4 py-3">{tFam("status")}</th>
+                  <th className="px-4 py-3">{tFam("welcomeCode")}</th>
+                  <th className="px-4 py-3">{tFam("rewardCode")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {familyReferrals.map((r) => (
+                  <tr key={r.id} className="border-t border-neutral-100 align-top">
+                    <td className="px-4 py-3">
+                      <p className="font-semibold text-navy">{r.referrer?.name ?? tFam("none")}</p>
+                      <p className="text-xs text-slate">{r.referrer?.email}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-semibold text-navy">{r.referee?.name ?? tFam("none")}</p>
+                      <p className="text-xs text-slate">{r.referee?.email}</p>
+                    </td>
+                    <td className="px-4 py-3 text-slate">{day.format(r.signedUpAt)}</td>
+                    <td className="px-4 py-3"><Badge variant={r.status === "QUALIFIED" ? "mint" : "outline"}>{tFam(`statuses.${r.status}`)}</Badge></td>
+                    {[r.welcome, r.reward].map((code, index) => (
+                      <td key={index} className="px-4 py-3">
+                        {code ? (
+                          <>
+                            <p className="font-mono text-xs font-bold text-navy">{code.code}</p>
+                            <p className="text-xs text-slate">{money.format(code.amountCents / 100)} · {code.used ? tFam("used") : code.expired ? tFam("expired") : tFam("available")}</p>
+                          </>
+                        ) : (
+                          <span className="text-slate">{tFam("none")}</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </DashboardShell>
   );
 }

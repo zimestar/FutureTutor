@@ -97,6 +97,7 @@ const EXACT: Array<[string, string]> = [
   ["Referral bonus earned", "Bonus de parrainage gagné"],
   ["Referral bonus sent", "Bonus de parrainage versé"],
   ["Referral bonus to pay", "Bonus de parrainage à verser"],
+  ["Thank you for your referral", "Merci pour votre parrainage"],
   // Matching (stored in French for the team, in the family's language for families)
   ["A family is looking for a tutor", "Une famille cherche un tuteur"],
   ["Our matching team is on it", "Notre équipe de jumelage s'en occupe"],
@@ -134,6 +135,7 @@ interface Pattern {
   toEn: (m: RegExpMatchArray) => string;
 }
 const PATTERNS: Pattern[] = [
+  { en: /^The family you referred has completed its first session\. Your code (\S+) gives you \$(\d+) off your next session\.$/, fr: /^La famille que vous avez parrainée a eu sa première séance\. Votre code (\S+) vous donne (\d+) \$ de rabais sur votre prochaine séance\.$/, toFr: (m) => `La famille que vous avez parrainée a eu sa première séance. Votre code ${m[1]} vous donne ${m[2]} $ de rabais sur votre prochaine séance.`, toEn: (m) => `The family you referred has completed its first session. Your code ${m[1]} gives you $${m[2]} off your next session.` },
   { en: /^(.+) has completed (\d+) sessions\. Your referral bonus will be paid to you soon\.$/, fr: /^(.+) a donné (\d+) séances\. Votre bonus de parrainage vous sera versé bientôt\.$/, toFr: (m) => `${m[1]} a donné ${m[2]} séances. Votre bonus de parrainage vous sera versé bientôt.`, toEn: (m) => `${m[1]} has completed ${m[2]} sessions. Your referral bonus will be paid to you soon.` },
   { en: /^(.+) referred (.+), who has completed (\d+) sessions\. Pay the referral bonus\.$/, fr: /^(.+) a parrainé (.+), qui a donné (\d+) séances\. Versez le bonus de parrainage\.$/, toFr: (m) => `${m[1]} a parrainé ${m[2]}, qui a donné ${m[3]} séances. Versez le bonus de parrainage.`, toEn: (m) => `${m[1]} referred ${m[2]}, who has completed ${m[3]} sessions. Pay the referral bonus.` },
   { en: /^(.+) submitted an application\. Their documents are ready for review\.$/, fr: /^(.+) a soumis une candidature\. Ses documents sont prêts à être examinés\.$/, toFr: (m) => `${m[1]} a soumis une candidature. Ses documents sont prêts à être examinés.`, toEn: (m) => `${m[1]} submitted an application. Their documents are ready for review.` },
@@ -188,6 +190,7 @@ export type NotificationCategory = "booking" | "payment" | "refund" | "session" 
 export function notificationCategory(type: string): NotificationCategory {
   if (type.startsWith("payment.refund")) return "refund";
   if (type === "tutor_transfer.completed" || type.startsWith("tutor_referral.")) return "payout";
+  if (type.startsWith("family_referral.")) return "payment";
   if (type.startsWith("payment.") || type.startsWith("stripe.")) return "payment";
   if (type.startsWith("booking.")) return "booking";
   if (type.startsWith("session.")) return "session";

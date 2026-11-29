@@ -2895,24 +2895,28 @@ enum PromotionDiscountType {
 }
 
 model Promotion {
-  id               String                @id @default(cuid())
-  code             String                @unique
-  name             String
-  discountType     PromotionDiscountType
+  id                 String                @id @default(cuid())
+  code               String                @unique
+  name               String
+  discountType       PromotionDiscountType
   /// Cents for AMOUNT, percent (1–100) for PERCENT.
-  discountValue    Int
+  discountValue      Int
   /// Optional ceiling for PERCENT codes, in cents.
-  maxDiscountCents Int?
-  firstBookingOnly Boolean               @default(true)
-  maxRedemptions   Int?
-  startsAt         DateTime              @default(now())
-  endsAt           DateTime?
-  isActive         Boolean               @default(true)
-  createdByUserId  String?
-  createdAt        DateTime              @default(now())
-  updatedAt        DateTime              @updatedAt
+  maxDiscountCents   Int?
+  firstBookingOnly   Boolean               @default(true)
+  maxRedemptions     Int?
+  startsAt           DateTime              @default(now())
+  endsAt             DateTime?
+  isActive           Boolean               @default(true)
+  /// FAMILY-REFERRAL1 — personal code: only this account can use it (hidden from the admin list).
+  restrictedToUserId String?
+  createdByUserId    String?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
 
   redemptions PromotionRedemption[]
+
+  @@index([restrictedToUserId])
 }
 
 model PromotionRedemption {
@@ -2987,5 +2991,36 @@ model TutorReferral {
   updatedAt              DateTime            @updatedAt
 
   @@index([referrerTutorProfileId, status])
+  @@index([status])
+}
+
+// FAMILY-REFERRAL1 — families invite families. The new family gets a personal
+// welcome code; once its first session is completed, the referrer gets a
+// personal thank-you code. Codes only (margin-capped promotions): no money moves.
+enum FamilyReferralStatus {
+  SIGNED_UP
+  QUALIFIED
+  CANCELLED
+}
+
+model FamilyReferralLink {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  code      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model FamilyReferral {
+  id                 String               @id @default(cuid())
+  referrerUserId     String
+  refereeUserId      String               @unique
+  status             FamilyReferralStatus @default(SIGNED_UP)
+  welcomePromotionId String?              @unique
+  rewardPromotionId  String?              @unique
+  signedUpAt         DateTime             @default(now())
+  qualifiedAt        DateTime?
+  updatedAt          DateTime             @updatedAt
+
+  @@index([referrerUserId, status])
   @@index([status])
 }

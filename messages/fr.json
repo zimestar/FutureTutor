@@ -996,6 +996,7 @@
       "roleStudentDescription": "Apprendre pour vous-même",
       "roleParentDescription": "Accompagner un apprenant",
       "roleTutorDescription": "Transmettre votre expertise",
+      "familyReferralNotice": "Une famille vous a invité : 10 $ de rabais vous attendent sur votre première séance.",
       "firstNameLabel": "Prénom",
       "lastNameLabel": "Nom",
       "emailLabel": "Courriel",
@@ -4396,6 +4397,53 @@
       "description": "Créez votre profil en quelques minutes. Notre équipe vous accompagne à chaque étape.",
       "primary": "Postuler maintenant",
       "secondary": "Ressources pour tuteurs"
+    }
+  },
+  "familyReferrals": {
+    "title": "Parrainez une famille, recevez {amount}",
+    "description": "Partagez votre lien. La famille invitée reçoit {welcome} de rabais sur sa première séance, et vous recevez un code de {reward} dès que cette séance a eu lieu.",
+    "linkLabel": "Votre lien personnel",
+    "copy": "Copier",
+    "copied": "Copié",
+    "share": "Partager",
+    "shareText": "J'utilise FutureTutor pour le tutorat. Inscris-toi avec mon lien : tu auras {amount} de rabais sur ta première séance.",
+    "note": "Les rabais s'appliquent automatiquement au prix de la séance. Le tuteur est toujours payé en entier.",
+    "listTitle": "Familles parrainées",
+    "empty": "Aucune famille pour l'instant. Partagez votre lien avec vos proches, collègues ou parents de l'école.",
+    "aFamily": "Une famille",
+    "statuses": {
+      "SIGNED_UP": "Inscrite",
+      "QUALIFIED": "1re séance faite",
+      "CANCELLED": "Annulé"
+    },
+    "rewardCode": "Votre code :",
+    "used": "Utilisé",
+    "expired": "Expiré",
+    "useCode": "Utiliser mon code",
+    "validUntil": "valable jusqu'au {date}",
+    "welcome": {
+      "title": "Votre cadeau de bienvenue : {amount} de rabais",
+      "description": "Il s'applique à votre première séance. Votre code :"
+    }
+  },
+  "familyReferralsAdmin": {
+    "title": "Parrainage familles",
+    "description": "Familles inscrites grâce au lien d'une autre famille. Les récompenses sont des codes personnels (rabais pris sur la marge) : rien à verser.",
+    "empty": "Aucun parrainage de famille pour l'instant.",
+    "referrer": "Parrain",
+    "referee": "Famille invitée",
+    "signedUp": "Inscription",
+    "status": "Statut",
+    "welcomeCode": "Code bienvenue",
+    "rewardCode": "Code merci",
+    "none": "—",
+    "used": "utilisé",
+    "expired": "expiré",
+    "available": "disponible",
+    "statuses": {
+      "SIGNED_UP": "Inscrite",
+      "QUALIFIED": "Qualifiée",
+      "CANCELLED": "Annulé"
     }
   },
   "tutorReferrals": {

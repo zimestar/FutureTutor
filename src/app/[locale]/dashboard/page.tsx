@@ -20,6 +20,9 @@ import { listBookableStudentsForActor } from "@/services/learnerSelection";
 import { getStudentDashboardNavItems } from "@/lib/dashboardNav";
 import { formatBookingTime } from "@/lib/utils";
 import { resolveUpcomingBookings } from "@/lib/dashboardUpcomingSessions";
+import { FamilyReferralCard } from "@/components/dashboard/FamilyReferralCard";
+import { getFamilyReferralOverview } from "@/services/familyReferrals";
+import { getAppBaseUrl } from "@/lib/appUrl";
 
 const LOGIN_STATUS_BADGE_VARIANT: Record<GuardianVisibleStudentLoginStatus, "mint" | "outline"> = {
   ACTIVE: "mint",
@@ -40,6 +43,28 @@ const LEARNER_TONES = [
 
 function profileFieldsFilled(studentProfile: { academicLevelId: string | null; province: string | null; city: string | null }) {
   return [studentProfile.academicLevelId, studentProfile.province, studentProfile.city].filter(Boolean).length;
+}
+
+/** FAMILY-REFERRAL1 — the "Invite a family" card; never breaks the dashboard. */
+async function FamilyReferralSection({ userId, locale }: { userId: string; locale: string }) {
+  let data: Awaited<ReturnType<typeof getFamilyReferralOverview>> | null = null;
+  let baseUrl = "";
+  try {
+    [data, baseUrl] = await Promise.all([getFamilyReferralOverview(userId), getAppBaseUrl()]);
+  } catch (error) {
+    console.error("[family-referrals] dashboard card failed", error instanceof Error ? error.message : String(error));
+  }
+  if (!data) return null;
+  const toDto = (code: { code: string; amountCents: number; endsAt: Date | null; used: boolean; expired: boolean } | null) => (code ? { ...code, endsAt: code.endsAt?.toISOString() ?? null } : null);
+  return (
+    <FamilyReferralCard
+      link={`${baseUrl}/${locale}/signup?parrain=${data.code}`}
+      welcome={toDto(data.welcome)}
+      referrals={data.referrals.map((r) => ({ ...r, signedUpAt: r.signedUpAt.toISOString(), reward: toDto(r.reward) }))}
+      welcomeCents={data.welcomeCents}
+      rewardCents={data.rewardCents}
+    />
+  );
 }
 
 export default async function StudentDashboardPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -143,6 +168,8 @@ export default async function StudentDashboardPage({ params }: { params: Promise
             </Surface>
           </aside>
         </div>
+
+        <FamilyReferralSection userId={user.id} locale={locale} />
       </DashboardShell>
     );
   }
@@ -259,6 +286,8 @@ export default async function StudentDashboardPage({ params }: { params: Promise
           )}
         </aside>
       </div>
+
+      <FamilyReferralSection userId={user.id} locale={locale} />
     </DashboardShell>
   );
 }

@@ -996,6 +996,7 @@
       "roleStudentDescription": "Learn for yourself",
       "roleParentDescription": "Support a learner",
       "roleTutorDescription": "Share your expertise",
+      "familyReferralNotice": "A family invited you: $10 off is waiting for you on your first session.",
       "firstNameLabel": "First name",
       "lastNameLabel": "Last name",
       "emailLabel": "Email",
@@ -4396,6 +4397,53 @@
       "description": "Create your profile in a few minutes. Our team supports you at every step.",
       "primary": "Apply now",
       "secondary": "Resources for tutors"
+    }
+  },
+  "familyReferrals": {
+    "title": "Refer a family, get {amount}",
+    "description": "Share your link. The family you invite gets {welcome} off its first session, and you get a {reward} code as soon as that session has taken place.",
+    "linkLabel": "Your personal link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "I use FutureTutor for tutoring. Sign up with my link and get {amount} off your first session.",
+    "note": "Discounts apply automatically to the session price. The tutor is always paid in full.",
+    "listTitle": "Families you referred",
+    "empty": "No families yet. Share your link with friends, colleagues or parents at school.",
+    "aFamily": "A family",
+    "statuses": {
+      "SIGNED_UP": "Signed up",
+      "QUALIFIED": "First session done",
+      "CANCELLED": "Cancelled"
+    },
+    "rewardCode": "Your code:",
+    "used": "Used",
+    "expired": "Expired",
+    "useCode": "Use my code",
+    "validUntil": "valid until {date}",
+    "welcome": {
+      "title": "Your welcome gift: {amount} off",
+      "description": "It applies to your first session. Your code:"
+    }
+  },
+  "familyReferralsAdmin": {
+    "title": "Family referrals",
+    "description": "Families who signed up from another family's link. Rewards are personal codes (discount taken from the margin): nothing to pay out.",
+    "empty": "No family referrals yet.",
+    "referrer": "Referrer",
+    "referee": "Invited family",
+    "signedUp": "Signed up",
+    "status": "Status",
+    "welcomeCode": "Welcome code",
+    "rewardCode": "Thank-you code",
+    "none": "—",
+    "used": "used",
+    "expired": "expired",
+    "available": "available",
+    "statuses": {
+      "SIGNED_UP": "Signed up",
+      "QUALIFIED": "Qualified",
+      "CANCELLED": "Cancelled"
     }
   },
   "tutorReferrals": {

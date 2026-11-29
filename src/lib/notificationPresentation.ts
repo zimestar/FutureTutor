@@ -44,6 +44,7 @@ export function resolveNotificationLink(type: string, metadata: unknown): string
   // REFERRAL1 — referral progress and bonus.
   if (type === "tutor_referral.bonus_paid") return "/tutor/payouts";
   if (type.startsWith("tutor_referral.")) return "/tutor/dashboard";
+  if (type.startsWith("family_referral.")) return "/dashboard";
   if (type.startsWith("quickmatch.")) return "/tutor/quick-match";
   // MESSAGING-MVP1C — metadata carries only { conversationId }, an opaque
   // id, never authorization: /messages/[conversationId] independently

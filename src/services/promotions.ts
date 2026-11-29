@@ -62,6 +62,8 @@ export function cappedDiscountCents(params: { raw: number; subtotalCents: number
 }
 
 async function checkEligibility(tx: Prisma.TransactionClient, promotion: Promotion, userId: string, now: Date): Promise<PromoRefusal | null> {
+  // FAMILY-REFERRAL1 — a personal code does not exist for anyone else.
+  if (promotion.restrictedToUserId && promotion.restrictedToUserId !== userId) return "NOT_FOUND";
   if (!promotion.isActive) return "INACTIVE";
   if (promotion.startsAt > now) return "NOT_STARTED";
   if (promotion.endsAt && promotion.endsAt <= now) return "EXPIRED";
@@ -144,7 +146,7 @@ export async function recordPromotionRedemption(
   if (!customerPriceQuote.promotionId || customerPriceQuote.discountCents <= 0) return;
   const promotion = await tx.promotion.findUnique({ where: { id: customerPriceQuote.promotionId } });
   // Deleted by an admin after the price was shown: stop before any capture.
-  if (!promotion) throw new PromotionUnavailableError("NOT_FOUND");
+  if (!promotion || (promotion.restrictedToUserId && promotion.restrictedToUserId !== params.userId)) throw new PromotionUnavailableError("NOT_FOUND");
   const now = params.now ?? new Date();
   if (promotion.maxRedemptions != null) {
     const used = await tx.promotionRedemption.count({ where: { promotionId: promotion.id } });
@@ -170,7 +172,8 @@ export async function recordPromotionRedemption(
 // ── Admin ────────────────────────────────────────────────────────────────
 
 export async function listPromotionsWithStats() {
-  const promotions = await db.promotion.findMany({ orderBy: { createdAt: "desc" } });
+  // Personal referral codes are followed on /admin/referrals, not here.
+  const promotions = await db.promotion.findMany({ where: { restrictedToUserId: null }, orderBy: { createdAt: "desc" } });
   const stats = await db.promotionRedemption.groupBy({ by: ["promotionId"], _count: true, _sum: { discountCents: true } });
   return promotions.map((promotion) => {
     const row = stats.find((s) => s.promotionId === promotion.id);

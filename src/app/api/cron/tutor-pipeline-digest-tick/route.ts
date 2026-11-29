@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isValidCronSecret } from "@/lib/cronAuth";
 import { runTutorPipelineDigest } from "@/services/tutorPipelineDigest";
 import { advanceReferrals } from "@/services/tutorReferrals";
+import { advanceFamilyReferrals } from "@/services/familyReferrals";
 
 /**
  * TUTOR-PIPELINE1 — daily digest of tutor applications waiting for the team,
@@ -24,5 +25,10 @@ export async function POST(request: Request) {
     console.error("[referrals] daily advance failed", error instanceof Error ? error.message : String(error));
     return null;
   });
-  return NextResponse.json({ ...result, referrals });
+  // FAMILY-REFERRAL1 — referred families whose first session is done: thank-you code to the referrer.
+  const familyReferrals = await advanceFamilyReferrals().catch((error) => {
+    console.error("[family-referrals] daily advance failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+  return NextResponse.json({ ...result, referrals, familyReferrals });
 }
