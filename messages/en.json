@@ -1518,6 +1518,7 @@
       "training": "Training",
       "exam": "Exam",
       "referrals": "Referrals",
+      "marketing": "Marketing",
       "promotions": "Promotions",
       "pricing": "Pricing",
       "quickMatch": "Quick Match",
@@ -2002,6 +2003,62 @@
     "revoke": "Revoke"
   },
   "admin": {
+    "marketing": {
+      "title": "Marketing",
+      "description": "Acquisition and conversion from FutureTutor's own data: sign-ups, first bookings, revenue, matching requests, promo codes and referrals.",
+      "periodLabel": "Period",
+      "period": "Last {days} days",
+      "kpiLabel": "Key indicators",
+      "tiles": {
+        "newFamilies": "New families signed up",
+        "firstTimePayers": "Families who paid for the first time",
+        "paidSessions": "Paid sessions",
+        "revenue": "Revenue collected (net of refunds)",
+        "newTutorApplicants": "New tutor applicants",
+        "matchingLeads": "Families to match (new requests)"
+      },
+      "delta": {
+        "vsPrevious": "{pct} vs previous period",
+        "newThisPeriod": "New this period",
+        "noChange": "No activity"
+      },
+      "weekly": {
+        "title": "Sign-ups over the last 12 weeks",
+        "description": "Families who signed up each week, and the share of them who paid a first session.",
+        "aria": "Weekly sign-up chart",
+        "families": "Families signed up",
+        "firstPayments": "First payments"
+      },
+      "conversion": {
+        "title": "New family conversion",
+        "description": "{paid} of the {signups} families who signed up in the last 90 days have already paid for a session."
+      },
+      "leads": {
+        "directoryForm": "“Can't find a tutor” form",
+        "quickMatchNoTutor": "Quick match with no tutor",
+        "stillNew": "Requests still to handle",
+        "overdue": "Overdue (over 24 h)",
+        "cta": "Handle requests"
+      },
+      "promotions": {
+        "title": "Promo codes",
+        "summary": "{count} uses this period, {amount} in discounts given.",
+        "uses": "{count, plural, one {# use} other {# uses}}",
+        "empty": "No codes used this period."
+      },
+      "referrals": {
+        "title": "Referrals",
+        "familySignups": "Referred families signed up",
+        "familyQualified": "Referred families with a first session",
+        "tutorInvites": "Tutor invitations",
+        "tutorQualified": "Referred tutors qualified",
+        "cta": "See referrals"
+      },
+      "google": {
+        "title": "Google Analytics and Search Console: to connect",
+        "description": "Site visits, traffic sources and Google rankings will appear here as soon as a Google service account has access to the Analytics property and Search Console. Nothing is estimated in the meantime."
+      }
+    },
     "roles": {"STUDENT": "Student", "PARENT": "Parent", "TUTOR": "Tutor", "ADMIN": "Admin", "SUPER_ADMIN": "Super admin"},
     "assistant": {
       "title": "FutureTutor assistant",

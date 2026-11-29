@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import type { AdminPermission } from "@/generated/prisma/enums";
 import { loadTutorPipeline } from "@/services/tutorPipelineQueue";
 import { BOOKABLE_TUTOR_WHERE } from "@/lib/tutorBookability";
+import { getMarketingOverview } from "@/services/marketingMetrics";
 
 /**
  * ADMIN-AI1 — the tools Claude may call from the admin dashboard.
@@ -463,6 +464,27 @@ export const ADMIN_TOOLS = [
         tutorEarnings: Object.fromEntries(earnings.map((e) => [e.status, { count: e._count, amount: money(e._sum.amountCents) }])),
         estimatedPlatformMargin: money(captured - refunded - tutorTotal - stripeFees),
         sessionsCompleted: completed,
+      };
+    },
+  }),
+  // MARKETING1 — the marketing dashboard's figures, so the assistant can answer
+  // acquisition and conversion questions. Counts and amounts only.
+  tool({
+    name: "get_marketing_overview",
+    description: "Marketing and growth figures for the last N days (7, 30 or 90; default 30) compared with the previous N days: new families signed up, families who paid for the first time, paid sessions, revenue collected net of refunds (CAD), new tutor applicants, matching leads (by source, still new, overdue), promo code uses and discounts, family and tutor referrals, conversion of families signed up in the last 90 days, and a 12-week sign-up trend. Website traffic and Google rankings are NOT available (Google Analytics / Search Console not connected yet).",
+    permission: "ADMIN_PAYMENTS_READ",
+    input: z.object({ days: z.union([z.literal(7), z.literal(30), z.literal(90)]).optional() }),
+    inputSchema: { type: "object", properties: { days: { type: "integer", enum: [7, 30, 90], description: "Period length in days (default 30)" } } },
+    run: async (input, { now }) => {
+      const data = await getMarketingOverview({ periodDays: input.days ?? 30, now });
+      return {
+        ...data,
+        from: isoDay(data.from),
+        to: isoDay(data.to),
+        revenue: { current: money(data.revenueCents.current), previous: money(data.revenueCents.previous) },
+        revenueCents: undefined,
+        promotions: { ...data.promotions, discount: money(data.promotions.discountCents), discountCents: undefined },
+        websiteTraffic: "not connected (Google Analytics / Search Console pending)",
       };
     },
   }),

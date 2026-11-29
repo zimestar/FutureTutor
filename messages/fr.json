@@ -1518,6 +1518,7 @@
       "training": "Formation",
       "exam": "Examen",
       "referrals": "Parrainages",
+      "marketing": "Marketing",
       "promotions": "Promotions",
       "pricing": "Tarification",
       "quickMatch": "Jumelage rapide",
@@ -2002,6 +2003,62 @@
     "revoke": "Révoquer"
   },
   "admin": {
+    "marketing": {
+      "title": "Marketing",
+      "description": "Acquisition et conversion à partir des données de FutureTutor : inscriptions, premières réservations, revenus, demandes de jumelage, codes promo et parrainages.",
+      "periodLabel": "Période",
+      "period": "{days} derniers jours",
+      "kpiLabel": "Indicateurs clés",
+      "tiles": {
+        "newFamilies": "Nouvelles familles inscrites",
+        "firstTimePayers": "Familles qui ont payé pour la 1re fois",
+        "paidSessions": "Séances payées",
+        "revenue": "Revenus encaissés (nets des remboursements)",
+        "newTutorApplicants": "Nouveaux candidats tuteurs",
+        "matchingLeads": "Familles à jumeler (nouvelles demandes)"
+      },
+      "delta": {
+        "vsPrevious": "{pct} vs période précédente",
+        "newThisPeriod": "Nouveau sur la période",
+        "noChange": "Aucune activité"
+      },
+      "weekly": {
+        "title": "Inscriptions des 12 dernières semaines",
+        "description": "Familles inscrites chaque semaine, et parmi elles la part qui a payé une première séance.",
+        "aria": "Graphique des inscriptions hebdomadaires",
+        "families": "Familles inscrites",
+        "firstPayments": "Premiers paiements"
+      },
+      "conversion": {
+        "title": "Conversion des nouvelles familles",
+        "description": "{paid} des {signups} familles inscrites dans les 90 derniers jours ont déjà payé une séance."
+      },
+      "leads": {
+        "directoryForm": "Formulaire « je ne trouve pas »",
+        "quickMatchNoTutor": "Jumelage rapide sans tuteur",
+        "stillNew": "Demandes encore à traiter",
+        "overdue": "En retard (plus de 24 h)",
+        "cta": "Traiter les demandes"
+      },
+      "promotions": {
+        "title": "Codes promo",
+        "summary": "{count} utilisations sur la période, {amount} de rabais accordés.",
+        "uses": "{count, plural, one {# utilisation} other {# utilisations}}",
+        "empty": "Aucun code utilisé sur la période."
+      },
+      "referrals": {
+        "title": "Parrainages",
+        "familySignups": "Familles parrainées inscrites",
+        "familyQualified": "Familles parrainées ayant eu leur 1re séance",
+        "tutorInvites": "Invitations de tuteurs",
+        "tutorQualified": "Tuteurs parrainés qualifiés",
+        "cta": "Voir les parrainages"
+      },
+      "google": {
+        "title": "Google Analytics et Search Console : à connecter",
+        "description": "Les visites du site, les sources de trafic et les positions dans Google s'afficheront ici dès qu'un compte de service Google aura accès à la propriété Analytics et à la Search Console. Aucune donnée n'est estimée en attendant."
+      }
+    },
     "roles": {"STUDENT": "Élève", "PARENT": "Parent", "TUTOR": "Tuteur", "ADMIN": "Administrateur", "SUPER_ADMIN": "Super-administrateur"},
     "assistant": {
       "title": "Assistant FutureTutor",

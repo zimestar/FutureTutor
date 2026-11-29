@@ -14,6 +14,8 @@ const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; pe
   { key: "overview", href: "/admin", group: "overviewGroup", permission: "ADMIN_DASHBOARD_VIEW" },
   // ADMIN-AI1 — Claude in the dashboard; phase 1 is reserved to the super administrator.
   { key: "adminAssistant", href: "/admin/assistant", group: "overviewGroup", permission: "ADMIN_DASHBOARD_VIEW", superAdminOnly: true },
+  // MARKETING1 — acquisition and conversion (shows revenue, hence the payments permission).
+  { key: "marketing", href: "/admin/marketing", group: "overviewGroup", permission: "ADMIN_PAYMENTS_READ" },
   // One entry for tutors: the applications board and the full list are two
   // tabs of the same section (see AdminTutorsTabs).
   { key: "tutors", href: "/admin/tutors/pipeline", group: "peopleGroup", permission: "ADMIN_TUTORS_READ", activePrefix: "/admin/tutors" },

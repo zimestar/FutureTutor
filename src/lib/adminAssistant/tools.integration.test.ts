@@ -18,6 +18,7 @@ const sampleInput: Record<string, unknown> = {
   list_matching_leads: { status: "OPEN" },
   list_bookings: {},
   get_revenue_summary: { from: "2026-01-01", to: "2026-12-31" },
+  get_marketing_overview: { days: 30 },
   list_admins: {},
 };
 
