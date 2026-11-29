@@ -109,6 +109,9 @@ export const RATE_LIMITS = {
   // tight enough that the safety queue cannot be flooded.
   safetyConcernByUser: { windowMs: 60 * 60_000, max: 5 } satisfies RateLimitConfig,
   safetyConcernByIp: { windowMs: 60 * 60_000, max: 20 } satisfies RateLimitConfig,
+  // MATCHING-LEADS1 — the public "I can't find a tutor" form (no account needed).
+  matchingLeadByEmail: { windowMs: 60 * 60_000, max: 3 } satisfies RateLimitConfig,
+  matchingLeadByIp: { windowMs: 60 * 60_000, max: 10 } satisfies RateLimitConfig,
 } as const;
 
 /** Checks both an identifier-scoped bucket (the primary, non-spoofable gate)

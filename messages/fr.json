@@ -776,6 +776,10 @@
     "newMarketplaceBadge": "Nouvelle plateforme",
     "emptyFiltered": "Aucun tuteur ne correspond à ces critères. Essayez d'élargir votre recherche.",
     "emptyNoTutorsYet": "On démarre tout juste — aucun tuteur ne s'est encore joint. Revenez bientôt, ou faites une demande pour devenir l'un de nos premiers tuteurs.",
+    "helpTitle": "Vous ne trouvez pas le tuteur idéal ?",
+    "helpTitleEmpty": "Aucun tuteur ne correspond ? On s'en occupe.",
+    "helpText": "Décrivez votre besoin : notre équipe de jumelage vous trouve un tuteur et vous recontacte sous 24 h.",
+    "helpCta": "Demander l'aide de l'équipe",
     "intro": {
       "heading": "Comment fonctionne la recherche de tuteurs",
       "description": "Chaque profil affiché ici appartient à un tuteur qui a complété le processus d'approbation de FutureTutor — formation, évaluation et documents requis — avant que son profil devienne public. Parcourez par matière, niveau et mode, puis comparez l'expérience et les disponibilités avant de réserver.",
@@ -1513,6 +1517,7 @@
       "exam": "Examen",
       "pricing": "Tarification",
       "quickMatch": "Jumelage rapide",
+      "matchingLeads": "Familles à jumeler",
       "payouts": "Versements",
       "tutorAgreement": "Entente des tuteurs",
       "payments": "Paiements des clients",
@@ -1994,6 +1999,18 @@
   },
   "admin": {
     "roles": {"STUDENT": "Élève", "PARENT": "Parent", "TUTOR": "Tuteur", "ADMIN": "Administrateur", "SUPER_ADMIN": "Super-administrateur"},
+    "matchingLeads": {
+      "title": "Familles à jumeler", "description": "Familles qui n'ont pas trouvé de tuteur. Recontactez-les sous 24 h et assignez-leur un tuteur.",
+      "empty": "Aucune demande dans cette catégorie.", "overdue": "En retard (+24 h)", "back": "Retour aux demandes",
+      "filters": { "OPEN": "À traiter", "NEW": "Nouvelles", "CONTACTED": "Contactées", "ASSIGNED": "Tuteur assigné", "CLOSED": "Fermées", "ALL": "Toutes" },
+      "statuses": { "NEW": "Nouvelle", "CONTACTED": "Contactée", "ASSIGNED": "Tuteur assigné", "CLOSED": "Fermée" },
+      "sources": { "QUICK_MATCH_NO_TUTOR": "Jumelage rapide sans tuteur", "DIRECTORY_REQUEST": "Formulaire « je ne trouve pas »" },
+      "roles": { "PARENT": "Parent", "STUDENT": "Élève" },
+      "modes": { "ONLINE": "En ligne", "IN_PERSON": "En personne", "BOTH": "En ligne ou en personne" },
+      "fields": { "requester": "Demandeur", "student": "Élève", "subject": "Matière", "level": "Niveau", "mode": "Format", "city": "Ville", "requestedStart": "Date souhaitée", "received": "Reçue le", "availability": "Disponibilités", "message": "Message de la famille" },
+      "emailCta": "Écrire", "callCta": "Appeler",
+      "handling": "Suivi", "statusLabel": "Statut", "assignedTutorLabel": "Tuteur assigné", "noteLabel": "Note interne", "noteHelp": "Visible seulement par l'équipe admin.", "save": "Enregistrer"
+    },
     "safetyReports": {
       "title": "Signalements de sécurité",
       "description": "Préoccupations de sécurité signalées par les tuteurs, élèves et parents. Les signalements urgents apparaissent en premier.",
@@ -2935,7 +2952,7 @@
       },
       "NO_TUTOR_FOUND": {
         "title": "Aucun tuteur disponible",
-        "description": "Nous n'avons pas trouvé de tuteur disponible pour cette demande. Vous pouvez réessayer ou parcourir les tuteurs directement."
+        "description": "Aucun tuteur n'était disponible pour cette demande — notre équipe de jumelage a été alertée et vous recontactera sous 24 h pour vous trouver un tuteur. Vous pouvez aussi réessayer ou parcourir les tuteurs directement."
       },
       "CANCELLED": {
         "title": "Demande annulée",
@@ -4019,6 +4036,34 @@
       "explore": { "heading": "Poursuivre votre recherche", "howItWorks": "Voir comment fonctionne la réservation", "chooseATutor": "Comment choisir un tuteur", "whenToGetATutor": "Quand faire appel à un tuteur", "edmonton": "Tutorat à Edmonton" }
     }
   },
+  "matchingRequest": {
+    "metaTitle": "Trouvez-moi un tuteur", "metaDescription": "Décrivez votre besoin : l'équipe de jumelage FutureTutor vous trouve un tuteur et vous recontacte sous 24 h.",
+    "badge": "Équipe de jumelage FutureTutor",
+    "heading": "On vous trouve <accent>le bon tuteur</accent>",
+    "intro": "Aucun tuteur ne correspond à votre recherche, ou aucun n'est disponible ? Dites-nous ce qu'il vous faut : une personne de notre équipe s'en occupe.",
+    "step1": { "title": "Vous décrivez votre besoin", "text": "Matière, niveau, format et disponibilités — deux minutes suffisent." },
+    "step2": { "title": "Nous cherchons pour vous", "text": "Notre équipe contacte les tuteurs approuvés qui correspondent." },
+    "step3": { "title": "Réponse sous 24 h", "text": "Nous vous recontactons avec une proposition de tuteur." },
+    "sections": { "who": "Vos coordonnées", "need": "Votre besoin" },
+    "roles": { "PARENT": "Je suis un parent", "STUDENT": "Je suis un élève" },
+    "contactName": "Votre nom", "contactEmail": "Courriel", "contactPhone": "Téléphone", "studentName": "Prénom de l'enfant", "optional": "(facultatif)",
+    "subject": "Matière", "subjectOther": "Autre / je ne sais pas", "subjectText": "Précisez", "subjectTextPlaceholder": "Ex. : Maths 20-1, lecture, préparation aux examens",
+    "level": "Niveau scolaire", "levelUnknown": "Je ne sais pas",
+    "mode": "Format", "modes": { "ONLINE": "En ligne", "IN_PERSON": "En personne", "BOTH": "En ligne ou en personne" },
+    "city": "Ville", "cityPlaceholder": "Ex. : Edmonton, Calgary",
+    "availability": "Disponibilités", "availabilityPlaceholder": "Ex. : lundi et mercredi après 16 h, samedi matin",
+    "message": "Autre chose à nous dire ?", "messagePlaceholder": "Objectifs, difficultés, examen à venir…",
+    "consent": "J'accepte que FutureTutor me contacte au sujet de cette demande. Voir la <privacy>politique de confidentialité</privacy>.",
+    "promise": "Réponse sous 24 h, sans engagement.", "submit": "Envoyer ma demande", "sending": "Envoi…",
+    "sentTitle": "Demande bien reçue !", "sentBody": "Notre équipe de jumelage a été alertée. Nous vous recontactons sous 24 h avec une proposition de tuteur. Un courriel de confirmation vient de vous être envoyé.", "backToSearch": "Retour à la recherche",
+    "errors": { "invalid": "Vérifiez les champs du formulaire.", "rateLimited": "Vous avez déjà envoyé plusieurs demandes. Réessayez dans une heure ou écrivez à support@futuretutor.ca.",
+      "field": { "contactName": "Indiquez votre nom.", "contactEmail": "Indiquez un courriel valide.", "contactPhone": "Ce numéro de téléphone n'est pas valide.", "subjectSlug": "Choisissez une matière ou précisez votre besoin.", "city": "Indiquez votre ville pour des séances en personne.", "consent": "Cochez la case pour que nous puissions vous recontacter.", "requesterRole": "Indiquez si vous êtes parent ou élève.", "tutoringMode": "Choisissez un format." } }
+  },
+  "matchingLeadEmail": {
+    "subject": "Nous cherchons votre tuteur — FutureTutor", "heading": "Bonjour {name},",
+    "intro": "Merci ! Nous avons bien reçu votre demande de tuteur.", "next": "Une personne de notre équipe de jumelage étudie votre besoin et vous recontacte sous 24 h avec une proposition de tuteur.",
+    "noAction": "Vous n'avez rien d'autre à faire. Pour toute question, écrivez à support@futuretutor.ca.", "cta": "Voir les tuteurs", "footer": "Vous recevez ce courriel parce que vous avez fait une demande de jumelage sur FutureTutor."
+  },
   "adminAlertEmail": {
     "categoryLabel": "Catégorie",
     "immediateDangerLabel": "Danger immédiat signalé",
@@ -4030,6 +4075,11 @@
     "unnamedCandidate": "Candidat sans nom",
     "digestRow": "{status} · en attente depuis {days, plural, one {# jour} other {# jours}} · {action}",
     "footer": "Vous recevez ce courriel parce que vous examinez les candidatures de tuteurs sur FutureTutor.",
+    "footerMatching": "Vous recevez ce courriel parce que vous gérez le jumelage des familles sur FutureTutor.",
+    "lead": {
+      "contact": "Contact", "email": "Courriel", "phone": "Téléphone", "student": "Élève", "subject": "Matière", "level": "Niveau", "mode": "Format", "city": "Ville", "requestedStart": "Date souhaitée", "availability": "Disponibilités", "message": "Message",
+      "modes": { "ONLINE": "En ligne", "IN_PERSON": "En personne", "BOTH": "En ligne ou en personne" }
+    },
     "nextActions": {
       "completeApplication": "Le candidat doit compléter sa candidature",
       "startReview": "Ouvrir l'examen du dossier",
@@ -4048,6 +4098,13 @@
       "none": "Rien à faire"
     },
     "events": {
+      "MATCHING_LEAD_CREATED": {
+        "subject": "Famille à jumeler : {name}",
+        "heading": "Une famille cherche un tuteur",
+        "introQuickMatch": "{name} a fait une demande de jumelage rapide, mais aucun tuteur n'était disponible. On lui a promis un retour sous 24 h.",
+        "introDirectory": "{name} ne trouve pas de tuteur et demande l'aide de l'équipe de jumelage. On lui a promis un retour sous 24 h.",
+        "cta": "Ouvrir la demande"
+      },
       "TUTOR_APPLICATION_SUBMITTED": {
         "subject": "Nouvelle candidature de tuteur : {tutorName}",
         "heading": "Nouvelle candidature de tuteur",

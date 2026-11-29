@@ -106,6 +106,11 @@ afterEach(async () => {
       await db.auditLog.deleteMany({ where: { entityId: { in: invitationIds } } });
       await db.tutorInvitation.deleteMany({ where: { id: { in: invitationIds } } });
     }
+    const leadIds = (await db.matchingLead.findMany({ where: { tutoringRequestId: { in: createdTutoringRequestIds } }, select: { id: true } })).map((lead) => lead.id);
+    await db.adminAlertNotification.deleteMany({ where: { dedupeKey: { in: leadIds.map((id) => `matchingLead:${id}`) } } });
+    await db.notification.deleteMany({ where: { OR: leadIds.map((id) => ({ dedupeKey: { startsWith: `admin_alert:matchingLead:${id}:` } })) } });
+    await db.auditLog.deleteMany({ where: { entityId: { in: leadIds } } });
+    await db.matchingLead.deleteMany({ where: { id: { in: leadIds } } });
     await db.tutoringRequest.deleteMany({ where: { id: { in: createdTutoringRequestIds } } });
     createdTutoringRequestIds.length = 0;
   }
@@ -281,6 +286,14 @@ describe("PROD-DISPATCHFIX1 — Quick Match dispatch batch progression", () => {
     expect(roundSizes).toEqual([1, 1, 1, 3, 3, 3]);
     expect(totalInvitations).toBe(12);
     expect(finalStatus).toBe("NO_TUTOR_FOUND");
+
+    // MATCHING-LEADS1 — the family is handed to the matching team, exactly once.
+    const leads = await db.matchingLead.findMany({ where: { tutoringRequestId: request.id } });
+    expect(leads).toHaveLength(1);
+    expect(leads[0]).toMatchObject({ source: "QUICK_MATCH_NO_TUTOR", status: "NEW" });
+    expect(leads[0].contactEmail).toContain("@");
+    await advanceDispatch(request.id); // a late retry never duplicates the lead
+    expect(await db.matchingLead.count({ where: { tutoringRequestId: request.id } })).toBe(1);
   });
 
   it("CASE 2: sequential=3, parallel=3, max=11 -> 1+1+1+3+3+2 = 11, never exceeding max (CASE 10 combined)", async () => {

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { MonitorSmartphone, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import { HeartHandshake, MonitorSmartphone, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { TutorSearch } from "@/components/marketing/TutorSearch";
@@ -96,7 +97,7 @@ export async function TutorDirectory({ locale, searchParams, authenticated = fal
     <>
       {/* FIND-HERO2 — light, warm hero (was a flat navy band). Same block for
           the public page and the signed-in dashboard directory. */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-blue-50 via-white to-off-white px-4 pb-12 pt-14 md:pb-16 md:pt-20">
+      <section className="relative isolate overflow-clip bg-gradient-to-b from-blue-50 via-white to-off-white px-4 pb-12 pt-14 md:pb-16 md:pt-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-24 -top-24 size-80 rounded-full bg-blue/15 blur-3xl md:size-[28rem]" />
           <div className="absolute -right-20 top-10 size-72 rounded-full bg-mint/15 blur-3xl md:size-96" />
@@ -151,11 +152,32 @@ export async function TutorDirectory({ locale, searchParams, authenticated = fal
             {results.map((tutor) => <TutorCard key={tutor.id} tutor={tutor} />)}
           </div>
         ) : (
-          <div className="rounded-lg border border-dashed border-neutral-300 bg-white p-10 text-center text-slate">
+          <div className="rounded-3xl border border-dashed border-neutral-300 bg-white p-10 text-center text-slate">
             <Badge variant="outline" className="mb-3">{t("newMarketplaceBadge")}</Badge>
             <p>{hasFilters ? t("emptyFiltered") : t("emptyNoTutorsYet")}</p>
           </div>
         )}
+        {/* MATCHING-LEADS1 — nobody fits? The matching team finds a tutor by hand. */}
+        <div className="relative mt-10 overflow-clip rounded-3xl bg-gradient-to-br from-blue via-[#1d4ed8] to-navy p-6 text-white shadow-(--shadow-pop) md:p-8">
+          <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-mint/30 blur-3xl" />
+          <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                <HeartHandshake className="size-6" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-xl font-extrabold tracking-tight">{results.length === 0 ? t("helpTitleEmpty") : t("helpTitle")}</p>
+                <p className="mt-1 max-w-xl text-white/80">{t("helpText")}</p>
+              </div>
+            </div>
+            <Link
+              href={{ pathname: "/find-tutors/request", query: { ...(subject ? { subject } : {}), ...(levelKey ? { level: levelKey } : {}), ...(modeKey ? { mode: modeKey } : {}) } }}
+              className="inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-white px-6 text-[15px] font-bold text-navy shadow-sm transition-colors hover:bg-blue-50"
+            >
+              {t("helpCta")}
+            </Link>
+          </div>
+        </div>
       </Section>
     </>
   );

@@ -9,6 +9,8 @@ import { rankCandidates } from "@/services/tutorRanking";
 import { createTutorPayoutQuoteWithTx, cancelTutorPayoutQuote, TutorPayoutRuleNotFoundError, NegativeSpreadError } from "@/services/tutorPayout";
 import { cancelLockedCustomerPriceQuote } from "@/services/customerPricing";
 import { isActualTutoringMode } from "@/lib/tutoringModeResolution";
+import { recordNoTutorFoundLead } from "@/services/matchingLeads";
+import { dispatchAdminAlertsAfterCommit } from "@/services/adminAlerts";
 
 /**
  * The single orchestrator entry point — called (a) right after a request
@@ -170,6 +172,9 @@ export async function advanceDispatch(tutoringRequestId: string): Promise<void> 
       },
       { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
     );
+    // MATCHING-LEADS1 — sends the team alert queued when the request closed
+    // to NO_TUTOR_FOUND (no-op when nothing is pending). Never throws.
+    await dispatchAdminAlertsAfterCommit();
   } catch (err) {
     // A rare Serializable conflict with a concurrent dispatch-step call for
     // the same request is not fatal — the lazy-expiry-on-read path or the
@@ -229,6 +234,10 @@ export async function closeTutoringRequest(
     { action: `quickmatch.request.${actionSuffix}`, entityType: "TutoringRequest", entityId: request.id },
     tx
   );
+
+  // MATCHING-LEADS1 — no tutor found: hand the family to the matching team
+  // (lead + admin alert + family notification), atomically with the closure.
+  if (toStatus === "NO_TUTOR_FOUND") await recordNoTutorFoundLead(tx, request.id);
 
   return true;
 }

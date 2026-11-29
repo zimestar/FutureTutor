@@ -776,6 +776,10 @@
     "newMarketplaceBadge": "New marketplace",
     "emptyFiltered": "No tutors match those filters yet. Try broadening your search.",
     "emptyNoTutorsYet": "We're just getting started — no tutors have joined yet. Check back soon, or apply to become one of our first tutors.",
+    "helpTitle": "Can't find the right tutor?",
+    "helpTitleEmpty": "No tutor matches? We'll handle it.",
+    "helpText": "Tell us what you need: our matching team finds you a tutor and gets back to you within 24 hours.",
+    "helpCta": "Ask our team for help",
     "intro": {
       "heading": "How tutor discovery works",
       "description": "Every profile you see here belongs to a tutor who completed FutureTutor's application review — training, an assessment and required documents — before their profile went public. Browse by subject, level and mode, then compare experience and availability before you book.",
@@ -1513,6 +1517,7 @@
       "exam": "Exam",
       "pricing": "Pricing",
       "quickMatch": "Quick Match",
+      "matchingLeads": "Families to match",
       "payouts": "Payouts",
       "tutorAgreement": "Tutor Agreement",
       "payments": "Payments",
@@ -1994,6 +1999,18 @@
   },
   "admin": {
     "roles": {"STUDENT": "Student", "PARENT": "Parent", "TUTOR": "Tutor", "ADMIN": "Admin", "SUPER_ADMIN": "Super admin"},
+    "matchingLeads": {
+      "title": "Families to match", "description": "Families who could not find a tutor. Contact them within 24 hours and assign a tutor.",
+      "empty": "No requests in this category.", "overdue": "Overdue (24h+)", "back": "Back to requests",
+      "filters": { "OPEN": "To handle", "NEW": "New", "CONTACTED": "Contacted", "ASSIGNED": "Tutor assigned", "CLOSED": "Closed", "ALL": "All" },
+      "statuses": { "NEW": "New", "CONTACTED": "Contacted", "ASSIGNED": "Tutor assigned", "CLOSED": "Closed" },
+      "sources": { "QUICK_MATCH_NO_TUTOR": "Quick match, no tutor", "DIRECTORY_REQUEST": "Can't-find-a-tutor form" },
+      "roles": { "PARENT": "Parent", "STUDENT": "Student" },
+      "modes": { "ONLINE": "Online", "IN_PERSON": "In person", "BOTH": "Online or in person" },
+      "fields": { "requester": "Requester", "student": "Student", "subject": "Subject", "level": "Level", "mode": "Format", "city": "City", "requestedStart": "Requested date", "received": "Received", "availability": "Availability", "message": "Family's message" },
+      "emailCta": "Email", "callCta": "Call",
+      "handling": "Follow-up", "statusLabel": "Status", "assignedTutorLabel": "Assigned tutor", "noteLabel": "Internal note", "noteHelp": "Visible to the admin team only.", "save": "Save"
+    },
     "safetyReports": {
       "title": "Safety reports",
       "description": "Safety concerns reported by tutors, students and parents. Urgent reports come first.",
@@ -2935,7 +2952,7 @@
       },
       "NO_TUTOR_FOUND": {
         "title": "No tutor was available",
-        "description": "We couldn't find an available tutor for this request. You can try again or browse tutors directly."
+        "description": "No tutor was available for this request — our matching team has been alerted and will contact you within 24 hours to find you a tutor. You can also try again or browse tutors directly."
       },
       "CANCELLED": {
         "title": "Request cancelled",
@@ -4019,6 +4036,34 @@
       "explore": { "heading": "Keep exploring", "howItWorks": "See how booking works", "chooseATutor": "How to choose a tutor", "whenToGetATutor": "When to get a tutor", "edmonton": "Tutoring in Edmonton" }
     }
   },
+  "matchingRequest": {
+    "metaTitle": "Find me a tutor", "metaDescription": "Tell us what you need: the FutureTutor matching team finds you a tutor and gets back to you within 24 hours.",
+    "badge": "FutureTutor matching team",
+    "heading": "We'll find you <accent>the right tutor</accent>",
+    "intro": "No tutor matches your search, or none is available? Tell us what you need and someone on our team will take care of it.",
+    "step1": { "title": "You describe your need", "text": "Subject, level, format and availability — it takes two minutes." },
+    "step2": { "title": "We search for you", "text": "Our team reaches out to approved tutors who fit." },
+    "step3": { "title": "Reply within 24 hours", "text": "We get back to you with a tutor proposal." },
+    "sections": { "who": "Your details", "need": "What you need" },
+    "roles": { "PARENT": "I'm a parent", "STUDENT": "I'm a student" },
+    "contactName": "Your name", "contactEmail": "Email", "contactPhone": "Phone", "studentName": "Child's first name", "optional": "(optional)",
+    "subject": "Subject", "subjectOther": "Other / not sure", "subjectText": "Details", "subjectTextPlaceholder": "E.g. Math 20-1, reading, exam prep",
+    "level": "Grade level", "levelUnknown": "Not sure",
+    "mode": "Format", "modes": { "ONLINE": "Online", "IN_PERSON": "In person", "BOTH": "Online or in person" },
+    "city": "City", "cityPlaceholder": "E.g. Edmonton, Calgary",
+    "availability": "Availability", "availabilityPlaceholder": "E.g. Monday and Wednesday after 4 p.m., Saturday morning",
+    "message": "Anything else we should know?", "messagePlaceholder": "Goals, difficulties, upcoming exam…",
+    "consent": "I agree that FutureTutor may contact me about this request. See the <privacy>privacy policy</privacy>.",
+    "promise": "Reply within 24 hours, no commitment.", "submit": "Send my request", "sending": "Sending…",
+    "sentTitle": "Request received!", "sentBody": "Our matching team has been alerted. We'll get back to you within 24 hours with a tutor proposal. A confirmation email is on its way.", "backToSearch": "Back to search",
+    "errors": { "invalid": "Please check the form fields.", "rateLimited": "You have already sent several requests. Try again in an hour or email support@futuretutor.ca.",
+      "field": { "contactName": "Enter your name.", "contactEmail": "Enter a valid email.", "contactPhone": "This phone number is not valid.", "subjectSlug": "Choose a subject or describe your need.", "city": "Enter your city for in-person sessions.", "consent": "Tick the box so we can contact you.", "requesterRole": "Tell us whether you are a parent or a student.", "tutoringMode": "Choose a format." } }
+  },
+  "matchingLeadEmail": {
+    "subject": "We're finding your tutor — FutureTutor", "heading": "Hi {name},",
+    "intro": "Thank you! We received your tutor request.", "next": "Someone on our matching team is reviewing your needs and will contact you within 24 hours with a tutor proposal.",
+    "noAction": "There's nothing else you need to do. Questions? Write to support@futuretutor.ca.", "cta": "See tutors", "footer": "You receive this email because you made a matching request on FutureTutor."
+  },
   "adminAlertEmail": {
     "categoryLabel": "Category",
     "immediateDangerLabel": "Immediate danger reported",
@@ -4030,6 +4075,11 @@
     "unnamedCandidate": "Unnamed candidate",
     "digestRow": "{status} · waiting {days, plural, one {# day} other {# days}} · {action}",
     "footer": "You receive this email because you review tutor applications on FutureTutor.",
+    "footerMatching": "You receive this email because you handle family matching on FutureTutor.",
+    "lead": {
+      "contact": "Contact", "email": "Email", "phone": "Phone", "student": "Student", "subject": "Subject", "level": "Level", "mode": "Format", "city": "City", "requestedStart": "Requested date", "availability": "Availability", "message": "Message",
+      "modes": { "ONLINE": "Online", "IN_PERSON": "In person", "BOTH": "Online or in person" }
+    },
     "nextActions": {
       "completeApplication": "Candidate must complete the application",
       "startReview": "Open the review",
@@ -4048,6 +4098,13 @@
       "none": "Nothing to do"
     },
     "events": {
+      "MATCHING_LEAD_CREATED": {
+        "subject": "Family to match: {name}",
+        "heading": "A family is looking for a tutor",
+        "introQuickMatch": "{name} made a quick-match request, but no tutor was available. They were promised a reply within 24 hours.",
+        "introDirectory": "{name} can't find a tutor and asked the matching team for help. They were promised a reply within 24 hours.",
+        "cta": "Open the request"
+      },
       "TUTOR_APPLICATION_SUBMITTED": {
         "subject": "New tutor application: {tutorName}",
         "heading": "New tutor application",

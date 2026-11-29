@@ -80,6 +80,39 @@ export function buildAdminAlertEmailContent(context: AdminAlertEmailContext): Ad
         }),
       });
     }
+  } else if (context.event === "MATCHING_LEAD_CREATED") {
+    // MATCHING-LEADS1 — everything the team needs to call the family back.
+    const tLead = createEmailTranslator(locale, "adminAlertEmail.lead");
+    const tSubjects = createEmailTranslator(locale, "subjects.items");
+    const tLevels = createEmailTranslator(locale, "gradeLevels");
+    const d = context.detail;
+    const contactName = asString(d.contactName);
+    intro = tEvent(asString(d.source) === "QUICK_MATCH_NO_TUTOR" ? "introQuickMatch" : "introDirectory", { name: contactName });
+    const subjectSlug = asString(d.subjectSlug);
+    const subject = [subjectSlug ? tSubjects(subjectSlug) : "", asString(d.subjectText)].filter(Boolean).join(" — ");
+    const levelSlug = asString(d.levelSlug);
+    const mode = asString(d.tutoringMode);
+    const startIso = asString(d.requestedStartAt);
+    const start = startIso
+      ? new Intl.DateTimeFormat(locale === "fr" ? "fr-CA" : "en-CA", { dateStyle: "full", timeStyle: "short", timeZone: "America/Edmonton" }).format(new Date(startIso))
+      : "";
+    const leadRows: Array<[string, string]> = [
+      ["contact", contactName],
+      ["email", asString(d.contactEmail)],
+      ["phone", asString(d.contactPhone)],
+      ["student", asString(d.studentName)],
+      ["subject", subject],
+      ["level", levelSlug ? tLevels(levelSlug) : ""],
+      ["mode", mode ? tLead(`modes.${mode}`) : ""],
+      ["city", asString(d.city)],
+      ["requestedStart", start],
+      ["availability", asString(d.availability)],
+      ["message", asString(d.message)],
+    ];
+    for (const [key, value] of leadRows) if (value) rows.push({ label: tLead(key), value });
+    const adminPath = asString(d.adminPath);
+    if (adminPath.startsWith("/admin/")) buttonUrl = `${context.baseUrl}/${locale}${adminPath}`;
+    return finish(tEvent("subject", { name: contactName }));
   } else if (context.event === "SAFETY_CONCERN_REPORTED") {
     // Never the reporter's description: only what tells the team how fast to act.
     const urgent = context.detail.immediateDanger === true;
@@ -107,6 +140,7 @@ export function buildAdminAlertEmailContent(context: AdminAlertEmailContext): Ad
   return finish(tEvent("subject", { tutorName }));
 
   function footer(): string {
+    if (context.event === "MATCHING_LEAD_CREATED") return t("footerMatching");
     return context.event === "SAFETY_CONCERN_REPORTED" ? t("footerSafety") : t("footer");
   }
 

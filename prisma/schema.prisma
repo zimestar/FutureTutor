@@ -2358,6 +2358,59 @@ model SafetyConcernReport {
   @@index([reporterUserId])
 }
 
+// MATCHING-LEADS1 — a family that could not find a tutor, waiting for the
+// team to find one by hand. Created automatically when a quick-match request
+// ends with no tutor (QUICK_MATCH_NO_TUTOR), or by the public "I can't find a
+// tutor" form (DIRECTORY_REQUEST, signed in or not). Contact details are
+// frozen copies; ids are plain strings so a lead (and its history) survives
+// the deletion of the account or request it came from.
+enum MatchingLeadSource {
+  QUICK_MATCH_NO_TUTOR
+  DIRECTORY_REQUEST
+}
+
+enum MatchingLeadStatus {
+  NEW
+  CONTACTED
+  ASSIGNED
+  CLOSED
+}
+
+model MatchingLead {
+  id                String             @id @default(cuid())
+  source            MatchingLeadSource
+  status            MatchingLeadStatus @default(NEW)
+  userId            String?
+  tutoringRequestId String?            @unique
+  // "PARENT" | "STUDENT" — who filled the request.
+  requesterRole     String?
+  contactName       String
+  contactEmail      String
+  contactPhone      String?
+  studentName       String?
+  // Subject / level slugs when known, plus the family's own words.
+  subjectSlug       String?
+  subjectText       String?
+  levelSlug         String?
+  tutoringMode      TutoringMode?
+  city              String?
+  province          String?
+  requestedStartAt  DateTime?
+  availability      String?            @db.Text
+  message           String?            @db.Text
+  locale            String             @default("fr")
+  adminNote         String?            @db.Text
+  assignedTutorName String?
+  handledByUserId   String?
+  contactedAt       DateTime?
+  closedAt          DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([status, createdAt])
+  @@index([contactEmail])
+}
+
 // TUTOR-PIPELINE1 — alerts sent to the admin team (in-app rows go through
 // Notification; this is the email outbox). Same design as
 // TutorApplicationNotification: content-derived dedupeKey, post-commit
@@ -2370,6 +2423,7 @@ enum AdminAlertEvent {
   TUTOR_EXAM_PASSED
   TUTOR_PIPELINE_DIGEST
   SAFETY_CONCERN_REPORTED
+  MATCHING_LEAD_CREATED
 }
 
 enum AdminAlertStatus {

@@ -22,6 +22,8 @@ const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; pe
   { key: "bookings", href: "/admin/bookings", group: "activityGroup", permission: "ADMIN_BOOKINGS_READ" },
   { key: "sessions", href: "/admin/sessions", group: "activityGroup", permission: "ADMIN_SESSIONS_READ" },
   { key: "quickMatch", href: "/admin/quick-match", group: "activityGroup", permission: "ADMIN_QUICKMATCH_READ" },
+  // MATCHING-LEADS1 — families who could not find a tutor, followed up by hand.
+  { key: "matchingLeads", href: "/admin/matching-leads", group: "activityGroup", permission: "ADMIN_QUICKMATCH_READ" },
   // SAFETY-REPORTS1 / MESSAGING-MVP1C / ADMIN-AUDITLOG-VIEWER1 — each has its
   // own dedicated permission (see the AdminPermission enum comments); only
   // SUPER_ADMIN has them automatically.
