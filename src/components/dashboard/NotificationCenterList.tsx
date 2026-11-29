@@ -67,7 +67,7 @@ export function NotificationCenterList({
       <ul className="mt-6 flex flex-col gap-2" data-testid="notification-page-list">
         {items.length === 0 && <li className="py-12 text-center text-sm text-text-muted">{t("empty")}</li>}
         {items.map((notification) => (
-          <NotificationListItem key={notification.id} notification={notification} onMarkRead={handleMarkOne} />
+          <NotificationListItem key={notification.id} notification={notification} onMarkRead={handleMarkOne} variant="page" />
         ))}
       </ul>
 

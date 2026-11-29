@@ -27,9 +27,11 @@ describe("NotificationBell.tsx", () => {
     expect(source).toMatch(/summary\?\.unreadCount|summary\.unreadCount/);
   });
 
-  it("uses the existing shared Dialog primitive for the popover, not a bespoke anchored dropdown", () => {
-    expect(source).toContain('import { Dialog } from "@/components/ui/Dialog"');
-    expect(source).toContain("<Dialog");
+  it("NOTIF-UI2 — opens an accessible side panel (dialog role, Escape and backdrop close it)", () => {
+    expect(source).toContain('role="dialog"');
+    expect(source).toContain('aria-modal="true"');
+    expect(source).toContain('event.key === "Escape"');
+    expect(source).toMatch(/aria-label=\{t\("close"\)\}[\s\S]{0,120}onClick=\{close\}/);
   });
 
   it("provides a 'View all' link to the dedicated /notifications page", () => {
@@ -41,8 +43,10 @@ describe("NotificationBell.tsx", () => {
     expect(source).toMatch(/unreadCount > 0 &&[\s\S]{0,80}handleMarkAll/);
   });
 
-  it("fetches its own data on mount rather than requiring new props threaded through every page", () => {
-    expect(source).toMatch(/useEffect\(\(\) => \{[\s\S]*getNotificationSummaryAction/);
+  it("fetches its own data on mount (and again when the panel opens), rather than requiring new props threaded through every page", () => {
+    expect(source).toMatch(/const refresh = useCallback\(\(\) => \{[\s\S]*getNotificationSummaryAction/);
+    expect(source).toMatch(/useEffect\(\(\) => \{\s*return refresh\(\);/);
+    expect(source).toMatch(/function openPanel\(\) \{[\s\S]{0,60}refresh\(\)/);
   });
 });
 
@@ -51,7 +55,7 @@ describe("NOTIFICATION-CENTER1 EN/FR content", () => {
     const n = enMessages.notifications;
     for (const key of ["bellLabel", "title", "recentSubtitle", "markAllRead", "unreadLabel", "empty", "viewAll", "close", "pageTitle", "pageDescription", "loadMore"]) {
       expect(n).toHaveProperty(key);
-      expect((n as Record<string, string>)[key]).toBeTruthy();
+      expect((n as unknown as Record<string, string>)[key]).toBeTruthy();
     }
     expect(n.bellLabel).toContain("{count}");
   });

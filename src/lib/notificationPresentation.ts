@@ -1,3 +1,5 @@
+import { localizeNotification, notificationCategory, type NotificationCategory, type NotificationLocale } from "@/lib/notificationLocalization";
+
 /**
  * NOTIFICATION-CENTER1 — deep-link resolution for the in-app notification
  * center. Deliberately type-prefix-based (not an exhaustive switch over
@@ -63,6 +65,8 @@ export interface NotificationDto {
    * (which could, for a future producer, carry something not meant for
    * display) and never re-derives a link from anything but this field. */
   href: string | null;
+  /** NOTIF-I18N1 — icon/color family in the notification center. */
+  category: NotificationCategory;
 }
 
 export function toNotificationDto(row: {
@@ -73,12 +77,15 @@ export function toNotificationDto(row: {
   readAt: Date | null;
   createdAt: Date;
   metadata: unknown;
-}): NotificationDto {
+}, locale: NotificationLocale = "en"): NotificationDto {
+  // NOTIF-I18N1 — always in the reader's language, whatever the stored text.
+  const text = localizeNotification({ title: row.title, body: row.body }, locale);
   return {
     id: row.id,
     type: row.type,
-    title: row.title,
-    body: row.body,
+    title: text.title,
+    body: text.body,
+    category: notificationCategory(row.type),
     readAt: row.readAt ? row.readAt.toISOString() : null,
     createdAt: row.createdAt.toISOString(),
     href: resolveNotificationLink(row.type, row.metadata),

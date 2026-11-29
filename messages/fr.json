@@ -2724,6 +2724,7 @@
     }
   },
   "notifications": {
+    "unreadChip": "{count} non lue(s)", "tabs": { "all": "Toutes", "unread": "Non lues" }, "groups": { "today": "Aujourd'hui", "yesterday": "Hier", "earlier": "Plus tôt" }, "emptyTitle": "Aucune notification", "emptyUnreadTitle": "Vous êtes à jour",
     "bellLabel": "Notifications ({count} non lues)",
     "title": "Notifications",
     "recentSubtitle": "Vos notifications les plus récentes",

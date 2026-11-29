@@ -2724,6 +2724,7 @@
     }
   },
   "notifications": {
+    "unreadChip": "{count} unread", "tabs": { "all": "All", "unread": "Unread" }, "groups": { "today": "Today", "yesterday": "Yesterday", "earlier": "Earlier" }, "emptyTitle": "No notifications", "emptyUnreadTitle": "You're all caught up",
     "bellLabel": "Notifications ({count} unread)",
     "title": "Notifications",
     "recentSubtitle": "Your most recent notifications",

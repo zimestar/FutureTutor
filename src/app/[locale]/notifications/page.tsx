@@ -64,7 +64,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
     <DashboardShell navItems={navItems} userName={user.name ?? ""} userImage={user.image}>
       <PageHeader title={t("pageTitle")} />
       <NotificationCenterList
-        initialItems={page.map(toNotificationDto)}
+        initialItems={page.map((row) => toNotificationDto(row, locale === "fr" ? "fr" : "en"))}
         initialCursor={hasMore ? page[page.length - 1]!.id : null}
         initialUnreadCount={unreadCount}
       />

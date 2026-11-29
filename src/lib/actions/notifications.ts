@@ -1,5 +1,6 @@
 "use server";
 
+import { getLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { toNotificationDto, type NotificationDto } from "@/lib/notificationPresentation";
@@ -41,7 +42,8 @@ export async function getNotificationSummaryAction(): Promise<NotificationSummar
     }),
   ]);
 
-  return { unreadCount, recent: rows.map(toNotificationDto) };
+  const locale = (await getLocale()) === "fr" ? "fr" : "en";
+  return { unreadCount, recent: rows.map((row) => toNotificationDto(row, locale)) };
 }
 
 export interface NotificationPage {
@@ -65,8 +67,9 @@ export async function getNotificationsPageAction(cursor?: string | null): Promis
 
   const hasMore = rows.length > PAGE_LIMIT;
   const page = hasMore ? rows.slice(0, PAGE_LIMIT) : rows;
+  const notificationLocale = (await getLocale()) === "fr" ? "fr" : "en";
   return {
-    items: page.map(toNotificationDto),
+    items: page.map((row) => toNotificationDto(row, notificationLocale)),
     nextCursor: hasMore ? page[page.length - 1]!.id : null,
   };
 }

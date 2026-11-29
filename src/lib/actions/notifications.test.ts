@@ -14,6 +14,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/auth", () => ({ auth: mocks.auth }));
+// NOTIF-I18N1 — the actions read the request locale to translate notifications.
+vi.mock("next-intl/server", () => ({ getLocale: async () => "en" }));
 vi.mock("@/lib/db", () => ({
   db: {
     notification: { count: mocks.count, findMany: mocks.findMany, updateMany: mocks.updateMany },
