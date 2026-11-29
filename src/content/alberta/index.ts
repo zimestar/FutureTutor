@@ -9,9 +9,17 @@ import { albertaBiology20, albertaBiology30, albertaChemistry20, albertaChemistr
 import * as english from "@/content/alberta/english";
 import * as french from "@/content/alberta/french";
 import * as social from "@/content/alberta/social";
+import { extendCourse, mergeAdditions } from "@/content/alberta/extend";
+import { mathK6Additions } from "@/content/alberta/more/mathK6";
+import { math89Additions } from "@/content/alberta/more/math89";
+import { mathHighAdditions } from "@/content/alberta/more/mathHigh";
+import { albertaMath103, albertaMath203, albertaMath303 } from "@/content/alberta/more/mathDash3";
+
+/** LIBRARY-4 — chapters that complete existing courses (one map per content file). */
+const additions = mergeAdditions(mathK6Additions, math89Additions, mathHighAdditions);
 
 /** LIBRARY-3 — every Alberta course other than Math 7 and Math 10C (kept in library.ts). */
-export const albertaExtraCourses: LibraryCourse[] = [
+const baseCourses: LibraryCourse[] = [
   albertaMath1, albertaMath2, albertaMath3, albertaMath4, albertaMath5, albertaMath6, albertaMath8, albertaMath9,
   albertaMath201, albertaMath202, albertaMath301, albertaMath302, albertaMath31,
   albertaScience1, albertaScience2, albertaScience3, albertaScience4, albertaScience5, albertaScience6, albertaScience7, albertaScience8, albertaScience9,
@@ -20,3 +28,8 @@ export const albertaExtraCourses: LibraryCourse[] = [
   ...Object.values(french),
   ...Object.values(social),
 ];
+
+/** LIBRARY-4 — courses added to complete the Alberta program (other streams). */
+const newCourses: LibraryCourse[] = [albertaMath103, albertaMath203, albertaMath303];
+
+export const albertaExtraCourses: LibraryCourse[] = [...baseCourses.map((course) => extendCourse(course, additions[course.slug])), ...newCourses];
