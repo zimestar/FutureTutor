@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useEffect, useState, useTransition, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
-import { ConfirmationDialog, Drawer } from "@/components/ui/Dialog";
+import { X } from "lucide-react";
+import { ConfirmationDialog } from "@/components/ui/Dialog";
 import { createPromotionAction, deletePromotionAction, saveSiteBannerAction, togglePromotionAction, updatePromotionAction, type PromotionAdminState } from "@/lib/actions/promotionsAdmin";
 
 const label = "mb-1.5 block text-sm font-semibold text-navy";
@@ -109,6 +110,42 @@ export function PromotionForm({ promotion, onSaved }: { promotion?: PromotionVal
   );
 }
 
+/**
+ * A right-hand side panel for editing, on every screen size (the shared
+ * Drawer is the mobile navigation drawer and is hidden on large screens).
+ * Escape or the backdrop closes it; the page behind does not scroll.
+ */
+function EditPanel({ open, onClose, title, closeLabel, children }: { open: boolean; onClose: () => void; title: ReactNode; closeLabel: string; children: ReactNode }) {
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 text-left font-normal">
+      <button type="button" aria-label={closeLabel} className="absolute inset-0 bg-navy/45 backdrop-blur-[1px]" onClick={onClose} />
+      <div role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined} className="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-pop">
+        <div className="flex min-h-16 items-center justify-between gap-3 border-b border-neutral-200 px-5">
+          <p className="text-lg font-bold text-navy">{title}</p>
+          <button type="button" onClick={onClose} aria-label={closeLabel} className="grid size-10 place-items-center rounded-md text-slate hover:bg-off-white hover:text-navy">
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-5">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 /** PROMO1 — row actions: edit (side panel), activate/deactivate, delete (only if never used). */
 export function PromotionRowActions({ promotion }: { promotion: PromotionValues }) {
   const t = useTranslations("admin.promotions");
@@ -143,9 +180,9 @@ export function PromotionRowActions({ promotion }: { promotion: PromotionValues 
         </span>
       )}
       {error && <p className="w-full text-right text-xs font-normal text-[#c2410c]">{t.has(`errors.${error}`) ? t(`errors.${error}`) : t("errors.generic")}</p>}
-      <Drawer open={editing} onClose={() => setEditing(false)} title={t("editTitle", { code: promotion.code })} closeLabel={t("close")}>
+      <EditPanel open={editing} onClose={() => setEditing(false)} title={t("editTitle", { code: promotion.code })} closeLabel={t("close")}>
         <PromotionForm promotion={promotion} onSaved={() => setEditing(false)} />
-      </Drawer>
+      </EditPanel>
       <ConfirmationDialog
         open={confirming}
         onClose={() => setConfirming(false)}
