@@ -2858,3 +2858,23 @@ model AdminAssistantUsage {
 
   @@index([userId, createdAt])
 }
+
+// ADMIN-AI2 — an action prepared by the admin assistant, executed only after
+// the administrator confirms it in the dashboard. `input` is the validated
+// tool input; `preview` is the frozen text shown on the confirmation card.
+// Status: PENDING → EXECUTING → EXECUTED | FAILED, or CANCELLED / EXPIRED.
+model AdminAssistantAction {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String
+  input     Json
+  preview   Json
+  status    String    @default("PENDING")
+  result    String?   @db.Text
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  decidedAt DateTime?
+
+  @@index([userId, createdAt])
+  @@index([status])
+}

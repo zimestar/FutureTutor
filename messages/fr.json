@@ -2001,12 +2001,12 @@
   "admin": {
     "roles": {"STUDENT": "Élève", "PARENT": "Parent", "TUTOR": "Tuteur", "ADMIN": "Administrateur", "SUPER_ADMIN": "Super-administrateur"},
     "assistant": {
-      "title": "Assistant FutureTutor", "subtitle": "Propulsé par Claude · consultation seulement pour l'instant",
+      "title": "Assistant FutureTutor", "subtitle": "Propulsé par Claude · chaque action attend votre confirmation",
       "greeting": "Bonjour {name} 👋", "intro": "Posez une question ou dictez-la. Je consulte la plateforme et je vous réponds.",
       "briefingPrompt": "Bonjour ! Fais-moi le briefing du jour : ce qui demande mon attention aujourd'hui, du plus urgent au moins urgent, et par quoi je devrais commencer.",
       "placeholder": "Demandez n'importe quoi sur la plateforme…", "listening": "Je vous écoute… parlez, puis appuyez sur Envoyer.",
       "micStart": "Dicter au micro", "micStop": "Arrêter la dictée", "send": "Envoyer", "newConversation": "Nouvelle conversation", "thinking": "Je consulte la plateforme…",
-      "footnote": "L'assistant ne modifie rien pour l'instant et ne touche jamais à l'argent. Vérifiez les informations importantes.",
+      "footnote": "L'assistant ne fait rien sans votre clic « Confirmer », ne touche jamais à l'argent et ne supprime rien. Vérifiez les informations importantes.",
       "notConfigured": "L'assistant n'est pas encore configuré sur cet environnement (clé ANTHROPIC_ADMIN_API_KEY manquante).",
       "suggestions": {
         "briefing": { "label": "Briefing du jour", "prompt": "Fais-moi le briefing du jour." },
@@ -2015,8 +2015,9 @@
         "revenue": { "label": "Revenus du mois", "prompt": "Résume-moi les revenus des 30 derniers jours : encaissé, remboursé, payé aux tuteurs et marge." },
         "sessions": { "label": "Séances de la semaine", "prompt": "Quelles séances sont prévues cette semaine, et y a-t-il des problèmes ?" }
       },
-      "tools": { "get_daily_briefing": "Briefing du jour", "search_users": "Recherche de comptes", "get_user_overview": "Fiche du compte", "list_tutor_applications": "Candidatures", "get_tutor": "Dossier du tuteur", "find_tutors": "Recherche de tuteurs", "list_matching_leads": "Familles à jumeler", "list_bookings": "Réservations", "get_revenue_summary": "Revenus" },
-      "errors": { "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.", "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.", "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.", "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.", "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.", "FORBIDDEN": "Cet assistant est réservé au super administrateur.", "REFUSED": "Je ne peux pas répondre à cette demande.", "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper." }
+      "tools": { "get_daily_briefing": "Briefing du jour", "search_users": "Recherche de comptes", "get_user_overview": "Fiche du compte", "list_tutor_applications": "Candidatures", "get_tutor": "Dossier du tuteur", "find_tutors": "Recherche de tuteurs", "list_matching_leads": "Familles à jumeler", "list_bookings": "Réservations", "get_revenue_summary": "Revenus", "list_admins": "Administrateurs", "prepare_update_matching_lead": "Préparation : demande de jumelage", "prepare_send_email": "Préparation : courriel", "prepare_tutor_application_step": "Préparation : candidature", "prepare_review_tutor_document": "Préparation : document", "prepare_account_suspension": "Préparation : compte", "prepare_invite_admin": "Préparation : invitation admin", "prepare_admin_access": "Préparation : accès admin" },
+      "action": { "proposed": "Action proposée", "confirm": "Confirmer", "cancel": "Annuler", "running": "Exécution en cours…", "status": { "PENDING": "En attente de votre confirmation", "EXECUTING": "En cours", "EXECUTED": "✓ Fait", "CANCELLED": "Annulée", "FAILED": "Échec", "EXPIRED": "Expirée" } },
+      "errors": { "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.", "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.", "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.", "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.", "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.", "FORBIDDEN": "Cet assistant est réservé au super administrateur.", "REFUSED": "Je ne peux pas répondre à cette demande.", "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper.", "NOT_FOUND": "Cette action n'existe plus.", "INVALID_ACTION": "Cette action n'est plus valide. Redemandez-la à l'assistant.", "INVALID_REQUEST": "Demande invalide." }
     },
     "matchingLeads": {
       "title": "Familles à jumeler", "description": "Familles qui n'ont pas trouvé de tuteur. Recontactez-les sous 24 h et assignez-leur un tuteur.",

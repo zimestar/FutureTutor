@@ -200,6 +200,7 @@ export const ADMIN_TOOLS = [
         deactivated: Boolean(user.deactivatedAt),
         language: user.preferredLocale,
         student: user.studentProfile,
+        parentProfileId: user.parentProfile?.id ?? null,
         children: user.parentProfile?.studentRelationships.map((r) => ({ studentProfileId: r.studentProfile.id, name: `${r.studentProfile.firstName} ${r.studentProfile.lastName}`, link: r.status })) ?? [],
         tutor: user.tutorProfile,
         bookings: (studentIds.length || user.tutorProfile)
@@ -252,7 +253,7 @@ export const ADMIN_TOOLS = [
           subjects: { select: { subject: { select: { slug: true } } } },
           levels: { select: { academicLevel: { select: { slug: true } } } },
           languages: { select: { language: true } },
-          documents: { select: { type: true, status: true, uploadedAt: true, rejectionReason: true }, orderBy: { uploadedAt: "desc" } },
+          documents: { select: { id: true, type: true, status: true, uploadedAt: true, rejectionReason: true }, orderBy: { uploadedAt: "desc" } },
           trainingProgress: { select: { completedAt: true } },
           examAttempts: { select: { attemptNumber: true, passed: true, submittedAt: true }, orderBy: { submittedAt: "desc" }, take: 3 },
           _count: { select: { bookings: true } },
@@ -466,6 +467,33 @@ export const ADMIN_TOOLS = [
     },
   }),
 ];
+
+ADMIN_TOOLS.push(
+  tool({
+    name: "list_admins",
+    description: "Administrators of the platform (role, active or suspended, permissions) and pending admin invitations.",
+    permission: "ADMIN_ADMINS_VIEW",
+    input: z.object({}).strict(),
+    inputSchema: { type: "object", properties: {} },
+    run: async (_input, { now }) => {
+      const [admins, invitations] = await Promise.all([
+        db.user.findMany({
+          where: { role: { in: ["ADMIN", "SUPER_ADMIN"] } },
+          select: { id: true, name: true, email: true, role: true, deactivatedAt: true, createdAt: true, adminPermissions: { select: { permission: true } } },
+          orderBy: { createdAt: "asc" },
+        }),
+        db.adminInvitation.findMany({
+          where: { acceptedAt: null, revokedAt: null, expiresAt: { gt: now } },
+          select: { id: true, email: true, firstName: true, lastName: true, rolePreset: true, expiresAt: true },
+        }),
+      ]);
+      return {
+        admins: admins.map((a) => ({ adminUserId: a.id, name: a.name, email: a.email, role: a.role, suspended: Boolean(a.deactivatedAt), since: isoDay(a.createdAt), permissions: a.role === "SUPER_ADMIN" ? "ALL" : a.adminPermissions.map((p) => p.permission) })),
+        pendingInvitations: invitations.map((i) => ({ invitationId: i.id, name: `${i.firstName} ${i.lastName}`, email: i.email, preset: i.rolePreset, expiresAt: i.expiresAt.toISOString() })),
+      };
+    },
+  }) as unknown as (typeof ADMIN_TOOLS)[number]
+);
 
 export type AdminToolName = (typeof ADMIN_TOOLS)[number]["name"];
 

@@ -19,12 +19,17 @@ import {
 } from "@/lib/adminAssistant/config";
 import { ADMIN_ASSISTANT_STATIC_PROMPT, adminAssistantContextPrompt } from "@/lib/adminAssistant/systemPrompt";
 import { ADMIN_TOOLS, type AdminTool } from "@/lib/adminAssistant/tools";
+import { ADMIN_ACTIONS, canRunAction, type AdminAction } from "@/lib/adminAssistant/actions";
+
+/** A prepared action waits this long for the administrator's click. */
+const ACTION_TTL_MS = 30 * 60_000;
 
 /**
  * ADMIN-AI1 — Claude in the admin dashboard. POST { locale, message, history }.
  * Response: newline-delimited JSON events —
  *   {"type":"text","text":"…"}                     streamed answer text
  *   {"type":"tool","name":"…","status":"running"|"done"|"error"}
+ *   {"type":"action","action":{id,kind,title,lines,email?,warning?,status}}  a card to confirm
  *   {"type":"done"} / {"type":"error","code":"…"}
  *
  * Phase 1: SUPER_ADMIN only, read-only tools. The model only receives the
@@ -83,6 +88,40 @@ async function runTool(tool: AdminTool, rawInput: unknown, ctx: { adminUserId: s
   }
 }
 
+/** Validates, checks rights, builds the confirmation card and stores the pending action. Never executes. */
+async function prepareAction(
+  definition: AdminAction,
+  rawInput: unknown,
+  admin: { id: string; role: "ADMIN" | "SUPER_ADMIN" },
+  locale: "fr" | "en",
+  emit: (event: unknown) => void
+): Promise<{ content: string; isError: boolean }> {
+  const parsed = definition.input.safeParse(rawInput ?? {});
+  if (!parsed.success) return { content: JSON.stringify({ error: "INVALID_INPUT", issues: parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".")}: ${i.message}`) }), isError: true };
+  if (!(await canRunAction(definition, parsed.data, admin, hasAdminPermission))) {
+    return { content: JSON.stringify({ error: "NOT_ALLOWED", message: "This administrator is not allowed to do this; it requires a super administrator." }), isError: true };
+  }
+  try {
+    const result = await definition.prepare(parsed.data, { adminUserId: admin.id, role: admin.role, locale });
+    if (!result.ok) return { content: JSON.stringify({ error: result.error }), isError: true };
+    const stored = await db.adminAssistantAction.create({
+      data: { userId: admin.id, kind: definition.name, input: parsed.data as object, preview: result.preview as object, expiresAt: new Date(Date.now() + ACTION_TTL_MS) },
+    });
+    emit({ type: "action", action: { id: stored.id, kind: definition.name, status: "PENDING", ...result.preview } });
+    return {
+      content: JSON.stringify({
+        status: "AWAITING_ADMIN_CONFIRMATION",
+        actionId: stored.id,
+        note: "A confirmation card is now shown to the administrator. Nothing has been done yet. Do not say it is done; tell them to review and click Confirm (or Cancel).",
+      }),
+      isError: false,
+    };
+  } catch (error) {
+    console.error("[admin-assistant] prepare failed", definition.name, error instanceof Error ? error.message : String(error));
+    return { content: JSON.stringify({ error: "PREPARE_FAILED" }), isError: true };
+  }
+}
+
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return json({ error: "FORBIDDEN" }, 403);
   const session = await auth();
@@ -107,7 +146,12 @@ export async function POST(request: Request) {
   const adminUser = { id: admin.id, role: admin.role };
   const allowed: AdminTool[] = [];
   for (const candidate of ADMIN_TOOLS as AdminTool[]) if (await hasAdminPermission(adminUser, candidate.permission)) allowed.push(candidate);
-  const tools: Anthropic.Tool[] = allowed.map((t) => ({ name: t.name, description: t.description, input_schema: t.inputSchema }));
+  // ADMIN-AI2 — actions are only PREPARED by the model; the admin confirms each one.
+  const actions: AdminAction[] = admin.role === "SUPER_ADMIN" ? (ADMIN_ACTIONS as AdminAction[]) : [];
+  const tools: Anthropic.Tool[] = [
+    ...allowed.map((t) => ({ name: t.name, description: t.description, input_schema: t.inputSchema })),
+    ...actions.map((a) => ({ name: a.name, description: a.description, input_schema: a.inputSchema })),
+  ];
 
   const now = new Date();
   const usage = await db.adminAssistantUsage.create({ data: { userId: admin.id, model: ADMIN_ASSISTANT_MODEL, question: message.slice(0, 500) } });
@@ -117,7 +161,7 @@ export async function POST(request: Request) {
 
   const system: Anthropic.TextBlockParam[] = [
     { type: "text", text: ADMIN_ASSISTANT_STATIC_PROMPT, cache_control: { type: "ephemeral" } },
-    { type: "text", text: adminAssistantContextPrompt({ adminName: session?.user?.name ?? null, role: admin.role, locale, now, toolNames: allowed.map((t) => t.name) }) },
+    { type: "text", text: adminAssistantContextPrompt({ adminName: session?.user?.name ?? null, role: admin.role, locale, now, toolNames: [...allowed.map((t) => t.name), ...actions.map((a) => a.name)] }) },
   ];
 
   const body = new ReadableStream({
@@ -173,10 +217,13 @@ export async function POST(request: Request) {
               toolNames.push(call.name);
               send(controller, { type: "tool", name: call.name, status: "running" });
               const tool = allowed.find((t) => t.name === call.name);
+              const prepared = actions.find((a) => a.name === call.name);
               // Re-checked at run time: only the tools this admin holds can ever run.
               const outcome = tool
                 ? await runTool(tool, call.input, { adminUserId: admin.id, now })
-                : { content: JSON.stringify({ error: "NOT_ALLOWED", message: "This action requires a super administrator." }), isError: true };
+                : prepared
+                  ? await prepareAction(prepared, call.input, { id: admin.id, role: admin.role }, locale, (event) => send(controller, event))
+                  : { content: JSON.stringify({ error: "NOT_ALLOWED", message: "This action requires a super administrator." }), isError: true };
               send(controller, { type: "tool", name: call.name, status: outcome.isError ? "error" : "done" });
               return { type: "tool_result" as const, tool_use_id: call.id, content: outcome.content, is_error: outcome.isError };
             })

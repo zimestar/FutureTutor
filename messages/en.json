@@ -2001,12 +2001,12 @@
   "admin": {
     "roles": {"STUDENT": "Student", "PARENT": "Parent", "TUTOR": "Tutor", "ADMIN": "Admin", "SUPER_ADMIN": "Super admin"},
     "assistant": {
-      "title": "FutureTutor assistant", "subtitle": "Powered by Claude · read-only for now",
+      "title": "FutureTutor assistant", "subtitle": "Powered by Claude · every action waits for your confirmation",
       "greeting": "Hi {name} 👋", "intro": "Ask a question or dictate it. I'll look it up on the platform and answer.",
       "briefingPrompt": "Good morning! Give me today's briefing: what needs my attention today, most urgent first, and where I should start.",
       "placeholder": "Ask anything about the platform…", "listening": "Listening… speak, then press Send.",
       "micStart": "Dictate", "micStop": "Stop dictation", "send": "Send", "newConversation": "New conversation", "thinking": "Looking it up…",
-      "footnote": "The assistant doesn't change anything yet and never touches money. Double-check important information.",
+      "footnote": "The assistant does nothing without your Confirm click, never touches money and never deletes anything. Double-check important information.",
       "notConfigured": "The assistant is not configured on this environment yet (missing ANTHROPIC_ADMIN_API_KEY).",
       "suggestions": {
         "briefing": { "label": "Today's briefing", "prompt": "Give me today's briefing." },
@@ -2015,8 +2015,9 @@
         "revenue": { "label": "This month's revenue", "prompt": "Summarize revenue over the last 30 days: collected, refunded, paid to tutors and margin." },
         "sessions": { "label": "This week's sessions", "prompt": "Which sessions are scheduled this week, and are there any problems?" }
       },
-      "tools": { "get_daily_briefing": "Today's briefing", "search_users": "Account search", "get_user_overview": "Account details", "list_tutor_applications": "Applications", "get_tutor": "Tutor file", "find_tutors": "Tutor search", "list_matching_leads": "Families to match", "list_bookings": "Bookings", "get_revenue_summary": "Revenue" },
-      "errors": { "FAILED": "I couldn't answer. Try again in a moment.", "BUSY": "Claude is very busy right now. Try again in a minute.", "UPSTREAM": "The Claude service isn't responding. Try again in a moment.", "RATE_LIMITED": "Many requests in one hour. Please wait a bit.", "NOT_CONFIGURED": "The assistant isn't configured on this environment.", "FORBIDDEN": "This assistant is reserved to the super administrator.", "REFUSED": "I can't help with that request.", "TOO_MANY_STEPS": "That request needed too many steps. Try splitting it." }
+      "tools": { "get_daily_briefing": "Today's briefing", "search_users": "Account search", "get_user_overview": "Account details", "list_tutor_applications": "Applications", "get_tutor": "Tutor file", "find_tutors": "Tutor search", "list_matching_leads": "Families to match", "list_bookings": "Bookings", "get_revenue_summary": "Revenue", "list_admins": "Administrators", "prepare_update_matching_lead": "Preparing: matching request", "prepare_send_email": "Preparing: email", "prepare_tutor_application_step": "Preparing: application", "prepare_review_tutor_document": "Preparing: document", "prepare_account_suspension": "Preparing: account", "prepare_invite_admin": "Preparing: admin invitation", "prepare_admin_access": "Preparing: admin access" },
+      "action": { "proposed": "Proposed action", "confirm": "Confirm", "cancel": "Cancel", "running": "Running…", "status": { "PENDING": "Waiting for your confirmation", "EXECUTING": "Running", "EXECUTED": "✓ Done", "CANCELLED": "Cancelled", "FAILED": "Failed", "EXPIRED": "Expired" } },
+      "errors": { "FAILED": "I couldn't answer. Try again in a moment.", "BUSY": "Claude is very busy right now. Try again in a minute.", "UPSTREAM": "The Claude service isn't responding. Try again in a moment.", "RATE_LIMITED": "Many requests in one hour. Please wait a bit.", "NOT_CONFIGURED": "The assistant isn't configured on this environment.", "FORBIDDEN": "This assistant is reserved to the super administrator.", "REFUSED": "I can't help with that request.", "TOO_MANY_STEPS": "That request needed too many steps. Try splitting it.", "NOT_FOUND": "This action no longer exists.", "INVALID_ACTION": "This action is no longer valid. Ask the assistant again.", "INVALID_REQUEST": "Invalid request." }
     },
     "matchingLeads": {
       "title": "Families to match", "description": "Families who could not find a tutor. Contact them within 24 hours and assign a tutor.",
