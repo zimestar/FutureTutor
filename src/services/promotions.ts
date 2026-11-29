@@ -142,7 +142,9 @@ export async function recordPromotionRedemption(
 ): Promise<void> {
   const { customerPriceQuote } = params;
   if (!customerPriceQuote.promotionId || customerPriceQuote.discountCents <= 0) return;
-  const promotion = await tx.promotion.findUniqueOrThrow({ where: { id: customerPriceQuote.promotionId } });
+  const promotion = await tx.promotion.findUnique({ where: { id: customerPriceQuote.promotionId } });
+  // Deleted by an admin after the price was shown: stop before any capture.
+  if (!promotion) throw new PromotionUnavailableError("NOT_FOUND");
   const now = params.now ?? new Date();
   if (promotion.maxRedemptions != null) {
     const used = await tx.promotionRedemption.count({ where: { promotionId: promotion.id } });
@@ -188,13 +190,20 @@ export interface CreatePromotionInput {
   endsAt?: Date | null;
 }
 
+/** Shared rules for creating and editing a code. Returns an error key, or null. */
+function validatePromotionInput(input: CreatePromotionInput): string | null {
+  if (!normalizePromoCode(input.code)) return "invalidCode";
+  if (!input.name.trim()) return "invalidName";
+  if (input.discountType === "AMOUNT" && (input.discountValue < 100 || input.discountValue > 20000)) return "invalidAmount";
+  if (input.discountType === "PERCENT" && (input.discountValue < 1 || input.discountValue > 100)) return "invalidPercent";
+  if (input.endsAt && input.startsAt && input.endsAt <= input.startsAt) return "invalidDates";
+  return null;
+}
+
 export async function createPromotion(adminUserId: string, input: CreatePromotionInput): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
-  const code = normalizePromoCode(input.code);
-  if (!code) return { ok: false, error: "invalidCode" };
-  if (!input.name.trim()) return { ok: false, error: "invalidName" };
-  if (input.discountType === "AMOUNT" && (input.discountValue < 100 || input.discountValue > 20000)) return { ok: false, error: "invalidAmount" };
-  if (input.discountType === "PERCENT" && (input.discountValue < 1 || input.discountValue > 100)) return { ok: false, error: "invalidPercent" };
-  if (input.endsAt && input.startsAt && input.endsAt <= input.startsAt) return { ok: false, error: "invalidDates" };
+  const invalid = validatePromotionInput(input);
+  if (invalid) return { ok: false, error: invalid };
+  const code = normalizePromoCode(input.code) as string;
   if (await db.promotion.findUnique({ where: { code }, select: { id: true } })) return { ok: false, error: "codeExists" };
   const promotion = await db.promotion.create({
     data: {
@@ -212,6 +221,52 @@ export async function createPromotion(adminUserId: string, input: CreatePromotio
   });
   await writeAuditLog({ actorUserId: adminUserId, action: "promotion.created", entityType: "Promotion", entityId: promotion.id, metadata: { code } });
   return { ok: true, id: promotion.id };
+}
+
+/**
+ * Edits a code. Every setting can change; the code itself only while nobody
+ * has used it (the redemption history keeps the code customers saw).
+ * Sessions already paid keep the discount they got.
+ */
+export async function updatePromotion(adminUserId: string, promotionId: string, input: CreatePromotionInput): Promise<{ ok: true } | { ok: false; error: string }> {
+  const current = await db.promotion.findUnique({ where: { id: promotionId }, select: { code: true, _count: { select: { redemptions: true } } } });
+  if (!current) return { ok: false, error: "notFound" };
+  const invalid = validatePromotionInput(input);
+  if (invalid) return { ok: false, error: invalid };
+  const code = normalizePromoCode(input.code) as string;
+  if (code !== current.code) {
+    if (current._count.redemptions > 0) return { ok: false, error: "codeLocked" };
+    if (await db.promotion.findUnique({ where: { code }, select: { id: true } })) return { ok: false, error: "codeExists" };
+  }
+  await db.promotion.update({
+    where: { id: promotionId },
+    data: {
+      code,
+      name: input.name.trim().slice(0, 120),
+      discountType: input.discountType,
+      discountValue: input.discountValue,
+      maxDiscountCents: input.discountType === "PERCENT" ? input.maxDiscountCents ?? null : null,
+      firstBookingOnly: input.firstBookingOnly,
+      maxRedemptions: input.maxRedemptions ?? null,
+      ...(input.startsAt ? { startsAt: input.startsAt } : {}),
+      endsAt: input.endsAt ?? null,
+    },
+  });
+  await writeAuditLog({ actorUserId: adminUserId, action: "promotion.updated", entityType: "Promotion", entityId: promotionId, metadata: { code } });
+  return { ok: true };
+}
+
+/**
+ * Deletes a code that was never used. A used code is kept (deactivate it
+ * instead): its redemptions are the record of discounts actually granted.
+ */
+export async function deletePromotion(adminUserId: string, promotionId: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const current = await db.promotion.findUnique({ where: { id: promotionId }, select: { code: true, _count: { select: { redemptions: true } } } });
+  if (!current) return { ok: false, error: "notFound" };
+  if (current._count.redemptions > 0) return { ok: false, error: "usedCannotDelete" };
+  await db.promotion.delete({ where: { id: promotionId } });
+  await writeAuditLog({ actorUserId: adminUserId, action: "promotion.deleted", entityType: "Promotion", entityId: promotionId, metadata: { code: current.code } });
+  return { ok: true };
 }
 
 export async function setPromotionActive(adminUserId: string, promotionId: string, isActive: boolean): Promise<void> {

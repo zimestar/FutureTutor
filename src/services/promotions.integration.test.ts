@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomUUID } from "crypto";
 import { db } from "@/lib/db";
 import { createCustomerPriceQuote } from "@/services/customerPricing";
-import { applyPromotionToQuote, cappedDiscountCents, normalizePromoCode, PromotionUnavailableError, rawDiscountCents, recordPromotionRedemption } from "./promotions";
+import { applyPromotionToQuote, cappedDiscountCents, deletePromotion, normalizePromoCode, PromotionUnavailableError, rawDiscountCents, recordPromotionRedemption, updatePromotion } from "./promotions";
 
 // PROMO1 — promotional codes against a real database: the discount lands on
 // the quote (the amount Stripe will charge), never below the platform's
@@ -133,5 +133,31 @@ describe("PROMO1 — codes on real quotes", () => {
     const stranger = await newFamily();
     const open = await newPromotion({ firstBookingOnly: false });
     expect(await applyPromotionToQuote({ customerPriceQuoteId: quote.id, tutorPayoutCents: 6000, rawCode: open.code, userId: stranger.userId })).toEqual({ applied: false, reason: "NOT_APPLICABLE" });
+  });
+
+  it("edits a code (renaming only while unused) and deletes only unused codes", async () => {
+    const admin = await db.user.create({ data: { email: `promo-it-admin-${RUN}@futuretutor.test`, role: "SUPER_ADMIN" } });
+    userIds.push(admin.id);
+    const promotion = await newPromotion({ firstBookingOnly: true });
+    const base = { code: promotion.code, name: "Renommé", discountType: "AMOUNT" as const, discountValue: 1500, firstBookingOnly: false, maxRedemptions: 5 };
+    expect(await updatePromotion(admin.id, promotion.id, base)).toEqual({ ok: true });
+    expect(await db.promotion.findUniqueOrThrow({ where: { id: promotion.id } })).toMatchObject({ name: "Renommé", discountValue: 1500, firstBookingOnly: false, maxRedemptions: 5 });
+    const renamed = `${promotion.code}X`;
+    expect(await updatePromotion(admin.id, promotion.id, { ...base, code: renamed })).toEqual({ ok: true });
+
+    // Once used: cannot be renamed nor deleted (deactivate instead).
+    const family = await newFamily();
+    const quote = await newQuote(family);
+    await applyPromotionToQuote({ customerPriceQuoteId: quote.id, tutorPayoutCents: 6000, rawCode: renamed, userId: family.userId });
+    const stored = await db.customerPriceQuote.findUniqueOrThrow({ where: { id: quote.id } });
+    await db.$transaction((tx) => recordPromotionRedemption(tx, { customerPriceQuote: stored, bookingId: `booking-${randomUUID()}`, userId: family.userId }));
+    expect(await updatePromotion(admin.id, promotion.id, { ...base, code: "SOMETHINGELSE" })).toEqual({ ok: false, error: "codeLocked" });
+    expect(await deletePromotion(admin.id, promotion.id)).toEqual({ ok: false, error: "usedCannotDelete" });
+
+    const unused = await newPromotion({});
+    expect(await deletePromotion(admin.id, unused.id)).toEqual({ ok: true });
+    expect(await db.promotion.findUnique({ where: { id: unused.id } })).toBeNull();
+    // A family still holding a quote with a deleted code is stopped before payment.
+    await expect(db.$transaction((tx) => recordPromotionRedemption(tx, { customerPriceQuote: { id: `q-${randomUUID()}`, promotionId: unused.id, discountCents: 1000 }, bookingId: `booking-${randomUUID()}`, userId: family.userId }))).rejects.toBeInstanceOf(PromotionUnavailableError);
   });
 });

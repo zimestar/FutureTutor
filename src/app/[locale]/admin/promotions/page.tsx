@@ -8,8 +8,7 @@ import { adminNavItems } from "@/lib/adminNav";
 import { requireAdminPermission } from "@/services/adminPermissions";
 import { hasAdminPermission } from "@/lib/adminPermission";
 import { getSiteBanner, listPromotionsWithStats } from "@/services/promotions";
-import { CreatePromotionForm, SiteBannerForm, type BannerValues } from "@/components/admin/PromotionForms";
-import { togglePromotionAction } from "@/lib/actions/promotionsAdmin";
+import { PromotionForm, PromotionRowActions, SiteBannerForm, type BannerValues } from "@/components/admin/PromotionForms";
 
 /** PROMO1 — promotional codes and site banners (read: ADMIN_PRICING_READ, edit: ADMIN_PRICING_MANAGE). */
 export default async function AdminPromotionsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -101,11 +100,22 @@ export default async function AdminPromotionsPage({ params }: { params: Promise<
                     </td>
                     {canManage && (
                       <td className="px-4 py-3 text-right">
-                        <form action={togglePromotionAction.bind(null, p.id, !p.isActive)}>
-                          <button type="submit" className="text-sm font-semibold text-blue hover:underline">
-                            {p.isActive ? t("deactivate") : t("activate")}
-                          </button>
-                        </form>
+                        <PromotionRowActions
+                          promotion={{
+                            id: p.id,
+                            code: p.code,
+                            name: p.name,
+                            discountType: p.discountType,
+                            discountValue: p.discountValue,
+                            maxDiscountCents: p.maxDiscountCents,
+                            firstBookingOnly: p.firstBookingOnly,
+                            maxRedemptions: p.maxRedemptions,
+                            startsAt: p.startsAt,
+                            endsAt: p.endsAt,
+                            redemptions: p.redemptions,
+                            isActive: p.isActive,
+                          }}
+                        />
                       </td>
                     )}
                   </tr>
@@ -119,7 +129,7 @@ export default async function AdminPromotionsPage({ params }: { params: Promise<
       {canManage && (
         <section className="mt-8 rounded-2xl border border-neutral-200 bg-white p-5">
           <h2 className="mb-4 text-lg font-bold text-navy">{t("createTitle")}</h2>
-          <CreatePromotionForm />
+          <PromotionForm />
         </section>
       )}
 

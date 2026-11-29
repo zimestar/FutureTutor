@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { requireAdminPermission } from "@/services/adminPermissions";
-import { BANNER_PLACEMENTS, createPromotion, saveSiteBanner, setPromotionActive, type BannerPlacement } from "@/services/promotions";
+import { BANNER_PLACEMENTS, createPromotion, deletePromotion, saveSiteBanner, setPromotionActive, updatePromotion, type BannerPlacement, type CreatePromotionInput } from "@/services/promotions";
 
 /** PROMO1 — promotions and site banners, from /admin/promotions (ADMIN_PRICING_MANAGE). */
 export type PromotionAdminState = { ok?: boolean; error?: string } | undefined;
@@ -29,15 +29,14 @@ const optionalDate = (form: FormData, key: string) => {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T07:00:00.000Z`) : null;
 };
 
-export async function createPromotionAction(_state: PromotionAdminState, form: FormData): Promise<PromotionAdminState> {
-  const admin = await requireManager();
-  if (!admin) return { error: "forbidden" };
+/** Reads the promotion form (amounts typed in dollars, stored in cents). */
+function readPromotionForm(form: FormData): CreatePromotionInput | null {
   const discountType = text(form, "discountType") === "PERCENT" ? "PERCENT" : "AMOUNT";
   const value = optionalInt(form, "discountValue");
   const maxDiscount = optionalInt(form, "maxDiscountDollars");
   const maxRedemptions = optionalInt(form, "maxRedemptions");
-  if (value == null || Number.isNaN(value) || Number.isNaN(maxDiscount) || Number.isNaN(maxRedemptions)) return { error: "invalidAmount" };
-  const result = await createPromotion(admin.id, {
+  if (value == null || Number.isNaN(value) || Number.isNaN(maxDiscount) || Number.isNaN(maxRedemptions)) return null;
+  return {
     code: text(form, "code"),
     name: text(form, "name"),
     discountType,
@@ -48,7 +47,35 @@ export async function createPromotionAction(_state: PromotionAdminState, form: F
     maxRedemptions: maxRedemptions != null ? Math.max(1, Math.round(maxRedemptions)) : null,
     startsAt: optionalDate(form, "startsAt"),
     endsAt: optionalDate(form, "endsAt"),
-  });
+  };
+}
+
+export async function createPromotionAction(_state: PromotionAdminState, form: FormData): Promise<PromotionAdminState> {
+  const admin = await requireManager();
+  if (!admin) return { error: "forbidden" };
+  const input = readPromotionForm(form);
+  if (!input) return { error: "invalidAmount" };
+  const result = await createPromotion(admin.id, input);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/[locale]/admin/promotions", "page");
+  return { ok: true };
+}
+
+export async function updatePromotionAction(promotionId: string, _state: PromotionAdminState, form: FormData): Promise<PromotionAdminState> {
+  const admin = await requireManager();
+  if (!admin) return { error: "forbidden" };
+  const input = readPromotionForm(form);
+  if (!input) return { error: "invalidAmount" };
+  const result = await updatePromotion(admin.id, promotionId, input);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/[locale]/admin/promotions", "page");
+  return { ok: true };
+}
+
+export async function deletePromotionAction(promotionId: string): Promise<PromotionAdminState> {
+  const admin = await requireManager();
+  if (!admin) return { error: "forbidden" };
+  const result = await deletePromotion(admin.id, promotionId);
   if (!result.ok) return { error: result.error };
   revalidatePath("/[locale]/admin/promotions", "page");
   return { ok: true };

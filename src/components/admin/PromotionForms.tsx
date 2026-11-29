@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
-import { createPromotionAction, saveSiteBannerAction, type PromotionAdminState } from "@/lib/actions/promotionsAdmin";
+import { ConfirmationDialog, Drawer } from "@/components/ui/Dialog";
+import { createPromotionAction, deletePromotionAction, saveSiteBannerAction, togglePromotionAction, updatePromotionAction, type PromotionAdminState } from "@/lib/actions/promotionsAdmin";
 
 const label = "mb-1.5 block text-sm font-semibold text-navy";
 const isoDay = (date: Date | null | undefined) => (date ? new Date(date.getTime() - 7 * 3600_000).toISOString().slice(0, 10) : "");
@@ -17,62 +18,151 @@ function Result({ state }: { state: PromotionAdminState }) {
   return null;
 }
 
-/** PROMO1 — create a promotional code. */
-export function CreatePromotionForm() {
+export interface PromotionValues {
+  id: string;
+  code: string;
+  name: string;
+  discountType: "AMOUNT" | "PERCENT";
+  discountValue: number;
+  maxDiscountCents: number | null;
+  firstBookingOnly: boolean;
+  maxRedemptions: number | null;
+  startsAt: Date;
+  endsAt: Date | null;
+  redemptions: number;
+  isActive: boolean;
+}
+
+/** PROMO1 — create a code, or edit one (`promotion` given). */
+export function PromotionForm({ promotion, onSaved }: { promotion?: PromotionValues; onSaved?: () => void }) {
   const t = useTranslations("admin.promotions");
-  const [state, action, pending] = useActionState(createPromotionAction, undefined);
-  const [type, setType] = useState<"AMOUNT" | "PERCENT">("AMOUNT");
+  const [state, action, pending] = useActionState(async (prev: PromotionAdminState, form: FormData) => {
+    const result = promotion ? await updatePromotionAction(promotion.id, prev, form) : await createPromotionAction(prev, form);
+    if (result?.ok) onSaved?.();
+    return result;
+  }, undefined);
+  const [type, setType] = useState<"AMOUNT" | "PERCENT">(promotion?.discountType ?? "AMOUNT");
+  const codeLocked = Boolean(promotion && promotion.redemptions > 0);
+  const idp = promotion ? `e-${promotion.id}` : "p";
   return (
-    <form action={action} className="flex flex-col gap-4" key={state?.ok ? "done" : "form"}>
+    <form action={action} className="flex flex-col gap-4" key={!promotion && state?.ok ? "done" : "form"}>
       <Result state={state} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="p-code" className={label}>{t("fields.code")}</label>
-          <Input id="p-code" name="code" required maxLength={30} placeholder="BIENVENUE10" className="uppercase" />
+          <label htmlFor={`${idp}-code`} className={label}>{t("fields.code")}</label>
+          <Input id={`${idp}-code`} name="code" required maxLength={30} placeholder="BIENVENUE10" className="uppercase" defaultValue={promotion?.code} readOnly={codeLocked} />
+          {codeLocked && <p className="mt-1 text-xs text-slate">{t("codeLockedHelp")}</p>}
         </div>
         <div>
-          <label htmlFor="p-name" className={label}>{t("fields.name")}</label>
-          <Input id="p-name" name="name" required maxLength={120} placeholder={t("fields.namePlaceholder")} />
+          <label htmlFor={`${idp}-name`} className={label}>{t("fields.name")}</label>
+          <Input id={`${idp}-name`} name="name" required maxLength={120} placeholder={t("fields.namePlaceholder")} defaultValue={promotion?.name} />
         </div>
         <div>
-          <label htmlFor="p-type" className={label}>{t("fields.type")}</label>
-          <Select id="p-type" name="discountType" value={type} onChange={(e) => setType(e.target.value as "AMOUNT" | "PERCENT")}>
+          <label htmlFor={`${idp}-type`} className={label}>{t("fields.type")}</label>
+          <Select id={`${idp}-type`} name="discountType" value={type} onChange={(e) => setType(e.target.value as "AMOUNT" | "PERCENT")}>
             <option value="AMOUNT">{t("types.AMOUNT")}</option>
             <option value="PERCENT">{t("types.PERCENT")}</option>
           </Select>
         </div>
         <div>
-          <label htmlFor="p-value" className={label}>{type === "AMOUNT" ? t("fields.amountDollars") : t("fields.percent")}</label>
-          <Input id="p-value" name="discountValue" type="number" required min={1} max={type === "AMOUNT" ? 200 : 100} step={type === "AMOUNT" ? "0.01" : "1"} placeholder={type === "AMOUNT" ? "10" : "20"} />
+          <label htmlFor={`${idp}-value`} className={label}>{type === "AMOUNT" ? t("fields.amountDollars") : t("fields.percent")}</label>
+          <Input
+            id={`${idp}-value`}
+            name="discountValue"
+            type="number"
+            required
+            min={1}
+            max={type === "AMOUNT" ? 200 : 100}
+            step={type === "AMOUNT" ? "0.01" : "1"}
+            placeholder={type === "AMOUNT" ? "10" : "20"}
+            defaultValue={promotion && promotion.discountType === type ? (type === "AMOUNT" ? promotion.discountValue / 100 : promotion.discountValue) : undefined}
+          />
         </div>
         {type === "PERCENT" && (
           <div>
-            <label htmlFor="p-max" className={label}>{t("fields.maxDiscountDollars")}</label>
-            <Input id="p-max" name="maxDiscountDollars" type="number" min={1} step="0.01" placeholder="15" />
+            <label htmlFor={`${idp}-max`} className={label}>{t("fields.maxDiscountDollars")}</label>
+            <Input id={`${idp}-max`} name="maxDiscountDollars" type="number" min={1} step="0.01" placeholder="15" defaultValue={promotion?.maxDiscountCents != null ? promotion.maxDiscountCents / 100 : undefined} />
           </div>
         )}
         <div>
-          <label htmlFor="p-uses" className={label}>{t("fields.maxRedemptions")}</label>
-          <Input id="p-uses" name="maxRedemptions" type="number" min={1} step="1" placeholder={t("fields.unlimited")} />
+          <label htmlFor={`${idp}-uses`} className={label}>{t("fields.maxRedemptions")}</label>
+          <Input id={`${idp}-uses`} name="maxRedemptions" type="number" min={1} step="1" placeholder={t("fields.unlimited")} defaultValue={promotion?.maxRedemptions ?? undefined} />
         </div>
         <div>
-          <label htmlFor="p-start" className={label}>{t("fields.startsAt")}</label>
-          <Input id="p-start" name="startsAt" type="date" />
+          <label htmlFor={`${idp}-start`} className={label}>{t("fields.startsAt")}</label>
+          <Input id={`${idp}-start`} name="startsAt" type="date" defaultValue={isoDay(promotion?.startsAt)} />
         </div>
         <div>
-          <label htmlFor="p-end" className={label}>{t("fields.endsAt")}</label>
-          <Input id="p-end" name="endsAt" type="date" />
+          <label htmlFor={`${idp}-end`} className={label}>{t("fields.endsAt")}</label>
+          <Input id={`${idp}-end`} name="endsAt" type="date" defaultValue={isoDay(promotion?.endsAt)} />
         </div>
       </div>
       <label className="flex items-center gap-3 text-sm text-navy">
-        <input type="checkbox" name="firstBookingOnly" defaultChecked className="size-4" />
+        <input type="checkbox" name="firstBookingOnly" defaultChecked={promotion ? promotion.firstBookingOnly : true} className="size-4" />
         {t("fields.firstBookingOnly")}
       </label>
-      <p className="text-xs text-slate">{t("marginNote")}</p>
+      <p className="text-xs text-slate">{promotion ? t("editNote") : t("marginNote")}</p>
       <div>
-        <Button type="submit" disabled={pending}>{pending ? t("saving") : t("create")}</Button>
+        <Button type="submit" disabled={pending}>{pending ? t("saving") : promotion ? t("saveChanges") : t("create")}</Button>
       </div>
     </form>
+  );
+}
+
+/** PROMO1 — row actions: edit (side panel), activate/deactivate, delete (only if never used). */
+export function PromotionRowActions({ promotion }: { promotion: PromotionValues }) {
+  const t = useTranslations("admin.promotions");
+  const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, startTransition] = useTransition();
+  return (
+    <div className="flex flex-wrap justify-end gap-3 text-sm font-semibold">
+      <button type="button" onClick={() => setEditing(true)} className="text-blue hover:underline">
+        {t("edit")}
+      </button>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() =>
+          startTransition(async () => {
+            await togglePromotionAction(promotion.id, !promotion.isActive);
+          })
+        }
+        className="text-blue hover:underline disabled:opacity-50"
+      >
+        {promotion.isActive ? t("deactivate") : t("activate")}
+      </button>
+      {promotion.redemptions === 0 ? (
+        <button type="button" onClick={() => setConfirming(true)} className="text-[#c2410c] hover:underline">
+          {t("delete")}
+        </button>
+      ) : (
+        <span className="cursor-help font-normal text-slate" title={t("usedCannotDeleteHelp")}>
+          {t("deleteUnavailable")}
+        </span>
+      )}
+      {error && <p className="w-full text-right text-xs font-normal text-[#c2410c]">{t.has(`errors.${error}`) ? t(`errors.${error}`) : t("errors.generic")}</p>}
+      <Drawer open={editing} onClose={() => setEditing(false)} title={t("editTitle", { code: promotion.code })} closeLabel={t("close")}>
+        <PromotionForm promotion={promotion} onSaved={() => setEditing(false)} />
+      </Drawer>
+      <ConfirmationDialog
+        open={confirming}
+        onClose={() => setConfirming(false)}
+        onConfirm={() =>
+          startTransition(async () => {
+            setConfirming(false);
+            const result = await deletePromotionAction(promotion.id);
+            setError(result?.error ?? null);
+          })
+        }
+        title={t("deleteTitle", { code: promotion.code })}
+        description={t("deleteDescription")}
+        confirmLabel={t("delete")}
+        cancelLabel={t("cancel")}
+        destructive
+      />
+    </div>
   );
 }
 
