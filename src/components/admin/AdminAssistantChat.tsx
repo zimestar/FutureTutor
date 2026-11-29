@@ -2,15 +2,16 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowUp, Check, Loader2, Mic, MicOff, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
+import { ArrowRight, ArrowUp, BadgeDollarSign, CalendarDays, Check, ExternalLink, GraduationCap, HeartHandshake, Info, Lightbulb, Loader2, Mic, MicOff, RotateCcw, ShieldCheck, Sparkles, Sun, TriangleAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 /**
  * ADMIN-AI1 — Claude in the admin dashboard. Text or voice (browser speech
  * recognition, no cost), answers streamed with the tools it used shown live.
- * The conversation lives in this tab only (sessionStorage); the daily
- * briefing runs once per day on its own.
+ * The conversation lives in this tab only (sessionStorage). Nothing is sent
+ * on its own (each question costs credits): the admin picks a suggestion or
+ * types a question.
  */
 
 type ToolStep = { name: string; status: "running" | "done" | "error" };
@@ -35,7 +36,6 @@ function historyText(turn: Turn): string {
 
 const MAX_CHARS = 4000;
 const STORE_KEY = "ft-admin-assistant-conversation";
-const BRIEFING_KEY = "ft-admin-assistant-briefing-day";
 
 function readStore<T>(storage: () => Storage, key: string, fallback: T): T {
   try {
@@ -53,21 +53,26 @@ function writeStore(storage: () => Storage, key: string, value: unknown) {
   }
 }
 
-/** Inline: **bold** and /{locale}/admin… paths turned into links. */
+/** Inline: **bold** (highlighted), and /{locale}/admin… paths as small link chips. */
 function renderInline(text: string, locale: string, keyPrefix: string): ReactNode[] {
   const linkPattern = new RegExp(`(/${locale}/(?:admin|tutors)[A-Za-z0-9/_-]*)`, "g");
   return text.split(linkPattern).map((part, index) => {
     if (index % 2 === 1) {
       const href = part.replace(new RegExp(`^/${locale}`), "") || "/";
       return (
-        <Link key={`${keyPrefix}-l${index}`} href={href} className="font-semibold text-blue underline underline-offset-2 hover:text-blue-hover">
-          {part}
+        <Link
+          key={`${keyPrefix}-l${index}`}
+          href={href}
+          className="mx-0.5 inline-flex items-center gap-1 rounded-md bg-blue-50 px-1.5 py-0.5 align-baseline text-[13px] font-semibold text-blue ring-1 ring-blue/15 hover:bg-blue-100"
+        >
+          <ExternalLink className="size-3" aria-hidden="true" />
+          {href.replace(/^\/admin\/?/, "") || "admin"}
         </Link>
       );
     }
     return part.split(/(\*\*[^*]+\*\*)/g).map((chunk, cIndex) =>
       chunk.startsWith("**") && chunk.endsWith("**") && chunk.length > 4 ? (
-        <strong key={`${keyPrefix}-${index}-${cIndex}`} className="font-semibold text-navy">
+        <strong key={`${keyPrefix}-${index}-${cIndex}`} className="rounded bg-sun-50 px-1 font-bold text-navy">
           {chunk.slice(2, -2)}
         </strong>
       ) : (
@@ -77,14 +82,35 @@ function renderInline(text: string, locale: string, keyPrefix: string): ReactNod
   });
 }
 
-/** Light Markdown: paragraphs, "- " lists, "1." lists, | tables |, bold, admin links. */
+const NEXT_STEP = /^(prochaine étape|prochaines étapes|next step|next steps|à faire|to do)\s*:/i;
+const DOT_COLORS = ["bg-blue", "bg-mint", "bg-coral", "bg-lilac", "bg-sun"];
+
+/**
+ * Light Markdown, laid out for quick reading: the opening sentence as a
+ * summary card, ### titles, "- " and "1." lists, | tables |, "> " notes, and
+ * a highlighted "Next step" line. Bold and admin links inline.
+ */
 function renderAnswer(text: string, locale: string): ReactNode[] {
   const out: ReactNode[] = [];
   const blocks = text.replace(/\r/g, "").split(/\n{2,}/);
+  let firstParagraph = true;
   blocks.forEach((block, bIndex) => {
     const lines = block.split("\n").filter((line) => line.trim());
     if (!lines.length) return;
     const key = `b${bIndex}`;
+
+    // ### Title (possibly followed by content in the same block)
+    if (/^#{1,6}\s+/.test(lines[0])) {
+      out.push(
+        <h4 key={`${key}h`} className="flex items-center gap-2 pt-1 text-[15px] font-extrabold text-navy">
+          <span className="h-4 w-1 rounded-full bg-gradient-to-b from-blue to-mint" aria-hidden="true" />
+          {renderInline(lines[0].replace(/^#{1,6}\s+/, "").replace(/\*\*/g, ""), locale, `${key}h`)}
+        </h4>
+      );
+      lines.shift();
+      if (!lines.length) return;
+    }
+
     const isTable = lines.length >= 2 && lines.every((line) => line.trim().startsWith("|"));
     if (isTable) {
       const rows = lines
@@ -92,15 +118,15 @@ function renderAnswer(text: string, locale: string): ReactNode[] {
         .map((line) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim()));
       const [head, ...body] = rows;
       out.push(
-        <div key={key} className="overflow-x-auto rounded-xl border border-neutral-200">
+        <div key={key} className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="bg-off-white text-xs uppercase tracking-wide text-slate">
-              <tr>{head.map((cell, i) => <th key={i} className="px-3 py-2 font-semibold">{renderInline(cell, locale, `${key}h${i}`)}</th>)}</tr>
+            <thead className="bg-navy text-xs uppercase tracking-wide text-white/85">
+              <tr>{head.map((cell, i) => <th key={i} className="px-3 py-2.5 font-semibold">{renderInline(cell.replace(/\*\*/g, ""), locale, `${key}h${i}`)}</th>)}</tr>
             </thead>
             <tbody>
               {body.map((row, r) => (
-                <tr key={r} className="border-t border-neutral-100">
-                  {row.map((cell, i) => <td key={i} className="px-3 py-2 align-top">{renderInline(cell, locale, `${key}r${r}c${i}`)}</td>)}
+                <tr key={r} className={r % 2 ? "bg-off-white/70" : "bg-white"}>
+                  {row.map((cell, i) => <td key={i} className={cn("px-3 py-2 align-top", i === 0 && "font-semibold text-navy")}>{renderInline(cell, locale, `${key}r${r}c${i}`)}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -109,17 +135,63 @@ function renderAnswer(text: string, locale: string): ReactNode[] {
       );
       return;
     }
+
+    if (lines.every((line) => line.trim().startsWith(">"))) {
+      out.push(
+        <div key={key} className="flex gap-3 rounded-2xl bg-lilac-50 px-4 py-3 text-[14px] text-navy ring-1 ring-lilac/20">
+          <Info className="mt-0.5 size-4 shrink-0 text-[#6d5bd0]" aria-hidden="true" />
+          <p className="whitespace-pre-wrap">{renderInline(lines.map((l) => l.replace(/^\s*>\s?/, "")).join("\n"), locale, key)}</p>
+        </div>
+      );
+      return;
+    }
+
     const bullet = /^\s*[-•*]\s+/;
     const numbered = /^\s*\d+[.)]\s+/;
     if (lines.every((line) => bullet.test(line) || numbered.test(line))) {
       const ordered = lines.every((line) => numbered.test(line));
-      const items = lines.map((line, i) => <li key={i}>{renderInline(line.replace(ordered ? numbered : bullet, ""), locale, `${key}i${i}`)}</li>);
-      out.push(ordered ? <ol key={key} className="list-decimal space-y-1 pl-5">{items}</ol> : <ul key={key} className="list-disc space-y-1 pl-5">{items}</ul>);
+      out.push(
+        <ul key={key} className="flex flex-col gap-2">
+          {lines.map((line, i) => (
+            <li key={i} className="flex items-start gap-3 rounded-xl bg-white px-3 py-2 ring-1 ring-neutral-200/70">
+              {ordered ? (
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-blue text-xs font-bold text-white">{i + 1}</span>
+              ) : (
+                <span className={cn("mt-2 size-2 shrink-0 rounded-full", DOT_COLORS[i % DOT_COLORS.length])} aria-hidden="true" />
+              )}
+              <span className="min-w-0">{renderInline(line.replace(ordered ? numbered : bullet, ""), locale, `${key}i${i}`)}</span>
+            </li>
+          ))}
+        </ul>
+      );
       return;
     }
+
+    const paragraph = lines.join("\n");
+    if (NEXT_STEP.test(paragraph.replace(/\*\*/g, "").trim())) {
+      out.push(
+        <div key={key} className="flex gap-3 rounded-2xl bg-mint-50 px-4 py-3 text-[14px] text-navy ring-1 ring-mint/30">
+          <ArrowRight className="mt-0.5 size-4 shrink-0 text-[#047857]" aria-hidden="true" />
+          <p className="whitespace-pre-wrap">{renderInline(paragraph, locale, key)}</p>
+        </div>
+      );
+      return;
+    }
+
+    if (firstParagraph) {
+      firstParagraph = false;
+      out.push(
+        <div key={key} className="flex gap-3 rounded-2xl bg-gradient-to-r from-blue-50 to-sky-50 px-4 py-3 text-[15px] font-medium text-navy ring-1 ring-blue/10">
+          <Lightbulb className="mt-0.5 size-[18px] shrink-0 text-blue" aria-hidden="true" />
+          <p className="whitespace-pre-wrap">{renderInline(paragraph, locale, key)}</p>
+        </div>
+      );
+      return;
+    }
+
     out.push(
       <p key={key} className="whitespace-pre-wrap">
-        {renderInline(lines.join("\n").replace(/^#{1,6}\s+/gm, ""), locale, key)}
+        {renderInline(paragraph, locale, key)}
       </p>
     );
   });
@@ -218,24 +290,18 @@ export function AdminAssistantChat({ locale, adminFirstName }: { locale: "fr" | 
     [locale]
   );
 
-  // Restore this tab's conversation; run the daily briefing once a day.
+  // Restore this tab's conversation. Never sends anything by itself.
   useEffect(() => {
     if (started.current) return;
     started.current = true;
     const saved = readStore<Turn[]>(() => sessionStorage, STORE_KEY, []);
-    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Edmonton" }).format(new Date());
-    const briefed = readStore<string>(() => localStorage, BRIEFING_KEY, "");
     const SpeechCtor = (window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike }).SpeechRecognition
       ?? (window as unknown as { webkitSpeechRecognition?: new () => SpeechRecognitionLike }).webkitSpeechRecognition;
     queueMicrotask(() => {
       setSpeechSupported(Boolean(SpeechCtor));
       if (saved.length) setTurns(saved);
-      if (briefed !== today) {
-        writeStore(() => localStorage, BRIEFING_KEY, today);
-        void ask(t("briefingPrompt"), saved);
-      }
     });
-  }, [ask, t]);
+  }, []);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -309,23 +375,31 @@ export function AdminAssistantChat({ locale, adminFirstName }: { locale: "fr" | 
     writeStore(() => sessionStorage, STORE_KEY, []);
   };
 
-  const suggestions = ["briefing", "leads", "applications", "revenue", "sessions"] as const;
+  const suggestions = [
+    { key: "briefing", icon: Sun, tone: "from-sun-50 to-white text-[#b45309] ring-sun/30" },
+    { key: "leads", icon: HeartHandshake, tone: "from-coral-50 to-white text-[#c2410c] ring-coral/25" },
+    { key: "applications", icon: GraduationCap, tone: "from-blue-50 to-white text-blue ring-blue/20" },
+    { key: "revenue", icon: BadgeDollarSign, tone: "from-mint-50 to-white text-[#047857] ring-mint/30" },
+    { key: "sessions", icon: CalendarDays, tone: "from-sky-50 to-white text-[#0284c7] ring-sky/30" },
+    { key: "admins", icon: ShieldCheck, tone: "from-lilac-50 to-white text-[#6d5bd0] ring-lilac/25" },
+  ] as const;
   const toolLabel = (name: string) => (t.has(`tools.${name}`) ? t(`tools.${name}`) : name);
 
   return (
-    <div className="flex min-h-[calc(100dvh-12rem)] flex-col rounded-3xl border border-neutral-200 bg-white shadow-sm">
-      <div className="flex items-center justify-between gap-3 border-b border-neutral-100 px-5 py-4">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-blue to-mint text-white shadow-sm">
+    <div className="flex min-h-[calc(100dvh-12rem)] flex-col overflow-clip rounded-3xl border border-neutral-200 bg-gradient-to-b from-off-white to-white shadow-sm">
+      <div className="relative flex items-center justify-between gap-3 overflow-clip bg-gradient-to-r from-navy via-[#13284a] to-blue px-5 py-4 text-white">
+        <span aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full bg-mint/25 blur-3xl" />
+        <div className="relative flex items-center gap-3">
+          <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-blue to-mint text-white shadow-sm ring-2 ring-white/20">
             <Sparkles className="size-5" aria-hidden="true" />
           </span>
           <div>
-            <p className="font-bold text-navy">{t("title")}</p>
-            <p className="text-xs text-slate">{t("subtitle")}</p>
+            <p className="font-extrabold tracking-tight">{t("title")}</p>
+            <p className="text-xs text-white/70">{t("subtitle")}</p>
           </div>
         </div>
         {turns.length > 0 && (
-          <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate hover:bg-off-white hover:text-navy">
+          <button type="button" onClick={reset} className="relative inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20">
             <RotateCcw className="size-4" aria-hidden="true" />
             {t("newConversation")}
           </button>
@@ -334,18 +408,44 @@ export function AdminAssistantChat({ locale, adminFirstName }: { locale: "fr" | 
 
       <div className="flex-1 space-y-6 overflow-y-auto px-5 py-6" aria-live="polite">
         {turns.length === 0 && (
-          <div className="mx-auto max-w-xl py-10 text-center">
-            <p className="text-2xl font-extrabold tracking-tight text-navy">{t("greeting", { name: adminFirstName })}</p>
-            <p className="mt-2 text-slate">{t("intro")}</p>
+          <div className="mx-auto max-w-3xl py-6">
+            <div className="text-center">
+              <p className="text-3xl font-extrabold tracking-tight text-navy">{t("greeting", { name: adminFirstName })}</p>
+              <p className="mt-2 text-slate">{t("intro")}</p>
+            </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {suggestions.map(({ key, icon: Icon, tone }) => (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void ask(t(`suggestions.${key}.prompt`), turns)}
+                  className={cn("group flex flex-col items-start gap-3 rounded-2xl bg-gradient-to-br p-4 text-left ring-1 transition-all hover:-translate-y-0.5 hover:shadow-card disabled:opacity-50", tone)}
+                >
+                  <span className="grid size-10 place-items-center rounded-xl bg-white shadow-sm">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block font-bold text-navy">{t(`suggestions.${key}.label`)}</span>
+                    <span className="mt-0.5 block text-sm text-slate">{t(`suggestions.${key}.hint`)}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-6 text-center text-xs text-slate">{t("costNote")}</p>
           </div>
         )}
         {turns.map((turn, index) =>
           turn.role === "user" ? (
             <div key={index} className="flex justify-end">
-              <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-blue px-4 py-2.5 text-[15px] text-white">{turn.text}</p>
+              <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-gradient-to-br from-blue to-[#1d4ed8] px-4 py-2.5 text-[15px] text-white shadow-sm">{turn.text}</p>
             </div>
           ) : (
-            <div key={index} className="max-w-[95%] space-y-3">
+            <div key={index} className="flex max-w-[96%] gap-3">
+              <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue to-mint text-white shadow-sm" aria-hidden="true">
+                <Sparkles className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1 space-y-3 rounded-2xl rounded-tl-md bg-white p-4 shadow-sm ring-1 ring-neutral-200/70">
               {turn.steps && turn.steps.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {turn.steps.map((step, i) => (
@@ -427,6 +527,7 @@ export function AdminAssistantChat({ locale, adminFirstName }: { locale: "fr" | 
                 </div>
               ))}
               {turn.error && <p className="rounded-xl bg-coral-50 px-4 py-2.5 text-sm text-[#c2410c]">{t.has(`errors.${turn.error}`) ? t(`errors.${turn.error}`) : t("errors.FAILED")}</p>}
+              </div>
             </div>
           )
         )}
@@ -434,15 +535,16 @@ export function AdminAssistantChat({ locale, adminFirstName }: { locale: "fr" | 
       </div>
 
       <div className="border-t border-neutral-100 px-4 pb-4 pt-3">
-        {!busy && (
+        {!busy && turns.length > 0 && (
           <div className="mb-3 flex flex-wrap gap-2">
-            {suggestions.map((key) => (
+            {suggestions.map(({ key, icon: Icon }) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => void ask(t(`suggestions.${key}.prompt`), turns)}
-                className="rounded-full border border-neutral-200 bg-off-white px-3 py-1.5 text-xs font-semibold text-navy hover:border-blue/40 hover:bg-blue-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:border-blue/40 hover:bg-blue-50"
               >
+                <Icon className="size-3.5 text-blue" aria-hidden="true" />
                 {t(`suggestions.${key}.label`)}
               </button>
             ))}

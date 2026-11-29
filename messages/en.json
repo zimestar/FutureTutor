@@ -2003,23 +2003,99 @@
   "admin": {
     "roles": {"STUDENT": "Student", "PARENT": "Parent", "TUTOR": "Tutor", "ADMIN": "Admin", "SUPER_ADMIN": "Super admin"},
     "assistant": {
-      "title": "FutureTutor assistant", "subtitle": "Powered by Claude · every action waits for your confirmation",
-      "greeting": "Hi {name} 👋", "intro": "Ask a question or dictate it. I'll look it up on the platform and answer.",
+      "title": "FutureTutor assistant",
+      "subtitle": "Powered by Claude · every action waits for your confirmation",
+      "greeting": "Hi {name} 👋",
+      "intro": "Ask a question or dictate it. I'll look it up on the platform and answer.",
       "briefingPrompt": "Good morning! Give me today's briefing: what needs my attention today, most urgent first, and where I should start.",
-      "placeholder": "Ask anything about the platform…", "listening": "Listening… speak, then press Send.",
-      "micStart": "Dictate", "micStop": "Stop dictation", "send": "Send", "newConversation": "New conversation", "thinking": "Looking it up…",
+      "placeholder": "Ask anything about the platform…",
+      "listening": "Listening… speak, then press Send.",
+      "micStart": "Dictate",
+      "micStop": "Stop dictation",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "thinking": "Looking it up…",
       "footnote": "The assistant does nothing without your Confirm click, never touches money and never deletes anything. Double-check important information.",
       "notConfigured": "The assistant is not configured on this environment yet (missing ANTHROPIC_ADMIN_API_KEY).",
       "suggestions": {
-        "briefing": { "label": "Today's briefing", "prompt": "Give me today's briefing." },
-        "leads": { "label": "Families to match", "prompt": "Which families are waiting for a tutor? For each, suggest tutors who fit." },
-        "applications": { "label": "Applications waiting", "prompt": "Which tutor candidates are waiting on the team, and what should I do for each?" },
-        "revenue": { "label": "This month's revenue", "prompt": "Summarize revenue over the last 30 days: collected, refunded, paid to tutors and margin." },
-        "sessions": { "label": "This week's sessions", "prompt": "Which sessions are scheduled this week, and are there any problems?" }
+        "briefing": {
+          "label": "Today's briefing",
+          "prompt": "Give me today's briefing.",
+          "hint": "What needs your attention today"
+        },
+        "leads": {
+          "label": "Families to match",
+          "prompt": "Which families are waiting for a tutor? For each, suggest tutors who fit.",
+          "hint": "Families waiting for a tutor"
+        },
+        "applications": {
+          "label": "Applications waiting",
+          "prompt": "Which tutor candidates are waiting on the team, and what should I do for each?",
+          "hint": "Candidates waiting on the team"
+        },
+        "revenue": {
+          "label": "This month's revenue",
+          "prompt": "Summarize revenue over the last 30 days: collected, refunded, paid to tutors and margin.",
+          "hint": "Collected, refunded, paid out, margin"
+        },
+        "sessions": {
+          "label": "This week's sessions",
+          "prompt": "Which sessions are scheduled this week, and are there any problems?",
+          "hint": "Upcoming sessions and issues"
+        },
+        "admins": {
+          "label": "Administrators",
+          "prompt": "List the administrators, their access and pending invitations.",
+          "hint": "Who can access what"
+        }
       },
-      "tools": { "get_daily_briefing": "Today's briefing", "search_users": "Account search", "get_user_overview": "Account details", "list_tutor_applications": "Applications", "get_tutor": "Tutor file", "find_tutors": "Tutor search", "list_matching_leads": "Families to match", "list_bookings": "Bookings", "get_revenue_summary": "Revenue", "list_admins": "Administrators", "prepare_update_matching_lead": "Preparing: matching request", "prepare_send_email": "Preparing: email", "prepare_tutor_application_step": "Preparing: application", "prepare_review_tutor_document": "Preparing: document", "prepare_account_suspension": "Preparing: account", "prepare_invite_admin": "Preparing: admin invitation", "prepare_admin_access": "Preparing: admin access" },
-      "action": { "proposed": "Proposed action", "confirm": "Confirm", "cancel": "Cancel", "running": "Running…", "status": { "PENDING": "Waiting for your confirmation", "EXECUTING": "Running", "EXECUTED": "✓ Done", "CANCELLED": "Cancelled", "FAILED": "Failed", "EXPIRED": "Expired" } },
-      "errors": { "FAILED": "I couldn't answer. Try again in a moment.", "BUSY": "Claude is very busy right now. Try again in a minute.", "UPSTREAM": "The Claude service isn't responding. Try again in a moment.", "RATE_LIMITED": "Many requests in one hour. Please wait a bit.", "NOT_CONFIGURED": "The assistant isn't configured on this environment.", "FORBIDDEN": "This assistant is reserved to the super administrator.", "REFUSED": "I can't help with that request.", "TOO_MANY_STEPS": "That request needed too many steps. Try splitting it.", "NOT_FOUND": "This action no longer exists.", "INVALID_ACTION": "This action is no longer valid. Ask the assistant again.", "INVALID_REQUEST": "Invalid request." }
+      "tools": {
+        "get_daily_briefing": "Today's briefing",
+        "search_users": "Account search",
+        "get_user_overview": "Account details",
+        "list_tutor_applications": "Applications",
+        "get_tutor": "Tutor file",
+        "find_tutors": "Tutor search",
+        "list_matching_leads": "Families to match",
+        "list_bookings": "Bookings",
+        "get_revenue_summary": "Revenue",
+        "list_admins": "Administrators",
+        "prepare_update_matching_lead": "Preparing: matching request",
+        "prepare_send_email": "Preparing: email",
+        "prepare_tutor_application_step": "Preparing: application",
+        "prepare_review_tutor_document": "Preparing: document",
+        "prepare_account_suspension": "Preparing: account",
+        "prepare_invite_admin": "Preparing: admin invitation",
+        "prepare_admin_access": "Preparing: admin access"
+      },
+      "action": {
+        "proposed": "Proposed action",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "running": "Running…",
+        "status": {
+          "PENDING": "Waiting for your confirmation",
+          "EXECUTING": "Running",
+          "EXECUTED": "✓ Done",
+          "CANCELLED": "Cancelled",
+          "FAILED": "Failed",
+          "EXPIRED": "Expired"
+        }
+      },
+      "errors": {
+        "FAILED": "I couldn't answer. Try again in a moment.",
+        "BUSY": "Claude is very busy right now. Try again in a minute.",
+        "UPSTREAM": "The Claude service isn't responding. Try again in a moment.",
+        "RATE_LIMITED": "Many requests in one hour. Please wait a bit.",
+        "NOT_CONFIGURED": "The assistant isn't configured on this environment.",
+        "FORBIDDEN": "This assistant is reserved to the super administrator.",
+        "REFUSED": "I can't help with that request.",
+        "TOO_MANY_STEPS": "That request needed too many steps. Try splitting it.",
+        "NOT_FOUND": "This action no longer exists.",
+        "INVALID_ACTION": "This action is no longer valid. Ask the assistant again.",
+        "INVALID_REQUEST": "Invalid request."
+      },
+      "costNote": "Nothing is sent until you choose: each question uses AI credits."
     },
     "referrals": {
       "title": "Referrals",
@@ -4173,6 +4249,8 @@
     },
     "simulator": {
       "eyebrow": "Earnings simulator",
+      "titleStart": "How much could you",
+      "titleEmphasis": "earn?",
       "title": "How much can you earn?",
       "description": "Calculated with FutureTutor's real pay grid. Pick a level, your hours per week and your tier.",
       "levelLabel": "Level you teach",
@@ -4187,6 +4265,7 @@
         "ELITE": "Elite"
       },
       "monthLabel": "Estimated earnings per month",
+      "yearLabel": "About {amount} a year",
       "hourLabel": "Per hour",
       "weekLabel": "Per week",
       "growth": "At the Elite tier, the same schedule would bring about {amount} a month.",
@@ -4242,6 +4321,7 @@
     },
     "process": {
       "eyebrow": "How it works",
+      "cta": "Start my application",
       "title": "From application to your first session",
       "description": "A clear online path so families get tutors they can trust.",
       "step": "Step {number}",

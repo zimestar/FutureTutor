@@ -3,7 +3,12 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
+  BadgeCheck,
   BadgeDollarSign,
+  Calculator,
+  Crown,
+  Sprout,
+  Star,
   BookOpenCheck,
   CalendarClock,
   Check,
@@ -42,21 +47,28 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const delay = (ms: number) => ({ "--motion-delay": `${ms}ms` }) as CSSProperties;
 
 const BENEFITS = [
-  { icon: Wallet, key: "pay", tone: "bg-mint-50 text-[#047857]" },
-  { icon: CalendarClock, key: "schedule", tone: "bg-blue-50 text-blue" },
-  { icon: Users, key: "families", tone: "bg-coral-50 text-[#c2410c]" },
-  { icon: Laptop, key: "tools", tone: "bg-lilac-50 text-[#6d5bd0]" },
-  { icon: BookOpenCheck, key: "training", tone: "bg-sun-50 text-[#b45309]" },
-  { icon: Sparkles, key: "growth", tone: "bg-sky-50 text-[#0284c7]" },
+  { icon: Wallet, key: "pay", tone: "bg-gradient-to-br from-mint to-[#047857]", card: "from-mint-50 to-white ring-mint/25" },
+  { icon: CalendarClock, key: "schedule", tone: "bg-gradient-to-br from-blue to-[#4f46e5]", card: "from-blue-50 to-white ring-blue/20" },
+  { icon: Users, key: "families", tone: "bg-gradient-to-br from-coral to-[#e85d3a]", card: "from-coral-50 to-white ring-coral/25" },
+  { icon: Laptop, key: "tools", tone: "bg-gradient-to-br from-lilac to-[#5b4bc4]", card: "from-lilac-50 to-white ring-lilac/25" },
+  { icon: BookOpenCheck, key: "training", tone: "bg-gradient-to-br from-sun to-[#d97706]", card: "from-sun-50 to-white ring-sun/30" },
+  { icon: Sparkles, key: "growth", tone: "bg-gradient-to-br from-[#38bdf8] to-[#0284c7]", card: "from-sky-50 to-white ring-sky/30" },
 ] as const;
 
 const STEPS = [
-  { icon: UserRoundCheck, key: "profile" },
-  { icon: FileCheck2, key: "documents" },
-  { icon: GraduationCap, key: "training" },
-  { icon: PenTool, key: "exam" },
-  { icon: CircleCheck, key: "start" },
+  { icon: UserRoundCheck, key: "profile", tone: { badge: "bg-gradient-to-br from-blue to-[#4f46e5]", card: "bg-blue-50" } },
+  { icon: FileCheck2, key: "documents", tone: { badge: "bg-gradient-to-br from-[#0ea5e9] to-[#0284c7]", card: "bg-sky-50" } },
+  { icon: GraduationCap, key: "training", tone: { badge: "bg-gradient-to-br from-lilac to-[#6d5bd0]", card: "bg-lilac-50" } },
+  { icon: PenTool, key: "exam", tone: { badge: "bg-gradient-to-br from-coral to-[#e85d3a]", card: "bg-coral-50" } },
+  { icon: CircleCheck, key: "start", tone: { badge: "bg-gradient-to-br from-mint to-[#059669]", card: "bg-mint-50" } },
 ] as const;
+
+const TIER_LOOK = {
+  NEW: { icon: Sprout, badge: "from-[#38bdf8] to-[#0284c7]", border: "border-sky-100", text: "text-[#0284c7]", chip: "bg-sky-50 text-[#0284c7]" },
+  VERIFIED: { icon: BadgeCheck, badge: "from-mint to-[#047857]", border: "border-mint-100", text: "text-[#047857]", chip: "bg-mint-50 text-[#047857]" },
+  SENIOR: { icon: Star, badge: "from-lilac to-[#5b4bc4]", border: "border-lilac-100", text: "text-[#6d5bd0]", chip: "bg-lilac-50 text-[#6d5bd0]" },
+  ELITE: { icon: Crown, badge: "from-sun to-[#d97706]", border: "border-sun-100", text: "text-[#b45309]", chip: "bg-sun-50 text-[#b45309]" },
+} as const;
 
 const FAQ_KEYS = ["earn", "paid", "experience", "duration", "mode", "hours"] as const;
 
@@ -157,18 +169,29 @@ export default async function BecomeATutorPage({ params, searchParams }: { param
         </Container>
       </section>
 
-      {/* Earnings simulator */}
+      {/* Earnings simulator — the page's centrepiece, on a vivid field. */}
       {grid && (
-        <Section className="scroll-mt-20 bg-gradient-to-b from-blue-50 via-white to-white" id="simulateur">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-blue">{t("simulator.eyebrow")}</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{t("simulator.title")}</h2>
-            <p className="mt-4 text-lg text-neutral-600">{t("simulator.description")}</p>
-          </div>
-          <div className="mx-auto mt-10 max-w-6xl">
-            <TutorEarningsSimulator hourlyCents={grid.hourlyCents} levels={grid.levels} />
-          </div>
-        </Section>
+        <section id="simulateur" className="relative scroll-mt-20 overflow-clip bg-gradient-to-br from-blue via-[#1d4ed8] to-[#4338ca] py-20 text-white md:py-24">
+          <span aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 size-80 rounded-full bg-mint/25 blur-3xl" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 size-96 rounded-full bg-coral/25 blur-3xl" />
+          <DotGrid className="right-[8%] top-12 hidden w-24 text-white/25 lg:block" />
+          <Sparkle delay={600} className="left-[10%] top-16 hidden w-8 text-sun-ink lg:block" />
+          <Container className="relative">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.12em] ring-1 ring-white/20">
+                <Calculator className="size-3.5 text-sun-ink" aria-hidden="true" />
+                {t("simulator.eyebrow")}
+              </p>
+              <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">
+                {t("simulator.titleStart")} <span className="text-sun-ink">{t("simulator.titleEmphasis")}</span>
+              </h2>
+              <p className="mt-4 text-lg text-white/80">{t("simulator.description")}</p>
+            </div>
+            <div className="mx-auto mt-12 max-w-6xl">
+              <TutorEarningsSimulator hourlyCents={grid.hourlyCents} levels={grid.levels} />
+            </div>
+          </Container>
+        </section>
       )}
 
       {/* Why FutureTutor */}
@@ -178,10 +201,10 @@ export default async function BecomeATutorPage({ params, searchParams }: { param
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{t("benefits.title")}</h2>
         </div>
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {BENEFITS.map(({ icon: Icon, key, tone }) => (
-            <article key={key} className="rounded-3xl border border-neutral-200 bg-white p-7 transition-shadow hover:shadow-card">
-              <span className={`grid size-12 place-items-center rounded-2xl ${tone}`}>
-                <Icon className="size-6" aria-hidden="true" />
+          {BENEFITS.map(({ icon: Icon, key, tone, card }) => (
+            <article key={key} className={`rounded-3xl bg-gradient-to-br p-7 ring-1 transition-all hover:-translate-y-1 hover:shadow-card ${card}`}>
+              <span className={`grid size-14 place-items-center rounded-2xl text-white shadow-md ${tone}`}>
+                <Icon className="size-7" aria-hidden="true" />
               </span>
               <h3 className="mt-5 text-xl font-extrabold text-navy">{t(`benefits.items.${key}.title`)}</h3>
               <p className="mt-2 leading-7 text-text-secondary">{t(`benefits.items.${key}.text`)}</p>
@@ -190,57 +213,82 @@ export default async function BecomeATutorPage({ params, searchParams }: { param
         </div>
       </Section>
 
-      {/* Tiers */}
+      {/* Tiers — a colored progression from New to Elite. */}
       {grid && (
-        <Section className="bg-off-white">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-blue">{t("tiers.eyebrow")}</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{t("tiers.title")}</h2>
-            <p className="mt-4 text-lg text-neutral-600">{t("tiers.description")}</p>
-          </div>
-          <ol className="mx-auto mt-12 grid max-w-6xl gap-4 md:grid-cols-4">
-            {TIER_ORDER.map((tier, index) => {
-              const values = Object.values(grid.hourlyCents[tier]).filter((v): v is number => typeof v === "number");
-              return (
-                <li key={tier} className="relative rounded-3xl border border-neutral-200 bg-white p-6">
-                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate">{t("tiers.step", { number: index + 1 })}</span>
-                  <p className="mt-2 text-xl font-extrabold text-navy">{t(`tiers.names.${tier}`)}</p>
-                  {values.length > 0 && (
-                    <p className="mt-1 text-lg font-bold text-blue">
-                      {Math.min(...values) === Math.max(...values)
-                        ? money.format(Math.min(...values) / 100)
-                        : `${money.format(Math.min(...values) / 100)} – ${money.format(Math.max(...values) / 100)}`}{" "}
-                      <span className="text-sm font-semibold text-slate">/ h</span>
-                    </p>
-                  )}
-                  <p className="mt-3 text-sm leading-6 text-text-secondary">{t(`tiers.how.${tier}`)}</p>
-                </li>
-              );
-            })}
-          </ol>
-        </Section>
+        <section className="relative overflow-clip bg-gradient-to-b from-sun-50/60 via-white to-white py-20 md:py-24">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-24 top-0 size-80 rounded-full bg-sun/20 blur-3xl" />
+          <Container className="relative">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#b45309]">{t("tiers.eyebrow")}</p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{t("tiers.title")}</h2>
+              <p className="mt-4 text-lg text-neutral-600">{t("tiers.description")}</p>
+            </div>
+            <div className="relative mx-auto mt-14 max-w-6xl">
+              <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-12 hidden h-1 rounded-full bg-gradient-to-r from-[#0284c7] via-[#6d5bd0] to-[#d97706] md:block" />
+              <ol className="relative grid gap-5 md:grid-cols-4">
+                {TIER_ORDER.map((tier, index) => {
+                  const values = Object.values(grid.hourlyCents[tier]).filter((v): v is number => typeof v === "number");
+                  const style = TIER_LOOK[tier];
+                  const Icon = style.icon;
+                  return (
+                    <li key={tier} className="flex flex-col items-center text-center">
+                      <span className={`relative z-10 grid size-24 place-items-center rounded-[28px] bg-gradient-to-br text-white shadow-(--shadow-pop) ring-4 ring-white ${style.badge}`}>
+                        <Icon className="size-10" aria-hidden="true" />
+                      </span>
+                      <div className={`-mt-6 w-full rounded-3xl border bg-white px-5 pb-6 pt-10 shadow-sm ${style.border}`}>
+                        <p className={`text-xs font-bold uppercase tracking-[0.12em] ${style.text}`}>{t("tiers.step", { number: index + 1 })}</p>
+                        <p className="mt-1 text-2xl font-extrabold text-navy">{t(`tiers.names.${tier}`)}</p>
+                        {values.length > 0 && (
+                          <p className={`mt-2 inline-flex items-baseline gap-1 rounded-full px-3 py-1 text-lg font-extrabold ${style.chip}`}>
+                            {Math.min(...values) === Math.max(...values)
+                              ? money.format(Math.min(...values) / 100)
+                              : `${money.format(Math.min(...values) / 100)} – ${money.format(Math.max(...values) / 100)}`}
+                            <span className="text-xs font-semibold opacity-80">/ h</span>
+                          </p>
+                        )}
+                        <p className="mt-3 text-sm leading-6 text-text-secondary">{t(`tiers.how.${tier}`)}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </Container>
+        </section>
       )}
 
-      {/* Process */}
-      <Section className="bg-white">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.12em] text-blue">{t("process.eyebrow")}</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{t("process.title")}</h2>
-          <p className="mt-4 text-lg text-neutral-600">{t("process.description")}</p>
-        </div>
-        <ol className="mx-auto mt-12 grid max-w-6xl gap-4 md:grid-cols-5">
-          {STEPS.map(({ icon: Icon, key }, index) => (
-            <li key={key} className="relative rounded-3xl bg-off-white p-6">
-              <span className="grid size-11 place-items-center rounded-2xl bg-blue text-white">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-blue">{t("process.step", { number: index + 1 })}</p>
-              <h3 className="mt-1 font-extrabold text-navy">{t(`process.items.${key}.title`)}</h3>
-              <p className="mt-2 text-sm leading-6 text-text-secondary">{t(`process.items.${key}.text`)}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {/* Process — a colored timeline, one color per step. */}
+      <section className="relative overflow-clip bg-white py-20 md:py-24">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-blue">{t("process.eyebrow")}</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{t("process.title")}</h2>
+            <p className="mt-4 text-lg text-neutral-600">{t("process.description")}</p>
+          </div>
+          <div className="relative mx-auto mt-14 max-w-6xl">
+            <div aria-hidden="true" className="absolute left-[10%] right-[10%] top-8 hidden h-0.5 border-t-2 border-dashed border-neutral-300 md:block" />
+            <ol className="relative grid gap-5 md:grid-cols-5">
+              {STEPS.map(({ icon: Icon, key, tone }, index) => (
+                <li key={key} className="flex flex-col items-center text-center">
+                  <span className={`relative z-10 grid size-16 place-items-center rounded-2xl text-white shadow-md ring-4 ring-white ${tone.badge}`}>
+                    <Icon className="size-7" aria-hidden="true" />
+                    <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-navy text-xs font-extrabold text-white ring-2 ring-white">{index + 1}</span>
+                  </span>
+                  <div className={`mt-4 w-full flex-1 rounded-3xl p-5 ${tone.card}`}>
+                    <h3 className="font-extrabold text-navy">{t(`process.items.${key}.title`)}</h3>
+                    <p className="mt-2 text-sm leading-6 text-text-secondary">{t(`process.items.${key}.text`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="mt-12 text-center">
+            <TrackedCtaButton href={signupHref} event="signup_started" properties={{ user_intent: "become_tutor" }} size="lg">
+              {t("process.cta")}
+            </TrackedCtaButton>
+          </div>
+        </Container>
+      </section>
 
       {/* Who we're looking for */}
       <Section className="bg-gradient-to-b from-white to-blue-50">

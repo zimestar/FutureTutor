@@ -2003,23 +2003,99 @@
   "admin": {
     "roles": {"STUDENT": "Élève", "PARENT": "Parent", "TUTOR": "Tuteur", "ADMIN": "Administrateur", "SUPER_ADMIN": "Super-administrateur"},
     "assistant": {
-      "title": "Assistant FutureTutor", "subtitle": "Propulsé par Claude · chaque action attend votre confirmation",
-      "greeting": "Bonjour {name} 👋", "intro": "Posez une question ou dictez-la. Je consulte la plateforme et je vous réponds.",
+      "title": "Assistant FutureTutor",
+      "subtitle": "Propulsé par Claude · chaque action attend votre confirmation",
+      "greeting": "Bonjour {name} 👋",
+      "intro": "Posez une question ou dictez-la. Je consulte la plateforme et je vous réponds.",
       "briefingPrompt": "Bonjour ! Fais-moi le briefing du jour : ce qui demande mon attention aujourd'hui, du plus urgent au moins urgent, et par quoi je devrais commencer.",
-      "placeholder": "Demandez n'importe quoi sur la plateforme…", "listening": "Je vous écoute… parlez, puis appuyez sur Envoyer.",
-      "micStart": "Dicter au micro", "micStop": "Arrêter la dictée", "send": "Envoyer", "newConversation": "Nouvelle conversation", "thinking": "Je consulte la plateforme…",
+      "placeholder": "Demandez n'importe quoi sur la plateforme…",
+      "listening": "Je vous écoute… parlez, puis appuyez sur Envoyer.",
+      "micStart": "Dicter au micro",
+      "micStop": "Arrêter la dictée",
+      "send": "Envoyer",
+      "newConversation": "Nouvelle conversation",
+      "thinking": "Je consulte la plateforme…",
       "footnote": "L'assistant ne fait rien sans votre clic « Confirmer », ne touche jamais à l'argent et ne supprime rien. Vérifiez les informations importantes.",
       "notConfigured": "L'assistant n'est pas encore configuré sur cet environnement (clé ANTHROPIC_ADMIN_API_KEY manquante).",
       "suggestions": {
-        "briefing": { "label": "Briefing du jour", "prompt": "Fais-moi le briefing du jour." },
-        "leads": { "label": "Familles à jumeler", "prompt": "Quelles familles attendent un tuteur ? Pour chacune, propose-moi les tuteurs qui correspondent." },
-        "applications": { "label": "Candidatures en attente", "prompt": "Quels candidats tuteurs attendent une action de l'équipe, et que dois-je faire pour chacun ?" },
-        "revenue": { "label": "Revenus du mois", "prompt": "Résume-moi les revenus des 30 derniers jours : encaissé, remboursé, payé aux tuteurs et marge." },
-        "sessions": { "label": "Séances de la semaine", "prompt": "Quelles séances sont prévues cette semaine, et y a-t-il des problèmes ?" }
+        "briefing": {
+          "label": "Briefing du jour",
+          "prompt": "Fais-moi le briefing du jour.",
+          "hint": "Ce qui demande votre attention aujourd'hui"
+        },
+        "leads": {
+          "label": "Familles à jumeler",
+          "prompt": "Quelles familles attendent un tuteur ? Pour chacune, propose-moi les tuteurs qui correspondent.",
+          "hint": "Familles qui attendent un tuteur"
+        },
+        "applications": {
+          "label": "Candidatures en attente",
+          "prompt": "Quels candidats tuteurs attendent une action de l'équipe, et que dois-je faire pour chacun ?",
+          "hint": "Candidats qui attendent l'équipe"
+        },
+        "revenue": {
+          "label": "Revenus du mois",
+          "prompt": "Résume-moi les revenus des 30 derniers jours : encaissé, remboursé, payé aux tuteurs et marge.",
+          "hint": "Encaissé, remboursé, versé, marge"
+        },
+        "sessions": {
+          "label": "Séances de la semaine",
+          "prompt": "Quelles séances sont prévues cette semaine, et y a-t-il des problèmes ?",
+          "hint": "Séances prévues et problèmes"
+        },
+        "admins": {
+          "label": "Administrateurs",
+          "prompt": "Liste les administrateurs, leurs accès et les invitations en attente.",
+          "hint": "Qui a accès à quoi"
+        }
       },
-      "tools": { "get_daily_briefing": "Briefing du jour", "search_users": "Recherche de comptes", "get_user_overview": "Fiche du compte", "list_tutor_applications": "Candidatures", "get_tutor": "Dossier du tuteur", "find_tutors": "Recherche de tuteurs", "list_matching_leads": "Familles à jumeler", "list_bookings": "Réservations", "get_revenue_summary": "Revenus", "list_admins": "Administrateurs", "prepare_update_matching_lead": "Préparation : demande de jumelage", "prepare_send_email": "Préparation : courriel", "prepare_tutor_application_step": "Préparation : candidature", "prepare_review_tutor_document": "Préparation : document", "prepare_account_suspension": "Préparation : compte", "prepare_invite_admin": "Préparation : invitation admin", "prepare_admin_access": "Préparation : accès admin" },
-      "action": { "proposed": "Action proposée", "confirm": "Confirmer", "cancel": "Annuler", "running": "Exécution en cours…", "status": { "PENDING": "En attente de votre confirmation", "EXECUTING": "En cours", "EXECUTED": "✓ Fait", "CANCELLED": "Annulée", "FAILED": "Échec", "EXPIRED": "Expirée" } },
-      "errors": { "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.", "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.", "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.", "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.", "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.", "FORBIDDEN": "Cet assistant est réservé au super administrateur.", "REFUSED": "Je ne peux pas répondre à cette demande.", "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper.", "NOT_FOUND": "Cette action n'existe plus.", "INVALID_ACTION": "Cette action n'est plus valide. Redemandez-la à l'assistant.", "INVALID_REQUEST": "Demande invalide." }
+      "tools": {
+        "get_daily_briefing": "Briefing du jour",
+        "search_users": "Recherche de comptes",
+        "get_user_overview": "Fiche du compte",
+        "list_tutor_applications": "Candidatures",
+        "get_tutor": "Dossier du tuteur",
+        "find_tutors": "Recherche de tuteurs",
+        "list_matching_leads": "Familles à jumeler",
+        "list_bookings": "Réservations",
+        "get_revenue_summary": "Revenus",
+        "list_admins": "Administrateurs",
+        "prepare_update_matching_lead": "Préparation : demande de jumelage",
+        "prepare_send_email": "Préparation : courriel",
+        "prepare_tutor_application_step": "Préparation : candidature",
+        "prepare_review_tutor_document": "Préparation : document",
+        "prepare_account_suspension": "Préparation : compte",
+        "prepare_invite_admin": "Préparation : invitation admin",
+        "prepare_admin_access": "Préparation : accès admin"
+      },
+      "action": {
+        "proposed": "Action proposée",
+        "confirm": "Confirmer",
+        "cancel": "Annuler",
+        "running": "Exécution en cours…",
+        "status": {
+          "PENDING": "En attente de votre confirmation",
+          "EXECUTING": "En cours",
+          "EXECUTED": "✓ Fait",
+          "CANCELLED": "Annulée",
+          "FAILED": "Échec",
+          "EXPIRED": "Expirée"
+        }
+      },
+      "errors": {
+        "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.",
+        "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.",
+        "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.",
+        "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.",
+        "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.",
+        "FORBIDDEN": "Cet assistant est réservé au super administrateur.",
+        "REFUSED": "Je ne peux pas répondre à cette demande.",
+        "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper.",
+        "NOT_FOUND": "Cette action n'existe plus.",
+        "INVALID_ACTION": "Cette action n'est plus valide. Redemandez-la à l'assistant.",
+        "INVALID_REQUEST": "Demande invalide."
+      },
+      "costNote": "Rien n'est envoyé tant que vous ne choisissez pas : chaque question utilise des crédits IA."
     },
     "referrals": {
       "title": "Parrainages",
@@ -4173,6 +4249,8 @@
     },
     "simulator": {
       "eyebrow": "Simulateur de revenus",
+      "titleStart": "Combien pouvez-vous",
+      "titleEmphasis": "gagner ?",
       "title": "Combien pouvez-vous gagner ?",
       "description": "Calculé avec la vraie grille de rémunération de FutureTutor. Choisissez un niveau, vos heures par semaine et votre palier.",
       "levelLabel": "Niveau enseigné",
@@ -4187,6 +4265,7 @@
         "ELITE": "Élite"
       },
       "monthLabel": "Revenu estimé par mois",
+      "yearLabel": "Soit environ {amount} par an",
       "hourLabel": "Par heure",
       "weekLabel": "Par semaine",
       "growth": "Au palier Élite, le même horaire rapporterait environ {amount} par mois.",
@@ -4242,6 +4321,7 @@
     },
     "process": {
       "eyebrow": "Comment ça marche",
+      "cta": "Commencer ma candidature",
       "title": "De la candidature à votre première séance",
       "description": "Un parcours clair, en ligne, pour garantir aux familles des tuteurs de confiance.",
       "step": "Étape {number}",
