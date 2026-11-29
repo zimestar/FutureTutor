@@ -80,6 +80,18 @@ export function buildAdminAlertEmailContent(context: AdminAlertEmailContext): Ad
         }),
       });
     }
+  } else if (context.event === "REFERRAL_BONUS_DUE") {
+    // REFERRAL1 — a referral qualified: the team pays the bonus from /admin/referrals.
+    const d = context.detail;
+    const referrerName = asString(d.referrerName);
+    const inviteeName = asString(d.inviteeName);
+    const amount = typeof d.amountCents === "number" ? new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" }).format(d.amountCents / 100) : "";
+    intro = tEvent("intro", { referrer: referrerName, invitee: inviteeName });
+    rows.push({ label: tEvent("referrerLabel"), value: referrerName });
+    rows.push({ label: tEvent("inviteeLabel"), value: inviteeName });
+    if (amount) rows.push({ label: tEvent("amountLabel"), value: amount });
+    buttonUrl = `${context.baseUrl}/${locale}/admin/referrals`;
+    return finish(tEvent("subject", { referrer: referrerName }));
   } else if (context.event === "MATCHING_LEAD_CREATED") {
     // MATCHING-LEADS1 — everything the team needs to call the family back.
     const tLead = createEmailTranslator(locale, "adminAlertEmail.lead");
@@ -141,6 +153,7 @@ export function buildAdminAlertEmailContent(context: AdminAlertEmailContext): Ad
 
   function footer(): string {
     if (context.event === "MATCHING_LEAD_CREATED") return t("footerMatching");
+    if (context.event === "REFERRAL_BONUS_DUE") return t("footerReferral");
     return context.event === "SAFETY_CONCERN_REPORTED" ? t("footerSafety") : t("footer");
   }
 

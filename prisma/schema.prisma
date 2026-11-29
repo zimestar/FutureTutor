@@ -2429,6 +2429,7 @@ enum AdminAlertEvent {
   TUTOR_PIPELINE_DIGEST
   SAFETY_CONCERN_REPORTED
   MATCHING_LEAD_CREATED
+  REFERRAL_BONUS_DUE
 }
 
 enum AdminAlertStatus {
@@ -2946,4 +2947,45 @@ model SiteBanner {
   updatedByUserId String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+}
+
+// REFERRAL1 — a tutor invites a colleague to become a tutor. The invitee's
+// application is flagged and reviewed first; once they are approved and have
+// given TUTOR_REFERRAL_QUALIFYING_SESSIONS completed sessions, the referrer's
+// bonus becomes due and an administrator pays it with one click (a Stripe
+// transfer from the platform balance, idempotent per referral). Plain ids:
+// the history survives account deletions.
+enum TutorReferralStatus {
+  INVITED
+  SIGNED_UP
+  APPROVED
+  QUALIFIED
+  REWARDED
+  CANCELLED
+}
+
+model TutorReferral {
+  id                     String              @id @default(cuid())
+  referrerTutorProfileId String
+  inviteeEmail           String              @unique
+  token                  String              @unique
+  status                 TutorReferralStatus @default(INVITED)
+  inviteeUserId          String?             @unique
+  inviteeTutorProfileId  String?
+  rewardCents            Int                 @default(2500)
+  currency               String              @default("CAD")
+  /// PENDING while an admin's payout is in flight (claim), so it can never run twice.
+  rewardPayoutState      String?
+  rewardStripeTransferId String?             @unique
+  rewardPaidByUserId     String?
+  rewardFailureReason    String?
+  invitedAt              DateTime            @default(now())
+  signedUpAt             DateTime?
+  approvedAt             DateTime?
+  qualifiedAt            DateTime?
+  rewardedAt             DateTime?
+  updatedAt              DateTime            @updatedAt
+
+  @@index([referrerTutorProfileId, status])
+  @@index([status])
 }

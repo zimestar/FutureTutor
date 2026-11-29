@@ -93,6 +93,10 @@ const EXACT: Array<[string, string]> = [
   ["A tutor transfer has been unresolved past the safe automatic-retry window and requires manual review before any further action.", "Un versement à un tuteur est resté sans résolution au-delà du délai de relance automatique : une vérification manuelle est nécessaire."],
   ["Completed tutor transfer now financially inconsistent", "Versement déjà fait, paiement devenu incohérent"],
   ["A tutor transfer already completed, but the underlying payment has since become unsafe (refunded, disputed, or ambiguous) — review required. No automatic reversal has occurred.", "Un versement au tuteur est déjà fait, mais le paiement correspondant a depuis été remboursé, contesté ou est incertain : vérification nécessaire. Aucune annulation automatique n'a eu lieu."],
+  // Referrals
+  ["Referral bonus earned", "Bonus de parrainage gagné"],
+  ["Referral bonus sent", "Bonus de parrainage versé"],
+  ["Referral bonus to pay", "Bonus de parrainage à verser"],
   // Matching (stored in French for the team, in the family's language for families)
   ["A family is looking for a tutor", "Une famille cherche un tuteur"],
   ["Our matching team is on it", "Notre équipe de jumelage s'en occupe"],
@@ -130,6 +134,8 @@ interface Pattern {
   toEn: (m: RegExpMatchArray) => string;
 }
 const PATTERNS: Pattern[] = [
+  { en: /^(.+) has completed (\d+) sessions\. Your referral bonus will be paid to you soon\.$/, fr: /^(.+) a donné (\d+) séances\. Votre bonus de parrainage vous sera versé bientôt\.$/, toFr: (m) => `${m[1]} a donné ${m[2]} séances. Votre bonus de parrainage vous sera versé bientôt.`, toEn: (m) => `${m[1]} has completed ${m[2]} sessions. Your referral bonus will be paid to you soon.` },
+  { en: /^(.+) referred (.+), who has completed (\d+) sessions\. Pay the referral bonus\.$/, fr: /^(.+) a parrainé (.+), qui a donné (\d+) séances\. Versez le bonus de parrainage\.$/, toFr: (m) => `${m[1]} a parrainé ${m[2]}, qui a donné ${m[3]} séances. Versez le bonus de parrainage.`, toEn: (m) => `${m[1]} referred ${m[2]}, who has completed ${m[3]} sessions. Pay the referral bonus.` },
   { en: /^(.+) submitted an application\. Their documents are ready for review\.$/, fr: /^(.+) a soumis une candidature\. Ses documents sont prêts à être examinés\.$/, toFr: (m) => `${m[1]} a soumis une candidature. Ses documents sont prêts à être examinés.`, toEn: (m) => `${m[1]} submitted an application. Their documents are ready for review.` },
   { en: /^(.+) completed the training\. The exam can now be unlocked\.$/, fr: /^(.+) a terminé la formation\. L'examen peut maintenant être débloqué\.$/, toFr: (m) => `${m[1]} a terminé la formation. L'examen peut maintenant être débloqué.`, toEn: (m) => `${m[1]} completed the training. The exam can now be unlocked.` },
   { en: /^(.+) passed the platform exam\. The application is ready for final review\.$/, fr: /^(.+) a réussi l'examen de la plateforme\. La candidature est prête pour la révision finale\.$/, toFr: (m) => `${m[1]} a réussi l'examen de la plateforme. La candidature est prête pour la révision finale.`, toEn: (m) => `${m[1]} passed the platform exam. The application is ready for final review.` },
@@ -181,7 +187,7 @@ export type NotificationCategory = "booking" | "payment" | "refund" | "session" 
 
 export function notificationCategory(type: string): NotificationCategory {
   if (type.startsWith("payment.refund")) return "refund";
-  if (type === "tutor_transfer.completed") return "payout";
+  if (type === "tutor_transfer.completed" || type.startsWith("tutor_referral.")) return "payout";
   if (type.startsWith("payment.") || type.startsWith("stripe.")) return "payment";
   if (type.startsWith("booking.")) return "booking";
   if (type.startsWith("session.")) return "session";

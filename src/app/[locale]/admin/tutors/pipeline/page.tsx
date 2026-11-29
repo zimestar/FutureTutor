@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { adminNavItems } from "@/lib/adminNav";
 import { cn } from "@/lib/utils";
 import { loadTutorPipeline, type PipelineEntry } from "@/services/tutorPipelineQueue";
+import { referredTutorProfileIds } from "@/services/tutorReferrals";
 import { AdminTutorsTabs } from "@/components/admin/AdminTutorsTabs";
 import { DIGEST_THRESHOLD_DAYS, PIPELINE_STAGES, type PipelineOwner } from "@/lib/tutorPipeline/pipelineQueue";
 
@@ -43,8 +44,10 @@ export default async function AdminTutorPipelinePage({ params }: { params: Promi
     getTranslations({ locale, namespace: "adminAlertEmail.nextActions" }),
   ]);
 
-  const pipeline = await loadTutorPipeline();
-  const teamQueue = pipeline.filter((entry) => entry.owner === "admin").sort((a, b) => b.waitingDays - a.waitingDays);
+  const [pipeline, referred] = await Promise.all([loadTutorPipeline(), referredTutorProfileIds()]);
+  // REFERRAL1 — candidates invited by a tutor are reviewed first.
+  const byPriority = (a: PipelineEntry, b: PipelineEntry) => Number(referred.has(b.tutorProfileId)) - Number(referred.has(a.tutorProfileId)) || b.waitingDays - a.waitingDays;
+  const teamQueue = pipeline.filter((entry) => entry.owner === "admin").sort(byPriority);
   const candidateCount = pipeline.filter((entry) => entry.owner === "candidate").length;
   const ownerLabel = (owner: PipelineOwner) =>
     owner === "admin" ? t("ownerAdmin") : owner === "candidate" ? t("ownerCandidate") : t("ownerNone");
@@ -62,6 +65,9 @@ export default async function AdminTutorPipelinePage({ params }: { params: Promi
             <p className="mt-0.5 text-sm text-slate">{tNext(entry.nextAction)}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {referred.has(entry.tutorProfileId) && (
+              <Badge variant="mint">{referred.get(entry.tutorProfileId) ? t("referredBy", { name: referred.get(entry.tutorProfileId) ?? "" }) : t("referred")}</Badge>
+            )}
             {showStage && <Badge variant="outline">{tStatus(entry.status)}</Badge>}
             <Badge variant={OWNER_BADGE[entry.owner]}>{ownerLabel(entry.owner)}</Badge>
             <span className={cn("text-sm", overdue ? "font-semibold text-red-600" : "text-slate")}>
@@ -97,7 +103,7 @@ export default async function AdminTutorPipelinePage({ params }: { params: Promi
         {PIPELINE_STAGES.map((stage) => {
           const entries = pipeline
             .filter((entry) => entry.status === stage)
-            .sort((a, b) => b.waitingDays - a.waitingDays);
+            .sort(byPriority);
           return (
             <section key={stage} className="rounded-2xl border border-neutral-200 bg-off-white p-4" aria-label={tStatus(stage)}>
               <div className="flex items-center justify-between gap-2">

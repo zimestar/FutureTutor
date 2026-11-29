@@ -13,6 +13,8 @@ import { Alert } from "@/components/ui/Feedback";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Surface } from "@/components/ui/Surface";
 import { DashboardHero } from "@/components/dashboard/DashboardHero";
+import { TutorReferralCard } from "@/components/dashboard/TutorReferralCard";
+import { listReferralsOfTutor, TUTOR_REFERRAL_BONUS_CENTS, TUTOR_REFERRAL_QUALIFYING_SESSIONS } from "@/services/tutorReferrals";
 import { tutorNavItems } from "@/lib/tutorNav";
 import { formatBookingTime } from "@/lib/utils";
 import { getTutorExperience, TUTOR_JOURNEY_STEPS } from "@/lib/tutorExperience";
@@ -304,6 +306,13 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
           <Button href="/tutor/profile" variant="outline" size="sm" className="mt-4 bg-white">{t("approved.manageProfile")}</Button>
         </Surface>
       </div>
+
+      {/* REFERRAL1 — invite a colleague; bonus once they're approved and have taught. */}
+      <TutorReferralCard
+        referrals={(await listReferralsOfTutor(user.id)).map((r) => ({ ...r, invitedAt: r.invitedAt.toISOString() }))}
+        bonusCents={TUTOR_REFERRAL_BONUS_CENTS}
+        qualifyingSessions={TUTOR_REFERRAL_QUALIFYING_SESSIONS}
+      />
     </DashboardShell>
   );
 }

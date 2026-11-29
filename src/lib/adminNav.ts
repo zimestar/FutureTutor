@@ -39,6 +39,8 @@ const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; pe
   { key: "pricing", href: "/admin/pricing", group: "financeGroup", permission: "ADMIN_PRICING_READ" },
   // PROMO1 — promotional codes and site banners.
   { key: "promotions", href: "/admin/promotions", group: "financeGroup", permission: "ADMIN_PRICING_READ" },
+  // REFERRAL1 — tutor referrals and their bonuses (paying is super-admin only).
+  { key: "referrals", href: "/admin/referrals", group: "financeGroup", permission: "ADMIN_PAYMENTS_READ" },
   { key: "admins", href: "/admin/admins", group: "settingsGroup", permission: "ADMIN_ADMINS_VIEW" },
 ];
 

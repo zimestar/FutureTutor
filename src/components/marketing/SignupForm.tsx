@@ -13,7 +13,7 @@ import { CANADIAN_PROVINCES_AND_TERRITORIES } from "@/lib/canadianProvinces";
 /** DESIGN-SYSTEM3 — `initialRole` lets a page link preselect the account
  * type (e.g. "Create a parent account" -> /signup?role=parent). The visitor
  * can still change it; nothing is submitted without their action. */
-export function SignupForm({ initialRole = "STUDENT" }: { initialRole?: "STUDENT" | "TUTOR" | "PARENT" } = {}) {
+export function SignupForm({ initialRole = "STUDENT", referralToken }: { initialRole?: "STUDENT" | "TUTOR" | "PARENT"; /** REFERRAL1 — invitation link token, kept only for a tutor signup. */ referralToken?: string } = {}) {
   const t = useTranslations("auth.signup");
   // BETA-UX-PROVINCES1 — display-only full names for the canonical
   // AB/BC/... codes; the <option value> (submitted/stored) stays the
@@ -61,6 +61,7 @@ export function SignupForm({ initialRole = "STUDENT" }: { initialRole?: "STUDENT
           </button>
         ))}
         <input type="hidden" name="role" value={role} />
+        {referralToken && role === "TUTOR" && <input type="hidden" name="ref" value={referralToken} />}
       </div>
 
       <div className="grid grid-cols-2 gap-4">

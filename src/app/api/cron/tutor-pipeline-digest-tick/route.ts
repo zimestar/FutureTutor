@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isValidCronSecret } from "@/lib/cronAuth";
 import { runTutorPipelineDigest } from "@/services/tutorPipelineDigest";
+import { advanceReferrals } from "@/services/tutorReferrals";
 
 /**
  * TUTOR-PIPELINE1 — daily digest of tutor applications waiting for the team,
@@ -18,5 +19,10 @@ export async function POST(request: Request) {
   }
 
   const result = await runTutorPipelineDigest();
-  return NextResponse.json(result);
+  // REFERRAL1 — once a day: referred tutors approved / qualified (bonus due, team alerted).
+  const referrals = await advanceReferrals().catch((error) => {
+    console.error("[referrals] daily advance failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+  return NextResponse.json({ ...result, referrals });
 }

@@ -1516,6 +1516,7 @@
       "documents": "Documents",
       "training": "Formation",
       "exam": "Examen",
+      "referrals": "Parrainages",
       "promotions": "Promotions",
       "pricing": "Tarification",
       "quickMatch": "Jumelage rapide",
@@ -2020,6 +2021,46 @@
       "action": { "proposed": "Action proposée", "confirm": "Confirmer", "cancel": "Annuler", "running": "Exécution en cours…", "status": { "PENDING": "En attente de votre confirmation", "EXECUTING": "En cours", "EXECUTED": "✓ Fait", "CANCELLED": "Annulée", "FAILED": "Échec", "EXPIRED": "Expirée" } },
       "errors": { "FAILED": "Je n'ai pas pu répondre. Réessayez dans un instant.", "BUSY": "Claude est très sollicité en ce moment. Réessayez dans une minute.", "UPSTREAM": "Le service Claude ne répond pas. Réessayez dans un instant.", "RATE_LIMITED": "Beaucoup de demandes en une heure. Patientez un peu.", "NOT_CONFIGURED": "L'assistant n'est pas configuré sur cet environnement.", "FORBIDDEN": "Cet assistant est réservé au super administrateur.", "REFUSED": "Je ne peux pas répondre à cette demande.", "TOO_MANY_STEPS": "La demande demandait trop d'étapes. Essayez de la découper.", "NOT_FOUND": "Cette action n'existe plus.", "INVALID_ACTION": "Cette action n'est plus valide. Redemandez-la à l'assistant.", "INVALID_REQUEST": "Demande invalide." }
     },
+    "referrals": {
+      "title": "Parrainages",
+      "description": "Tuteurs invités par d'autres tuteurs. Le bonus devient dû quand le tuteur parrainé est approuvé et a donné {sessions} séances ; il est versé uniquement sur votre clic.",
+      "empty": "Aucun parrainage pour l'instant.",
+      "stats": {
+        "invited": "Invitations",
+        "due": "Bonus à verser",
+        "paid": "Total versé"
+      },
+      "table": {
+        "referrer": "Parrain",
+        "invitee": "Tuteur invité",
+        "invited": "Invité le",
+        "status": "Statut",
+        "bonus": "Bonus"
+      },
+      "statuses": {
+        "INVITED": "Invité",
+        "SIGNED_UP": "Inscrit",
+        "APPROVED": "Approuvé",
+        "QUALIFIED": "Bonus dû",
+        "REWARDED": "Versé",
+        "CANCELLED": "Annulé"
+      },
+      "pay": "Verser {amount}",
+      "paying": "Versement…",
+      "paid": "Bonus versé.",
+      "paidOn": "Versé le {date}",
+      "connectNotReady": "Compte de paiement du parrain pas encore actif",
+      "cancel": "Annuler",
+      "confirmTitle": "Verser {amount} à {name} ?",
+      "confirmDescription": "Le montant part immédiatement du solde Stripe de FutureTutor vers le compte de paiement du tuteur. Cette opération ne peut pas être annulée depuis la plateforme.",
+      "errors": {
+        "notFound": "Parrainage introuvable.",
+        "notQualified": "Ce bonus n'est pas (ou plus) à verser.",
+        "inProgress": "Un versement est déjà en cours pour ce bonus.",
+        "connectNotReady": "Le compte de paiement du parrain n'est pas actif.",
+        "transferFailed": "Le versement a échoué : {reason}"
+      }
+    },
     "promotions": {
       "title": "Promotions", "description": "Codes promo et bandes promotionnelles du site. Les rabais sont pris sur la marge de FutureTutor : le tuteur est toujours payé en entier.",
       "codesTitle": "Codes promo", "createTitle": "Créer un code promo", "empty": "Aucun code promo pour l'instant.", "create": "Créer le code", "saving": "Enregistrement…", "saved": "Enregistré.",
@@ -2077,6 +2118,8 @@
       "save": "Enregistrer"
     },
     "tutorPipeline": {
+      "referred": "Parrainé",
+      "referredBy": "Parrainé par {name}",
       "title": "Tableau des candidatures",
       "description": "Toutes les candidatures de tuteurs en cours, par étape. Ce qui attend l'équipe apparaît en premier.",
       "navLabel": "Tableau des candidatures",
@@ -4275,6 +4318,36 @@
       "secondary": "Ressources pour tuteurs"
     }
   },
+  "tutorReferrals": {
+    "badge": "Parrainage",
+    "title": "Invitez un collègue, gagnez {bonus}",
+    "description": "Vous connaissez quelqu'un qui ferait un excellent tuteur ? Invitez-le : sa candidature sera examinée en priorité, et vous recevez {bonus} dès qu'il est approuvé et a donné {sessions} séances.",
+    "emailLabel": "Courriel de votre collègue",
+    "emailPlaceholder": "courriel@exemple.com",
+    "send": "Envoyer l'invitation",
+    "sending": "Envoi…",
+    "sent": "Invitation envoyée à {email}.",
+    "note": "Un seul courriel est envoyé, à votre nom. Le bonus est versé sur votre compte de paiement Stripe.",
+    "listTitle": "Vos invitations",
+    "empty": "Aucune invitation pour l'instant.",
+    "statuses": {
+      "INVITED": "Invité",
+      "SIGNED_UP": "Inscrit",
+      "APPROVED": "Approuvé",
+      "QUALIFIED": "Bonus de {bonus} à venir",
+      "REWARDED": "{bonus} versés",
+      "CANCELLED": "Annulé"
+    },
+    "errors": {
+      "notApproved": "Le parrainage est réservé aux tuteurs approuvés.",
+      "invalidEmail": "Ce courriel n'est pas valide.",
+      "self": "Vous ne pouvez pas vous inviter vous-même.",
+      "alreadyUser": "Cette personne a déjà un compte FutureTutor.",
+      "alreadyInvited": "Cette personne a déjà été invitée.",
+      "limit": "Vous avez atteint la limite d'invitations pour le moment. Réessayez plus tard.",
+      "sendFailed": "L'invitation n'a pas pu être envoyée. Réessayez."
+    }
+  },
   "adminAlertEmail": {
     "categoryLabel": "Catégorie",
     "immediateDangerLabel": "Danger immédiat signalé",
@@ -4285,6 +4358,7 @@
     "stageLabel": "Étape actuelle",
     "unnamedCandidate": "Candidat sans nom",
     "digestRow": "{status} · en attente depuis {days, plural, one {# jour} other {# jours}} · {action}",
+    "footerReferral": "Vous recevez ce courriel parce que vous gérez les paiements sur FutureTutor.",
     "footer": "Vous recevez ce courriel parce que vous examinez les candidatures de tuteurs sur FutureTutor.",
     "footerMatching": "Vous recevez ce courriel parce que vous gérez le jumelage des familles sur FutureTutor.",
     "lead": {
@@ -4309,6 +4383,15 @@
       "none": "Rien à faire"
     },
     "events": {
+      "REFERRAL_BONUS_DUE": {
+        "subject": "Bonus de parrainage à verser — {referrer}",
+        "heading": "Un bonus de parrainage est dû",
+        "intro": "{invitee}, parrainé par {referrer}, a été approuvé et a donné ses premières séances. Le bonus de parrainage est prêt à être versé.",
+        "cta": "Verser le bonus",
+        "referrerLabel": "Parrain",
+        "inviteeLabel": "Tuteur parrainé",
+        "amountLabel": "Bonus"
+      },
       "MATCHING_LEAD_CREATED": {
         "subject": "Famille à jumeler : {name}",
         "heading": "Une famille cherche un tuteur",

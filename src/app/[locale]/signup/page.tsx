@@ -10,12 +10,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 const ROLE_PARAM = { student: "STUDENT", parent: "PARENT", tutor: "TUTOR" } as const;
 
-export default async function SignupPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ role?: string | string[] }> }) {
+export default async function SignupPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ role?: string | string[]; ref?: string | string[] }> }) {
   const { locale } = await params; setRequestLocale(locale);
-  const { role } = await searchParams;
+  const { role, ref } = await searchParams;
+  // REFERRAL1 — a colleague's invitation token (format-checked; validated server-side at signup).
+  const referralToken = typeof ref === "string" && /^[A-Za-z0-9_-]{16,40}$/.test(ref) ? ref : undefined;
   const roleKey = typeof role === "string" ? role.toLowerCase() : "";
   const initialRole = roleKey in ROLE_PARAM ? ROLE_PARAM[roleKey as keyof typeof ROLE_PARAM] : undefined;
   const t = await getTranslations({ locale, namespace: "auth.signup" });
   const editorial = await getTranslations({ locale, namespace: "publicExperience.authEditorial" });
-  return <main id="main"><AuthExperienceShell title={t("title")} subtitle={t("subtitle")} statement={editorial("signup.statement")} statementSupport={editorial("signup.support")} imageAlt={editorial("imageAlt")}><SignupForm initialRole={initialRole} /></AuthExperienceShell></main>;
+  return <main id="main"><AuthExperienceShell title={t("title")} subtitle={t("subtitle")} statement={editorial("signup.statement")} statementSupport={editorial("signup.support")} imageAlt={editorial("imageAlt")}><SignupForm initialRole={initialRole} referralToken={referralToken} /></AuthExperienceShell></main>;
 }

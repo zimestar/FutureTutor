@@ -1,5 +1,6 @@
 "use server";
 
+import { attachReferralOnSignup } from "@/services/tutorReferrals";
 import bcrypt from "bcryptjs";
 import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -143,6 +144,13 @@ export async function registerAction(
   } catch (error) {
     logAuthFailure("user-profile-create", error);
     return { error: t("signupFailed") };
+  }
+
+  // REFERRAL1 — a tutor who signed up from a colleague's invitation (or with
+  // the invited email) is linked to it. Never blocks the signup.
+  if (role === "TUTOR") {
+    const ref = formData.get("ref");
+    await attachReferralOnSignup({ userId: newUser.id, email, token: typeof ref === "string" ? ref : null });
   }
 
   // BETA-EMAILVERIFY1 — no auto sign-in. The account exists with

@@ -499,3 +499,43 @@ export async function runTier7RecentSuccessReverify(batchSize: number = TIER7_DE
     if (batch.length < batchSize) break; // last (possibly partial) page — the eligible set as of this invocation's start is exhausted
   }
 }
+
+/**
+ * REFERRAL1 — the referral bonus transfer, kept in this module so it stays
+ * the single place that creates Stripe transfers. Called only by
+ * payReferralBonus (src/services/tutorReferrals.ts) after an administrator
+ * clicks "Pay", once the referral is qualified and atomically claimed.
+ *
+ * Unlike a session payout there is no source charge: the bonus is paid from
+ * the platform's available balance. The idempotency key is per referral, so
+ * a retry after a crash can never pay twice. Never throws: returns the
+ * Stripe transfer id, or a sanitized failure reason (e.g. insufficient
+ * platform balance) for the admin to see.
+ */
+export async function createReferralBonusTransfer(params: {
+  referralId: string;
+  amountCents: number;
+  currency: string;
+  destinationAccountId: string;
+}): Promise<{ ok: true; transferId: string } | { ok: false; reason: string }> {
+  if (!Number.isInteger(params.amountCents) || params.amountCents <= 0 || params.amountCents > 10_000) {
+    return { ok: false, reason: "INVALID_AMOUNT" };
+  }
+  if (!paymentsUseStripe()) return { ok: true, transferId: `dev-bypass-referral-${params.referralId}` };
+  const stripe = getStripeClient();
+  try {
+    const transfer = await stripe.transfers.create(
+      {
+        amount: params.amountCents,
+        currency: params.currency.toLowerCase(),
+        destination: params.destinationAccountId,
+        description: "FutureTutor referral bonus",
+        metadata: { tutorReferralId: params.referralId, kind: "referral_bonus" },
+      },
+      { idempotencyKey: `referral-bonus:${params.referralId}` }
+    );
+    return { ok: true, transferId: transfer.id };
+  } catch (error) {
+    return { ok: false, reason: (error instanceof Error ? error.message : "Stripe transfer failed").slice(0, 300) };
+  }
+}

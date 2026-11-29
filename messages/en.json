@@ -1516,6 +1516,7 @@
       "documents": "Documents",
       "training": "Training",
       "exam": "Exam",
+      "referrals": "Referrals",
       "promotions": "Promotions",
       "pricing": "Pricing",
       "quickMatch": "Quick Match",
@@ -2020,6 +2021,46 @@
       "action": { "proposed": "Proposed action", "confirm": "Confirm", "cancel": "Cancel", "running": "Running…", "status": { "PENDING": "Waiting for your confirmation", "EXECUTING": "Running", "EXECUTED": "✓ Done", "CANCELLED": "Cancelled", "FAILED": "Failed", "EXPIRED": "Expired" } },
       "errors": { "FAILED": "I couldn't answer. Try again in a moment.", "BUSY": "Claude is very busy right now. Try again in a minute.", "UPSTREAM": "The Claude service isn't responding. Try again in a moment.", "RATE_LIMITED": "Many requests in one hour. Please wait a bit.", "NOT_CONFIGURED": "The assistant isn't configured on this environment.", "FORBIDDEN": "This assistant is reserved to the super administrator.", "REFUSED": "I can't help with that request.", "TOO_MANY_STEPS": "That request needed too many steps. Try splitting it.", "NOT_FOUND": "This action no longer exists.", "INVALID_ACTION": "This action is no longer valid. Ask the assistant again.", "INVALID_REQUEST": "Invalid request." }
     },
+    "referrals": {
+      "title": "Referrals",
+      "description": "Tutors invited by other tutors. The bonus is due once the referred tutor is approved and has taught {sessions} sessions; it is paid only when you click.",
+      "empty": "No referrals yet.",
+      "stats": {
+        "invited": "Invitations",
+        "due": "Bonuses to pay",
+        "paid": "Total paid"
+      },
+      "table": {
+        "referrer": "Referrer",
+        "invitee": "Invited tutor",
+        "invited": "Invited",
+        "status": "Status",
+        "bonus": "Bonus"
+      },
+      "statuses": {
+        "INVITED": "Invited",
+        "SIGNED_UP": "Signed up",
+        "APPROVED": "Approved",
+        "QUALIFIED": "Bonus due",
+        "REWARDED": "Paid",
+        "CANCELLED": "Cancelled"
+      },
+      "pay": "Pay {amount}",
+      "paying": "Paying…",
+      "paid": "Bonus paid.",
+      "paidOn": "Paid on {date}",
+      "connectNotReady": "Referrer's payout account not active yet",
+      "cancel": "Cancel",
+      "confirmTitle": "Pay {amount} to {name}?",
+      "confirmDescription": "The amount leaves FutureTutor's Stripe balance right away for the tutor's payout account. This can't be undone from the platform.",
+      "errors": {
+        "notFound": "Referral not found.",
+        "notQualified": "This bonus is not (or no longer) due.",
+        "inProgress": "A payout is already in progress for this bonus.",
+        "connectNotReady": "The referrer's payout account is not active.",
+        "transferFailed": "The payout failed: {reason}"
+      }
+    },
     "promotions": {
       "title": "Promotions", "description": "Promo codes and site banners. Discounts come out of FutureTutor's margin: the tutor is always paid in full.",
       "codesTitle": "Promo codes", "createTitle": "Create a promo code", "empty": "No promo code yet.", "create": "Create the code", "saving": "Saving…", "saved": "Saved.",
@@ -2077,6 +2118,8 @@
       "save": "Save"
     },
     "tutorPipeline": {
+      "referred": "Referred",
+      "referredBy": "Referred by {name}",
       "title": "Applications board",
       "description": "Every open tutor application, grouped by stage. Items waiting on the team come first.",
       "navLabel": "Applications board",
@@ -4275,6 +4318,36 @@
       "secondary": "Resources for tutors"
     }
   },
+  "tutorReferrals": {
+    "badge": "Referral",
+    "title": "Invite a colleague, earn {bonus}",
+    "description": "Know someone who'd make a great tutor? Invite them: their application is reviewed first, and you receive {bonus} once they're approved and have taught {sessions} sessions.",
+    "emailLabel": "Your colleague's email",
+    "emailPlaceholder": "email@example.com",
+    "send": "Send the invitation",
+    "sending": "Sending…",
+    "sent": "Invitation sent to {email}.",
+    "note": "A single email is sent, in your name. The bonus is paid to your Stripe payout account.",
+    "listTitle": "Your invitations",
+    "empty": "No invitations yet.",
+    "statuses": {
+      "INVITED": "Invited",
+      "SIGNED_UP": "Signed up",
+      "APPROVED": "Approved",
+      "QUALIFIED": "{bonus} bonus coming",
+      "REWARDED": "{bonus} paid",
+      "CANCELLED": "Cancelled"
+    },
+    "errors": {
+      "notApproved": "Referrals are for approved tutors.",
+      "invalidEmail": "This email isn't valid.",
+      "self": "You can't invite yourself.",
+      "alreadyUser": "This person already has a FutureTutor account.",
+      "alreadyInvited": "This person has already been invited.",
+      "limit": "You've reached the invitation limit for now. Try again later.",
+      "sendFailed": "The invitation couldn't be sent. Try again."
+    }
+  },
   "adminAlertEmail": {
     "categoryLabel": "Category",
     "immediateDangerLabel": "Immediate danger reported",
@@ -4285,6 +4358,7 @@
     "stageLabel": "Current stage",
     "unnamedCandidate": "Unnamed candidate",
     "digestRow": "{status} · waiting {days, plural, one {# day} other {# days}} · {action}",
+    "footerReferral": "You receive this email because you handle payments on FutureTutor.",
     "footer": "You receive this email because you review tutor applications on FutureTutor.",
     "footerMatching": "You receive this email because you handle family matching on FutureTutor.",
     "lead": {
@@ -4309,6 +4383,15 @@
       "none": "Nothing to do"
     },
     "events": {
+      "REFERRAL_BONUS_DUE": {
+        "subject": "Referral bonus to pay — {referrer}",
+        "heading": "A referral bonus is due",
+        "intro": "{invitee}, referred by {referrer}, has been approved and has taught their first sessions. The referral bonus is ready to pay.",
+        "cta": "Pay the bonus",
+        "referrerLabel": "Referrer",
+        "inviteeLabel": "Referred tutor",
+        "amountLabel": "Bonus"
+      },
       "MATCHING_LEAD_CREATED": {
         "subject": "Family to match: {name}",
         "heading": "A family is looking for a tutor",

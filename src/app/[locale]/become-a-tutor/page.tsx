@@ -61,8 +61,11 @@ const STEPS = [
 const FAQ_KEYS = ["earn", "paid", "experience", "duration", "mode", "hours"] as const;
 
 /** TUTOR-LANDING2 — the tutor landing page, built like the home page but for future tutors. */
-export default async function BecomeATutorPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function BecomeATutorPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ ref?: string | string[] }> }) {
   const { locale } = await params;
+  // REFERRAL1 — a colleague's invitation: carried to the signup form.
+  const { ref } = await searchParams;
+  const signupHref = typeof ref === "string" && /^[A-Za-z0-9_-]{16,40}$/.test(ref) ? `/signup?role=tutor&ref=${ref}` : "/signup?role=tutor";
   setRequestLocale(locale);
   const [t, grid] = await Promise.all([getTranslations({ locale, namespace: "tutorLanding" }), loadTutorPayoutGrid()]);
   const money = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
@@ -106,7 +109,7 @@ export default async function BecomeATutorPage({ params }: { params: Promise<{ l
                 </p>
               )}
               <div style={delay(260)} className="motion-intro mt-8 flex flex-col gap-3 sm:flex-row">
-                <TrackedCtaButton href="/signup?role=tutor" event="signup_started" properties={{ user_intent: "become_tutor" }} size="lg">
+                <TrackedCtaButton href={signupHref} event="signup_started" properties={{ user_intent: "become_tutor" }} size="lg">
                   {t("hero.primary")}
                 </TrackedCtaButton>
                 <Button href="#simulateur" variant="ghost-inverse" size="lg">
@@ -291,7 +294,7 @@ export default async function BecomeATutorPage({ params }: { params: Promise<{ l
           <h2 className="text-balance text-3xl font-extrabold md:text-5xl">{t("cta.title")}</h2>
           <p className="mt-5 text-lg leading-8 text-white/75">{t("cta.description")}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <TrackedCtaButton href="/signup?role=tutor" event="signup_started" properties={{ user_intent: "become_tutor" }} size="lg">
+            <TrackedCtaButton href={signupHref} event="signup_started" properties={{ user_intent: "become_tutor" }} size="lg">
               {t("cta.primary")}
             </TrackedCtaButton>
             <Button href="/tutor-resources" variant="ghost-inverse" size="lg">
