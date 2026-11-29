@@ -2009,6 +2009,9 @@
       "modes": { "ONLINE": "Online", "IN_PERSON": "In person", "BOTH": "Online or in person" },
       "fields": { "requester": "Requester", "student": "Student", "subject": "Subject", "level": "Level", "mode": "Format", "city": "City", "requestedStart": "Requested date", "received": "Received", "availability": "Availability", "message": "Family's message" },
       "emailCta": "Email", "callCta": "Call",
+      "lockedBadge": "Closed — read-only",
+      "lockedNotice": "This request was closed on {date}. It can no longer be changed.",
+      "closeWarning": "Note: once the status is saved as \"Closed\", the request can no longer be changed.",
       "handling": "Follow-up", "statusLabel": "Status", "assignedTutorLabel": "Assigned tutor", "noteLabel": "Internal note", "noteHelp": "Visible to the admin team only.", "save": "Save"
     },
     "safetyReports": {

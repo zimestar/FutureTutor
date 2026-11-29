@@ -238,6 +238,8 @@ export async function updateMatchingLead(
   if (!parsed.success) return { ok: false };
   const current = await db.matchingLead.findUnique({ where: { id }, select: { status: true, contactedAt: true, closedAt: true } });
   if (!current) return { ok: false };
+  // A closed request is final: read-only, whatever the form submits.
+  if (current.status === "CLOSED") return { ok: false };
   const now = new Date();
   const { status, adminNote, assignedTutorName } = parsed.data;
 

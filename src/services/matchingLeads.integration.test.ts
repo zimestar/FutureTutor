@@ -89,6 +89,12 @@ describe("MATCHING-LEADS1 — directory matching requests", () => {
     expect(handled).toMatchObject({ status: "ASSIGNED", assignedTutorName: "Mme X", handledByUserId: superAdminId });
     expect(handled.contactedAt).not.toBeNull();
     expect(handled.closedAt).not.toBeNull();
+
+    // Closing is final: the request becomes read-only, even for a forged submission.
+    expect(await updateMatchingLead(superAdminId, lead.id, { status: "CLOSED", adminNote: "Séances commencées", assignedTutorName: "Mme X" })).toEqual({ ok: true });
+    expect(await updateMatchingLead(superAdminId, lead.id, { status: "NEW", adminNote: "réouverture", assignedTutorName: "" })).toEqual({ ok: false });
+    const closed = await db.matchingLead.findUniqueOrThrow({ where: { id: lead.id } });
+    expect(closed).toMatchObject({ status: "CLOSED", adminNote: "Séances commencées", assignedTutorName: "Mme X" });
   });
 
   it("confirms the request to the family in their language", () => {

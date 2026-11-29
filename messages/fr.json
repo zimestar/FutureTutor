@@ -2009,6 +2009,9 @@
       "modes": { "ONLINE": "En ligne", "IN_PERSON": "En personne", "BOTH": "En ligne ou en personne" },
       "fields": { "requester": "Demandeur", "student": "Élève", "subject": "Matière", "level": "Niveau", "mode": "Format", "city": "Ville", "requestedStart": "Date souhaitée", "received": "Reçue le", "availability": "Disponibilités", "message": "Message de la famille" },
       "emailCta": "Écrire", "callCta": "Appeler",
+      "lockedBadge": "Fermée — lecture seule",
+      "lockedNotice": "Cette demande a été fermée le {date}. Elle ne peut plus être modifiée.",
+      "closeWarning": "Attention : une fois le statut « Fermée » enregistré, la demande ne pourra plus être modifiée.",
       "handling": "Suivi", "statusLabel": "Statut", "assignedTutorLabel": "Tuteur assigné", "noteLabel": "Note interne", "noteHelp": "Visible seulement par l'équipe admin.", "save": "Enregistrer"
     },
     "safetyReports": {

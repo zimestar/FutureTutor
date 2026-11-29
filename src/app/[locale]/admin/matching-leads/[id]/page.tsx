@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Lock } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { redirect } from "@/i18n/navigation";
@@ -35,6 +36,7 @@ export default async function AdminMatchingLeadDetailPage({ params }: { params: 
     hasAdminPermission(user, "ADMIN_QUICKMATCH_MANAGE"),
   ]);
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "full", timeStyle: "short", timeZone: "America/Edmonton" });
+  const locked = lead.status === "CLOSED";
   const subject = [lead.subjectSlug ? tSubjects(lead.subjectSlug) : null, lead.subjectText].filter(Boolean).join(" — ") || "—";
 
   const facts: Array<[string, string | null]> = [
@@ -96,8 +98,26 @@ export default async function AdminMatchingLeadDetailPage({ params }: { params: 
       </dl>
 
       {canManage ? (
-        <form action={updateMatchingLeadAction.bind(null, lead.id)} className="mt-6 flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-5">
-          <h2 className="font-bold text-navy">{t("handling")}</h2>
+        <form
+          action={updateMatchingLeadAction.bind(null, lead.id)}
+          className={`mt-6 flex flex-col gap-4 rounded-2xl border p-5 ${locked ? "border-neutral-200 bg-neutral-100" : "border-neutral-200 bg-white"}`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-bold text-navy">{t("handling")}</h2>
+            {locked && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-200 px-3 py-1 text-xs font-semibold text-neutral-700">
+                <Lock className="size-3.5" aria-hidden="true" />
+                {t("lockedBadge")}
+              </span>
+            )}
+          </div>
+          {locked && (
+            <p className="rounded-lg bg-white px-3 py-2 text-sm text-neutral-700 ring-1 ring-neutral-200">
+              {t("lockedNotice", { date: lead.closedAt ? dateFormat.format(lead.closedAt) : "—" })}
+            </p>
+          )}
+          {/* MATCHING-LEADS1 — a closed request is read-only (also enforced server-side). */}
+          <fieldset disabled={locked} className="flex flex-col gap-4 disabled:cursor-not-allowed disabled:opacity-60">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="lead-status" className="mb-1.5 block text-sm font-semibold text-navy">
@@ -132,9 +152,13 @@ export default async function AdminMatchingLeadDetailPage({ params }: { params: 
             />
             <p className="mt-1 text-xs text-slate">{t("noteHelp")}</p>
           </div>
-          <div>
-            <Button type="submit">{t("save")}</Button>
-          </div>
+          </fieldset>
+          {!locked && (
+            <div className="flex flex-wrap items-center gap-3">
+              <Button type="submit">{t("save")}</Button>
+              <p className="text-xs text-slate">{t("closeWarning")}</p>
+            </div>
+          )}
         </form>
       ) : (
         lead.adminNote && <p className="mt-6 whitespace-pre-wrap rounded-2xl border border-neutral-200 bg-white p-5 text-navy">{lead.adminNote}</p>
