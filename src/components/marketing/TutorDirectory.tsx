@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { MonitorSmartphone, ShieldCheck, Sparkles, Tag } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { TutorSearch } from "@/components/marketing/TutorSearch";
@@ -93,15 +94,47 @@ export async function TutorDirectory({ locale, searchParams, authenticated = fal
 
   return (
     <>
-      <Section className="bg-navy pb-10 pt-14 md:pt-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">{t("heading")}</h1>
-          <p className="mt-4 text-lg text-white/70">{t("subheading")}</p>
+      {/* FIND-HERO2 — light, warm hero (was a flat navy band). Same block for
+          the public page and the signed-in dashboard directory. */}
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-blue-50 via-white to-off-white px-4 pb-12 pt-14 md:pb-16 md:pt-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -left-24 -top-24 size-80 rounded-full bg-blue/15 blur-3xl md:size-[28rem]" />
+          <div className="absolute -right-20 top-10 size-72 rounded-full bg-mint/15 blur-3xl md:size-96" />
+          <div className="absolute bottom-0 left-1/3 size-64 rounded-full bg-sun/20 blur-3xl" />
+          <div className="absolute right-1/4 top-1/3 size-40 rounded-full bg-lilac/15 blur-2xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(13,27,42,0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]" />
         </div>
-        <div className="mx-auto mt-8 max-w-6xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue/15 bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-blue shadow-sm backdrop-blur">
+            <Sparkles className="size-3.5" aria-hidden="true" />
+            {t("heroBadge")}
+          </span>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-navy md:text-6xl md:leading-[1.05]">
+            {t.rich("heroHeading", {
+              accent: (chunks) => (
+                <span className="bg-gradient-to-r from-blue via-[#3b82f6] to-mint bg-clip-text text-transparent">{chunks}</span>
+              ),
+            })}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-neutral-600">{t("subheading")}</p>
+        </div>
+        <div className="relative mx-auto mt-9 max-w-6xl">
+          <div aria-hidden="true" className="absolute -inset-1.5 -z-10 rounded-[34px] bg-gradient-to-r from-blue/25 via-sky/25 to-mint/25 blur-md" />
           <TutorSearch presentation="hero" resultsPath={authenticated ? "/dashboard/find-tutors" : "/find-tutors"} />
         </div>
-      </Section>
+        <ul className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-semibold text-navy/80">
+          {([
+            [ShieldCheck, "trustApproved", "text-mint"],
+            [Tag, "trustPrice", "text-blue"],
+            [MonitorSmartphone, "trustModes", "text-coral"],
+          ] as const).map(([Icon, key, color]) => (
+            <li key={key} className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 shadow-sm ring-1 ring-neutral-200/70 backdrop-blur">
+              <Icon className={`size-4 ${color}`} aria-hidden="true" />
+              {t(key)}
+            </li>
+          ))}
+        </ul>
+      </section>
       <Section className="bg-off-white">
         <div className="mb-6 flex flex-wrap items-center gap-3">
           {hasFilters && (
