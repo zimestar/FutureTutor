@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { adminNavItems } from "@/lib/adminNav";
 import { requireAdminPermission } from "@/services/adminPermissions";
 import { getMarketingOverview, type PeriodValue } from "@/services/marketingMetrics";
+import { getGoogleMarketing } from "@/services/googleMarketing";
+import { GoogleMarketingSection } from "@/components/admin/GoogleMarketingSection";
 
 /**
  * MARKETING1 — acquisition and conversion at a glance, from FutureTutor's
@@ -36,7 +38,7 @@ export default async function AdminMarketingPage({ params, searchParams }: { par
   const { days } = await searchParams;
   const periodDays = PERIODS.find((p) => String(p) === days) ?? 30;
 
-  const [t, tNav, data] = await Promise.all([getTranslations({ locale, namespace: "admin.marketing" }), getTranslations({ locale, namespace: "dashboard.nav" }), getMarketingOverview({ periodDays })]);
+  const [t, tNav, data, google] = await Promise.all([getTranslations({ locale, namespace: "admin.marketing" }), getTranslations({ locale, namespace: "dashboard.nav" }), getMarketingOverview({ periodDays }), getGoogleMarketing({ periodDays })]);
   const money = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
   const day = new Intl.DateTimeFormat(locale === "fr" ? "fr-CA" : "en-CA", { day: "numeric", month: "short", timeZone: "UTC" });
   const label = (key: string, values?: Record<string, string>) => t(`delta.${key}`, values);
@@ -73,6 +75,9 @@ export default async function AdminMarketingPage({ params, searchParams }: { par
           </div>
         ))}
       </section>
+
+      {/* MARKETING2 — website traffic and Google search, from Google Analytics and Search Console. */}
+      <GoogleMarketingSection result={google} t={(key, values) => t(key, values)} locale={locale} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section className="rounded-2xl border border-border bg-white p-6" aria-labelledby="weekly-title">
@@ -136,10 +141,6 @@ export default async function AdminMarketingPage({ params, searchParams }: { par
         </section>
       </div>
 
-      <section className="mt-6 rounded-2xl border border-dashed border-border bg-sky-50 p-6" aria-labelledby="google-title">
-        <h2 id="google-title" className="text-lg font-bold text-navy">{t("google.title")}</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-text-secondary">{t("google.description")}</p>
-      </section>
     </DashboardShell>
   );
 }

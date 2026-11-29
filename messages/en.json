@@ -2056,7 +2056,31 @@
       },
       "google": {
         "title": "Google Analytics and Search Console: to connect",
-        "description": "Site visits, traffic sources and Google rankings will appear here as soon as a Google service account has access to the Analytics property and Search Console. Nothing is estimated in the meantime."
+        "description": "Site visits, traffic sources and Google rankings will appear here as soon as a Google service account has access to the Analytics property and Search Console. Nothing is estimated in the meantime.",
+        "missing": "Variables to set in Railway: {vars}.",
+        "liveTitle": "Website and Google search",
+        "liveDescription": "Visits (Google Analytics) and presence in Google results (Search Console) over the same period.",
+        "analyticsError": "Google Analytics did not respond. Check the service account's access to the property.",
+        "searchError": "Search Console did not respond. Check the service account's access to the property.",
+        "tiles": {
+          "visitors": "Visitors",
+          "newVisitors": "New visitors",
+          "sessions": "Visits (sessions)",
+          "pageViews": "Page views",
+          "clicks": "Clicks from Google",
+          "impressions": "Appearances in Google",
+          "position": "Average position in Google"
+        },
+        "ctr": "Click-through rate: {pct}",
+        "channels": "Where visitors come from",
+        "topPages": "Most viewed pages",
+        "cities": "Visitor cities",
+        "topQueries": "Google searches leading to the site",
+        "query": "Search",
+        "pos": "Pos.",
+        "empty": "No data yet.",
+        "emptySearch": "No searches recorded for this period yet.",
+        "searchLag": "Search Console data is about 2 days behind."
       }
     },
     "roles": {"STUDENT": "Student", "PARENT": "Parent", "TUTOR": "Tutor", "ADMIN": "Admin", "SUPER_ADMIN": "Super admin"},
