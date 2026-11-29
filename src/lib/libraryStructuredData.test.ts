@@ -8,7 +8,7 @@ describe("SEO-4 — library structured data", () => {
   const found = getLibraryChapter("alberta", "math-7", "integers")!;
 
   it("course page: breadcrumb + free Course, in the page's language", () => {
-    const [crumbs, course] = courseStructuredData("fr", province, found.course) as [{ itemListElement: { item: string }[] }, Record<string, unknown>];
+    const [crumbs, course] = courseStructuredData("fr", province, found.course) as unknown as [{ itemListElement: { item: string }[] }, Record<string, unknown>];
     expect(crumbs.itemListElement.map((i) => i.item)).toEqual([`${site.url}/fr/resources/library`, `${site.url}/fr/resources/library/alberta`, `${site.url}/fr/resources/library/alberta/math-7`]);
     expect(course["@type"]).toBe("Course");
     expect(course.isAccessibleForFree).toBe(true);
@@ -17,7 +17,7 @@ describe("SEO-4 — library structured data", () => {
   });
 
   it("chapter page: breadcrumb ends on the chapter and the resource belongs to its course", () => {
-    const [crumbs, resource] = chapterStructuredData("en", province, found.course, found.chapter) as [{ itemListElement: { position: number }[] }, Record<string, unknown>];
+    const [crumbs, resource] = chapterStructuredData("en", province, found.course, found.chapter) as unknown as [{ itemListElement: { position: number }[] }, Record<string, unknown>];
     expect(crumbs.itemListElement).toHaveLength(4);
     expect(resource["@type"]).toBe("LearningResource");
     expect((resource.isPartOf as { url: string }).url).toBe(`${site.url}/en/resources/library/alberta/math-7`);
