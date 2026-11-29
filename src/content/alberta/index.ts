@@ -15,11 +15,12 @@ import { math89Additions } from "@/content/alberta/more/math89";
 import { mathHighAdditions } from "@/content/alberta/more/mathHigh";
 import { albertaMath103, albertaMath203, albertaMath303 } from "@/content/alberta/more/mathDash3";
 import { scienceK6Additions } from "@/content/alberta/more/scienceK6";
+import { frenchAdditions } from "@/content/alberta/more/french";
 import { englishAdditions, albertaEnglish102, albertaEnglish202, albertaEnglish302 } from "@/content/alberta/more/english";
 import { albertaScience14, albertaScience20, albertaScience24, albertaScience30 } from "@/content/alberta/more/scienceStreams";
 
 /** LIBRARY-4 — chapters that complete existing courses (one map per content file). */
-const additions = mergeAdditions(mathK6Additions, math89Additions, mathHighAdditions, scienceK6Additions, englishAdditions);
+const additions = mergeAdditions(mathK6Additions, math89Additions, mathHighAdditions, scienceK6Additions, englishAdditions, frenchAdditions);
 
 /** LIBRARY-3 — every Alberta course other than Math 7 and Math 10C (kept in library.ts). */
 const baseCourses: LibraryCourse[] = [
