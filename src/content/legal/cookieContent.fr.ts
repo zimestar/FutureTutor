@@ -8,7 +8,7 @@ import type { LegalDocumentContent } from "./types";
  * témoins », déjà référencée depuis la Politique de confidentialité). */
 export const cookieContentFr: LegalDocumentContent = {
   effectiveDate: "30 août 2026",
-  lastUpdated: "30 août 2026",
+  lastUpdated: "30 novembre 2026",
   sections: [
     {
       number: 1,
@@ -332,7 +332,19 @@ export const cookieContentFr: LegalDocumentContent = {
         },
         {
           type: "p",
-          text: "FutureTutor n'utilise pas actuellement PostHog, Microsoft Clarity, ni aucune autre technologie d'analytique par relecture de session ou par carte thermique.",
+          text: "FutureTutor utilise PostHog, un service d'analytique de produit, pour comprendre comment les visiteurs utilisent ses pages publiques : quelles pages mènent à une recherche de tuteur ou à une inscription, où les visiteurs hésitent ou quittent le site, et sur quels éléments ils cliquent (cartes de clics agrégées). Lorsque le visiteur y a consenti, PostHog peut aussi enregistrer des relectures de session des pages publiques, afin que FutureTutor repère ce qui porte à confusion sur le site.",
+        },
+        {
+          type: "p",
+          text: "PostHog suit les mêmes règles que GA4/GTM : il n'est activé qu'après le consentement du visiteur, et seulement sur les pages publiques de présentation et de contenu. Il ne fonctionne jamais sur les pages qui exigent une connexion (tableaux de bord, messagerie, séances de tutorat, notifications, pages de compte, de facturation ou de paiement) ni sur les pages de connexion et d'inscription. Tous les champs de saisie sont masqués dans les relectures de session, les adresses web sont enregistrées sans leurs paramètres, et les visiteurs restent anonymes : FutureTutor ne relie pas les données de PostHog à un compte, à un nom ou à une adresse courriel.",
+        },
+        {
+          type: "p",
+          text: "Les données de PostHog sont traitées par PostHog, Inc. sur des serveurs situés à l'extérieur du Canada, dans l'Union européenne. Les visiteurs qui avaient déjà consenti à l'analytique sont consultés de nouveau avant que PostHog soit activé pour eux, et peuvent refuser ou retirer leur consentement en tout temps au moyen des préférences de témoins de la page Politique sur les témoins.",
+        },
+        {
+          type: "p",
+          text: "FutureTutor n'utilise pas Microsoft Clarity.",
         },
       ],
     },
@@ -911,7 +923,8 @@ export const cookieContentFr: LegalDocumentContent = {
             ["Pixels publicitaires", "Non utilisés actuellement"],
             ["Publicité comportementale visant les enfants", "Non utilisée actuellement"],
             ["Google Analytics 4 / Google Tag Manager (analytique agrégée d'utilisation du site)", "Utilisés uniquement sur les pages publiques admissibles, et seulement lorsque le visiteur y a consenti — voir la Partie V"],
-            ["Analytique par relecture de session ou par carte thermique (p. ex. PostHog, Microsoft Clarity)", "Non utilisée actuellement"],
+            ["PostHog (analytique de produit, cartes de clics et relecture de session avec champs masqués)", "Utilisé uniquement sur les pages publiques admissibles, et seulement lorsque le visiteur y a consenti — voir la Partie V"],
+            ["Microsoft Clarity", "Non utilisé"],
             ["Mise en cache de données privées par service worker", "Non utilisée actuellement"],
           ],
         },

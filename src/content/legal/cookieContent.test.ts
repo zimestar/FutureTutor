@@ -30,12 +30,12 @@ describe("Cookie Policy content — FG-LEGAL1C", () => {
   });
 
   it("COOKIE-05: has the real Last Updated date", () => {
-    expect(cookieContentEn.lastUpdated).toBe("August 30, 2026");
-    expect(cookieContentFr.lastUpdated).toBe("30 août 2026");
+    expect(cookieContentEn.lastUpdated).toBe("November 30, 2026");
+    expect(cookieContentFr.lastUpdated).toBe("30 novembre 2026");
   });
 
   it("COOKIE_POLICY_VERSION matches the Effective Date convention", () => {
-    expect(COOKIE_POLICY_VERSION).toBe("2026-08-30");
+    expect(COOKIE_POLICY_VERSION).toBe("2026-11-30");
   });
 
   it("COOKIE-06: names the real legal entity (FYRA SERVICES INC.)", () => {
@@ -106,7 +106,7 @@ describe("Cookie Policy content — FG-LEGAL1C", () => {
     expect(table).toBeDefined();
     if (table?.type === "table") {
       expect(table.headers).toEqual(["Technology / Purpose", "Current Position"]);
-      expect(table.rows.length).toBe(14);
+      expect(table.rows.length).toBe(15);
       for (const row of table.rows) {
         expect(row.length).toBe(table.headers.length);
       }
@@ -126,9 +126,11 @@ describe("Cookie Policy content — FG-LEGAL1C", () => {
     expect(enText).toMatch(/decline|refuse/);
   });
 
-  it("DATA-1: truthfully states no PostHog and no Microsoft Clarity are in use", () => {
-    expect(enText).toContain("does not currently use PostHog, Microsoft Clarity");
-    expect(frText).toContain("n'utilise pas actuellement PostHog, Microsoft Clarity");
+  it("ANALYTICS2: names PostHog (consent-gated, public pages, masked, anonymous) and states Clarity is not used", () => {
+    expect(enText).toContain("FutureTutor uses PostHog");
+    expect(enText).toContain("FutureTutor does not use Microsoft Clarity.");
+    expect(frText).toContain("FutureTutor utilise PostHog");
+    expect(frText).toContain("FutureTutor n'utilise pas Microsoft Clarity.");
   });
 
   it("DATA-1: does not invent an unverified retention period or IP-anonymization claim for GA4", () => {

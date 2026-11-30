@@ -70,6 +70,16 @@ export function hasAnalyticsConsent(): boolean {
   return readStorage().analytics === "granted";
 }
 
+/**
+ * ANALYTICS2 — consent given under a policy version at least `minVersion`
+ * (ISO dates compare as strings). A tool added after a visitor consented
+ * (PostHog) must not ride on that older consent.
+ */
+export function hasAnalyticsConsentForPolicy(minVersion: string): boolean {
+  const state = readStorage();
+  return state.analytics === "granted" && (state.policyVersion ?? "") >= minVersion;
+}
+
 export function getConsentState(): ConsentState {
   return readStorage();
 }

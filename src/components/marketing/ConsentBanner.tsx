@@ -6,7 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { COOKIE_POLICY_VERSION } from "@/content/legal/cookieContent.en";
 import { acceptAnalyticsConsent, getConsentState, isAnalyticsEligiblePath, rejectAnalyticsConsent } from "@/lib/analytics";
-import { loadGtmIfConsentAlreadyGranted, loadGtmIfEligible } from "@/lib/analytics/vendors";
+import { isPostHogConfigured, loadGtmIfConsentAlreadyGranted, loadGtmIfEligible, loadPostHogIfEligible, POSTHOG_MIN_POLICY_VERSION, syncPostHogWithRoute } from "@/lib/analytics/vendors";
 
 /**
  * DATA-1 — the ANALYTICS-category consent banner, mounted once in the
@@ -43,7 +43,12 @@ export function ConsentBanner() {
   const [dismissed, setDismissed] = useState(false);
   const isUndecided = useSyncExternalStore(
     subscribeNoop,
-    () => getConsentState().analytics === "undecided",
+    () => {
+      const state = getConsentState();
+      if (state.analytics === "undecided") return true;
+      // ANALYTICS2 — an analytics consent given before PostHog was named in the policy is asked again.
+      return state.analytics === "granted" && isPostHogConfigured() && (state.policyVersion ?? "") < POSTHOG_MIN_POLICY_VERSION;
+    },
     () => false
   );
 
@@ -57,6 +62,9 @@ export function ConsentBanner() {
   // consent but deliberately never route eligibility (DIAG1 proved this).
   useEffect(() => {
     loadGtmIfConsentAlreadyGranted(pathname);
+    // ANALYTICS2 — PostHog: first load (route + consent gated), then a pageview / replay pause per route change.
+    loadPostHogIfEligible(pathname);
+    syncPostHogWithRoute(pathname);
   }, [pathname]);
 
   if (dismissed || !isUndecided || !isAnalyticsEligiblePath(pathname)) return null;
@@ -65,6 +73,7 @@ export function ConsentBanner() {
     acceptAnalyticsConsent(COOKIE_POLICY_VERSION);
     setDismissed(true);
     loadGtmIfEligible();
+    loadPostHogIfEligible(pathname);
   }
 
   function handleReject() {

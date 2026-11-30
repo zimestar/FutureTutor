@@ -6,11 +6,11 @@ import type { LegalDocumentContent } from "./types";
  * termsContent.en.ts / privacyContent.en.ts for the parallel Terms of
  * Service and Privacy Policy content and the shared LegalDocument
  * rendering component. */
-export const COOKIE_POLICY_VERSION = "2026-08-30";
+export const COOKIE_POLICY_VERSION = "2026-11-30";
 
 export const cookieContentEn: LegalDocumentContent = {
   effectiveDate: "August 30, 2026",
-  lastUpdated: "August 30, 2026",
+  lastUpdated: "November 30, 2026",
   sections: [
     {
       number: 1,
@@ -334,7 +334,19 @@ export const cookieContentEn: LegalDocumentContent = {
         },
         {
           type: "p",
-          text: "FutureTutor does not currently use PostHog, Microsoft Clarity, or any other session-replay or heatmap analytics technology.",
+          text: "FutureTutor uses PostHog, a product-analytics service, to understand how visitors use its public pages: which pages lead to a tutor search or a sign-up, where visitors hesitate or leave, and which elements are clicked (aggregate click maps). Where the visitor has consented, PostHog may also record session replays of public pages so FutureTutor can see where the site is confusing.",
+        },
+        {
+          type: "p",
+          text: "PostHog follows the same rules as GA4/GTM: it is activated only after the visitor's consent, and only on public marketing and content pages. It never runs on pages that require signing in (dashboards, messaging, tutoring sessions, notifications, account, billing or payment pages) or on sign-in and sign-up pages. Every text field is masked in session replays, web addresses are recorded without their query string, and visitors remain anonymous: FutureTutor does not link PostHog data to an account, a name or an email address.",
+        },
+        {
+          type: "p",
+          text: "PostHog data is processed by PostHog, Inc. on servers located outside Canada, in the European Union. Visitors who previously consented to analytics are asked again before PostHog is activated for them, and may decline or withdraw consent at any time through the cookie preferences on the Cookie Policy page.",
+        },
+        {
+          type: "p",
+          text: "FutureTutor does not use Microsoft Clarity.",
         },
       ],
     },
@@ -906,7 +918,8 @@ export const cookieContentEn: LegalDocumentContent = {
             ["Advertising pixels", "Not currently used"],
             ["Children's behavioural advertising", "Not currently used"],
             ["Google Analytics 4 / Google Tag Manager (aggregate site-usage analytics)", "Used on eligible public pages only, only where the visitor has consented — see Part V"],
-            ["Session-replay or heatmap analytics (e.g. PostHog, Microsoft Clarity)", "Not currently used"],
+            ["PostHog (product analytics, click maps and session replay with masked fields)", "Used on eligible public pages only, only where the visitor has consented — see Part V"],
+            ["Microsoft Clarity", "Not used"],
             ["Service-worker private-data caching", "Not currently used"],
           ],
         },

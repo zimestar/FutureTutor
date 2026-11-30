@@ -2,7 +2,7 @@ import type { AnalyticsEventName, AnalyticsEventPropertiesMap } from "./types";
 import { findDeniedProperties } from "./piiDenylist";
 import { isAnalyticsEligiblePath } from "./routePolicy";
 import { hasAnalyticsConsent } from "./consent";
-import { pushToDataLayer } from "./vendors";
+import { mirrorAnalyticsEvent, pushToDataLayer } from "./vendors";
 
 /**
  * DATA-1 — the single call surface every component uses:
@@ -54,4 +54,5 @@ export function trackEvent<E extends AnalyticsEventName>(event: E, properties: A
   }
 
   pushToDataLayer({ event, ...properties });
+  mirrorAnalyticsEvent(event, { ...properties });
 }

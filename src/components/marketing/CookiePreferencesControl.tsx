@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { getConsentState, revokeAnalyticsConsent } from "@/lib/analytics";
-import { unloadGtm } from "@/lib/analytics/vendors";
+import { unloadGtm, unloadPostHog } from "@/lib/analytics/vendors";
 
 /**
  * DATA-1 Phase 2 — the smallest safe way to let a visitor change or
@@ -37,6 +37,7 @@ export function CookiePreferencesControl() {
   function handleManage() {
     revokeAnalyticsConsent();
     unloadGtm();
+    unloadPostHog();
     setJustRevoked(true);
     window.location.reload();
   }
