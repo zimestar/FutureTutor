@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { FavoriteButton } from "@/components/marketing/FavoriteButton";
 import { BookingWidget } from "@/components/marketing/BookingWidget";
+import { MobileBookBar } from "@/components/app/MobileBookBar";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getFavoritedTutorIds } from "@/lib/favorites";
@@ -88,12 +89,12 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
 
   return (
     <MarketingShell>
-      <Section className="bg-off-white">
+      <Section className="bg-off-white pt-4 md:pt-24">
         {(session?.user?.role === "STUDENT" || session?.user?.role === "PARENT") && (
           <Button
             href="/dashboard/find-tutors"
             variant="ghost"
-            className="mb-5 min-h-11 px-2 lg:hidden"
+            className="mb-3 min-h-11 px-2 lg:hidden"
             aria-label={tProfile("backToTutorSearch")}
           >
             <ArrowLeft className="size-5" aria-hidden="true" />
@@ -105,8 +106,8 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
             day row from stealing the profile column's width. */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_27rem]">
           <div className="@container min-w-0">
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-(--shadow-card) sm:p-8">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <div className="rounded-2xl border border-border bg-surface p-5 shadow-(--shadow-card) sm:p-8">
+              <div className="flex flex-row items-center gap-4 sm:items-start sm:gap-5">
                 <Avatar name={firstName} src={tutor.user.image ?? undefined} size={96} />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-3">
@@ -194,7 +195,7 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
             </section>
           </div>
 
-          <aside className="h-fit rounded-2xl border border-border bg-surface p-6 shadow-(--shadow-card) lg:sticky lg:top-24">
+          <aside id="book" className="h-fit scroll-mt-20 rounded-2xl border border-border bg-surface p-4 shadow-(--shadow-card) sm:p-6 lg:sticky lg:top-24">
             {/* The bookable path renders its own heading inside BookingWidget so
                 it can step aside once the booking is confirmed. */}
             {!(canBook && timezone) && (
@@ -248,6 +249,7 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
             )}
           </aside>
         </div>
+        <MobileBookBar targetId="book" title={tProfile("bookTitle", { name: firstName })} subtitle={tProfile("mobileBookSubtitle")} cta={tProfile("mobileBookCta")} />
       </Section>
     </MarketingShell>
   );

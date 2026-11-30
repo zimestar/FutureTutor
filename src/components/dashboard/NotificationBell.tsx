@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Bell, BellRing, CheckCheck, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -139,15 +140,17 @@ export function NotificationBell() {
         )}
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-50">
+      {/* MOBILE-APP1 — portalled to <body>: the app bar's backdrop blur would otherwise
+          become the containing block of this fixed overlay and clip it to 56px. */}
+      {open && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[60]">
           <button type="button" aria-label={t("close")} className="absolute inset-0 bg-navy/35 backdrop-blur-[2px]" onClick={close} />
           <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label={t("title")}
-            className="absolute inset-y-0 right-0 flex w-full flex-col bg-white shadow-pop sm:w-[26rem] sm:rounded-l-3xl"
+            className="absolute inset-y-0 right-0 flex w-full flex-col bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-pop sm:w-[26rem] sm:rounded-l-3xl"
             data-testid="notification-panel"
           >
             <header className="border-b border-neutral-100 px-5 pb-3 pt-5">
@@ -172,14 +175,14 @@ export function NotificationBell() {
                       role="tab"
                       aria-selected={tab === value}
                       onClick={() => setTab(value)}
-                      className={cn("rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors", tab === value ? "bg-white text-navy shadow-sm" : "text-slate hover:text-navy")}
+                      className={cn("whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors", tab === value ? "bg-white text-navy shadow-sm" : "text-slate hover:text-navy")}
                     >
                       {t(`tabs.${value}`)}
                     </button>
                   ))}
                 </div>
                 {unreadCount > 0 && (
-                  <button type="button" onClick={handleMarkAll} className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline" data-testid="mark-all-read">
+                  <button type="button" onClick={handleMarkAll} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-blue hover:underline sm:text-sm" data-testid="mark-all-read">
                     <CheckCheck className="size-4" aria-hidden="true" />
                     {t("markAllRead")}
                   </button>
@@ -234,7 +237,8 @@ export function NotificationBell() {
               </Link>
             </footer>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

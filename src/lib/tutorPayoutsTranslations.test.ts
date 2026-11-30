@@ -12,6 +12,7 @@ import fr from "../../messages/fr.json";
 const NEW_REASON_KEYS = [
   "pendingOutcome",
   "pendingEligibility",
+  "pendingEligibilityPersisted",
   "pendingEligibilityExpected",
   "eligible",
   "held",

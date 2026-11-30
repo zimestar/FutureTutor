@@ -388,7 +388,7 @@ export function BookingWidget({
 
       <div>
         <p className="mb-1.5 text-sm font-semibold text-navy">{t("selectDay")}</p>
-        <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
+        <div className="app-scroll-row -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:-mx-1 sm:px-1 sm:[scrollbar-width:thin]">
           {days.map((day) => (
             <button
               key={day.date}

@@ -111,9 +111,9 @@ export function MessageComposer({
         value={value}
         onChange={(e) => handleValueChange(e.target.value)}
         placeholder={placeholder}
-        rows={3}
+        rows={2}
         maxLength={MESSAGE_MAX_LENGTH + 200}
-        className="w-full resize-none rounded-md border border-neutral-300 bg-white px-4 py-3 text-[15px] text-navy outline-none transition-colors focus:border-blue"
+        className="w-full resize-none rounded-2xl border sm:rounded-md border-neutral-300 bg-white px-4 py-2.5 sm:py-3 text-[15px] text-navy outline-none transition-colors focus:border-blue"
         data-testid="composer-textarea"
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {

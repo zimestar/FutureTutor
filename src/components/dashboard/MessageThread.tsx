@@ -151,12 +151,13 @@ export function MessageThread({
     : null;
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] flex-col">
-      <PageHeader title={title} variant="plain" />
+    <div className="-mx-4 -my-5 flex h-[calc(100dvh-3.5rem-4.25rem-env(safe-area-inset-bottom))] flex-col sm:mx-0 sm:my-0 sm:h-[calc(100vh-8rem)]">
+      {/* MOBILE-APP1 — full-bleed, full-height conversation on phones (between app bar and tab bar). */}
+      <PageHeader title={title} variant="plain" className="px-4 pt-3 sm:px-0 sm:pt-0" />
 
       {sessionContext && sessionContext.kind !== "none" && sessionContext.startAt && (
         <div data-testid={sessionContext.kind === "upcoming" ? "upcoming-session-banner" : "recent-session-banner"}>
-          <Alert tone="info" className="mt-4">
+          <Alert tone="info" className="mx-4 mt-3 sm:mx-0 sm:mt-4">
             <p className="font-bold">{sessionContext.kind === "upcoming" ? t("thread.upcomingSession") : t("thread.recentSession")}</p>
             <p>
               {subjectLabel} — {dateTimeFormatter.format(new Date(sessionContext.startAt))}
@@ -165,7 +166,7 @@ export function MessageThread({
         </div>
       )}
 
-      <div className="mt-4 flex min-h-0 flex-1 flex-col rounded-xl border border-neutral-200 bg-white">
+      <div className="mt-3 flex min-h-0 flex-1 flex-col border-t border-neutral-200 bg-white sm:mt-4 sm:rounded-xl sm:border">
         <div ref={scrollRef} onScroll={handleScroll} className="min-h-0 flex-1 overflow-y-auto p-4" data-testid="message-scroll-area">
           {olderCursor && (
             <div className="mb-3 text-center">
@@ -196,8 +197,8 @@ export function MessageThread({
                     <div
                       className={
                         isOwn
-                          ? "mt-1 max-w-[80%] rounded-lg rounded-tr-sm bg-blue px-4 py-2 text-white"
-                          : "mt-1 max-w-[80%] rounded-lg rounded-tl-sm border border-neutral-200 bg-neutral-50 text-navy px-4 py-2"
+                          ? "mt-1 max-w-[82%] rounded-2xl rounded-tr-md bg-blue px-4 py-2 text-white"
+                          : "mt-1 max-w-[82%] rounded-2xl rounded-tl-md border border-neutral-200 bg-neutral-50 text-navy px-4 py-2"
                       }
                     >
                       <p className="whitespace-pre-wrap break-words text-[15px]">{message.body}</p>
@@ -239,7 +240,7 @@ export function MessageThread({
           </div>
         )}
 
-        <div className="border-t border-neutral-200 p-3">
+        <div className="border-t border-neutral-200 p-2.5 sm:p-3">
           <MessageComposer onSend={handleSend} disabled={!canSend} disabledReason={disabledReason} placeholder={t("composer.placeholder")} />
         </div>
       </div>

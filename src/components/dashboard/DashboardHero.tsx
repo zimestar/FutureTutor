@@ -46,7 +46,7 @@ export function DashboardHero({
           {title}
         </h1>
         {description && <p className={cn("motion-intro mt-2 text-[15px] leading-6 [--motion-delay:120ms] sm:text-lg sm:leading-7", c.body)}>{description}</p>}
-        {actions && <div className="motion-intro mt-5 grid grid-cols-2 gap-2.5 [--motion-delay:180ms] *:min-w-0 [&>*:first-child]:col-span-2 [&>*:only-child]:col-span-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">{actions}</div>}
+        {actions && <div className="motion-intro mt-5 grid grid-cols-2 gap-2.5 [--motion-delay:180ms] *:w-full *:min-w-0 *:justify-center [&>*:first-child]:col-span-2 [&>*:nth-child(2):last-child]:col-span-2 sm:mt-6 sm:*:w-auto sm:flex sm:flex-wrap sm:gap-3">{actions}</div>}
       </div>
     </section>
   );

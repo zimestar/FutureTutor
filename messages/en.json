@@ -789,6 +789,8 @@
     }
   },
   "tutorProfilePage": {
+    "mobileBookSubtitle": "Slots and price shown before you pay",
+    "mobileBookCta": "Book",
     "aboutTitle": "About {name}",
     "detailsTitle": "Teaching details",
     "detailMode": "Format",
@@ -3334,6 +3336,10 @@
       "pendingOutcome": {
         "label": "Pending session outcome",
         "description": "This earning is waiting for the session to produce an eligible outcome. No eligibility date is available yet."
+      },
+      "pendingEligibilityPersisted": {
+        "label": "Pending eligibility",
+        "description": "Session completed — this earning is in its mandatory 24-hour review period before it can become eligible for transfer."
       },
       "pendingEligibility": {
         "label": "Pending eligibility",

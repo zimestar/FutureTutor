@@ -87,7 +87,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label={t("heading")}
-      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-neutral-200 bg-white p-5 shadow-(--shadow-pop) sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-[420px]"
+      className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 rounded-2xl border border-neutral-200 bg-white p-5 shadow-(--shadow-pop) sm:inset-x-auto sm:left-5 sm:max-w-[420px] lg:bottom-5"
     >
       <p className="font-semibold text-navy">{t("heading")}</p>
       <p className="mt-1.5 text-sm leading-6 text-text-secondary">

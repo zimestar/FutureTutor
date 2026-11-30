@@ -789,6 +789,8 @@
     }
   },
   "tutorProfilePage": {
+    "mobileBookSubtitle": "Créneaux et prix affichés avant de payer",
+    "mobileBookCta": "Réserver",
     "aboutTitle": "À propos de {name}",
     "detailsTitle": "Détails de l'enseignement",
     "detailMode": "Format",
@@ -3334,6 +3336,10 @@
       "pendingOutcome": {
         "label": "Résultat de la séance en attente",
         "description": "Ce gain attend que la séance produise un résultat admissible. Aucune date d'admissibilité n'est encore disponible."
+      },
+      "pendingEligibilityPersisted": {
+        "label": "Admissibilité en attente",
+        "description": "Séance terminée — ce gain est dans sa période d'examen obligatoire de 24 heures avant de pouvoir devenir admissible au transfert."
       },
       "pendingEligibility": {
         "label": "Admissibilité en attente",
