@@ -3697,7 +3697,7 @@
     }
   },
   "equipmentCheck": {
-    "metaTitle": "Tester mon équipement pour la classe en ligne | FutureTutor",
+    "metaTitle": "Tester mon équipement pour la classe en ligne",
     "metaDescription": "Vérifiez votre caméra, votre micro, vos haut-parleurs et votre connexion avant votre séance de tutorat en ligne.",
     "breadcrumb": "Tester mon équipement",
     "eyebrow": "Classe en ligne",
@@ -5306,7 +5306,7 @@
     }
   },
   "library": {
-    "metaTitle": "Bibliothèque par programme scolaire | FutureTutor",
+    "metaTitle": "Bibliothèque par programme scolaire",
     "metaDescription": "Les chapitres du programme de votre province, expliqués simplement, avec des fiches pour aider votre enfant à la maison.",
     "breadcrumbResources": "Ressources",
     "breadcrumbLibrary": "Bibliothèque",

@@ -3697,7 +3697,7 @@
     }
   },
   "equipmentCheck": {
-    "metaTitle": "Test my equipment for the online classroom | FutureTutor",
+    "metaTitle": "Test my equipment for the online classroom",
     "metaDescription": "Check your camera, microphone, speakers and connection before your online tutoring session.",
     "breadcrumb": "Test my equipment",
     "eyebrow": "Online classroom",
@@ -5306,7 +5306,7 @@
     }
   },
   "library": {
-    "metaTitle": "Curriculum library | FutureTutor",
+    "metaTitle": "Curriculum library",
     "metaDescription": "Your province's curriculum chapters, explained simply, with sheets to help your child at home.",
     "breadcrumbResources": "Resources",
     "breadcrumbLibrary": "Library",

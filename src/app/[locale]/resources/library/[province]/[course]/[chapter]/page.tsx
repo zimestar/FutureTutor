@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, province, course, chapter } = await params;
   const found = getLibraryChapter(province, course, chapter);
   if (!found) return {};
-  const title = `${pick(found.chapter.title, locale)} — ${pick(found.course.title, locale)} | FutureTutor`;
+  const title = `${pick(found.chapter.title, locale)} — ${pick(found.course.title, locale)}`;
   const description = pick(found.chapter.sheet?.summary ?? found.chapter.goal, locale);
   // Only tutor-reviewed sheets are offered to search engines.
   const index = found.chapter.sheet?.reviewStatus === "reviewed";
