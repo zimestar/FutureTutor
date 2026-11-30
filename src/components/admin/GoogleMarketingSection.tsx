@@ -17,6 +17,7 @@ function Change({ current, previous, t }: { current: number; previous: number; t
 /** MARKETING2 — Google Analytics + Search Console block of /admin/marketing. */
 export function GoogleMarketingSection({ result, t, locale }: { result: GoogleMarketingResult; t: T; locale: string }) {
   const nf = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA");
+  const dec = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   if (result.status === "not_configured") {
     return (
       <section className="mt-8 rounded-2xl border border-dashed border-border bg-sky-50 p-6" aria-labelledby="google-title">
@@ -62,8 +63,8 @@ export function GoogleMarketingSection({ result, t, locale }: { result: GoogleMa
           {search && (
             <div className="rounded-2xl border border-border border-t-[5px] border-t-navy bg-white p-5">
               <p className="text-sm text-text-secondary">{t("google.tiles.position")}</p>
-              <p className="mt-1 text-3xl font-bold text-navy">{search.position ? search.position.toFixed(1) : "—"}</p>
-              <p className="mt-1 text-xs text-text-muted">{t("google.ctr", { pct: `${(search.ctr * 100).toFixed(1)} %` })}</p>
+              <p className="mt-1 text-3xl font-bold text-navy">{search.position ? dec.format(search.position) : "—"}</p>
+              <p className="mt-1 text-xs text-text-muted">{t("google.ctr", { pct: `${dec.format(search.ctr * 100)} %` })}</p>
             </div>
           )}
         </div>
@@ -100,7 +101,7 @@ export function GoogleMarketingSection({ result, t, locale }: { result: GoogleMa
                 <thead className="text-xs uppercase tracking-wide text-text-muted"><tr><th className="py-1">{t("google.query")}</th><th className="py-1 text-right">{t("google.tiles.clicks")}</th><th className="py-1 text-right">{t("google.tiles.impressions")}</th><th className="py-1 text-right">{t("google.pos")}</th></tr></thead>
                 <tbody className="divide-y divide-border">
                   {search.topQueries.map((q) => (
-                    <tr key={q.query}><td className="py-2 text-navy">{q.query}</td><td className="py-2 text-right font-semibold text-navy">{q.clicks}</td><td className="py-2 text-right text-text-secondary">{nf.format(q.impressions)}</td><td className="py-2 text-right text-text-secondary">{q.position}</td></tr>
+                    <tr key={q.query}><td className="py-2 text-navy">{q.query}</td><td className="py-2 text-right font-semibold text-navy">{q.clicks}</td><td className="py-2 text-right text-text-secondary">{nf.format(q.impressions)}</td><td className="py-2 text-right text-text-secondary">{dec.format(q.position)}</td></tr>
                   ))}
                 </tbody>
               </table>

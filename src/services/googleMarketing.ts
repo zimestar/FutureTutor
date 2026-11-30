@@ -71,7 +71,7 @@ async function loadAnalytics(propertyId: string, days: number): Promise<GoogleMa
     pageViews: metric(3),
     channels: (channels.rows ?? []).map((r) => ({ channel: r.dimensionValues?.[0]?.value ?? "", sessions: num(r.metricValues[0]?.value) })),
     topPages: (pages.rows ?? []).map((r) => ({ path: r.dimensionValues?.[0]?.value ?? "", views: num(r.metricValues[0]?.value) })),
-    cities: (cities.rows ?? []).filter((r) => r.dimensionValues?.[0]?.value && r.dimensionValues[0].value !== "(not set)").map((r) => ({ city: r.dimensionValues?.[0]?.value ?? "", users: num(r.metricValues[0]?.value) })),
+    cities: (cities.rows ?? []).filter((r) => r.dimensionValues?.[0]?.value && r.dimensionValues[0].value !== "(not set)" && !/^[0-9]+$/.test(r.dimensionValues[0].value)).map((r) => ({ city: r.dimensionValues?.[0]?.value ?? "", users: num(r.metricValues[0]?.value) })),
   };
 }
 
