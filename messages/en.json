@@ -3493,6 +3493,62 @@
     }
   },
   "tutorTraining": {
+    "v2": {
+      "description": "{count} interactive modules, about {hours} h in total. Each module ends with a short check; the next one unlocks as soon as you pass it.",
+      "percent": "{percent}% complete",
+      "notYet": "The training opens as soon as you submit your profile and documents.",
+      "continueLabel": "Your next module",
+      "start": "Start the training",
+      "continue": "Continue",
+      "minutes": "{minutes} min",
+      "moduleNumber": "Module {number}",
+      "allDoneTitle": "Training complete",
+      "allDoneText": "Well done! Every module is passed. You can review them any time.",
+      "goExam": "Take the final exam",
+      "backToModules": "All modules"
+    },
+    "player": {
+      "stepOf": "{current}/{total}",
+      "pageOf": "Page {current} of {total}",
+      "scenarioOf": "Scenario {current} of {total}",
+      "refs": "Reference: Tutor Agreement {refs}",
+      "previous": "Back",
+      "next": "Next",
+      "toCheck": "To the check",
+      "hintCapsule": "Watch the capsule to the end",
+      "hintExplore": "Explore every item to continue",
+      "hintScenario": "Find the right reaction to continue",
+      "capsule": "Video capsule",
+      "capsuleLabel": "Capsule · module {number}",
+      "play": "Play",
+      "pause": "Pause",
+      "scene": "Scene {n}",
+      "skip": "Skip",
+      "flip": "Flip",
+      "sortScore": "{score} correct out of {total}.",
+      "whatDoYouDo": "What do you do?",
+      "tryAnother": "Not the best reaction: try another answer.",
+      "checkLabel": "Check",
+      "checkTitle": "Check your knowledge",
+      "checkIntro": "Answer every question. You need {percent}% correct to pass the module. You can try again right away.",
+      "submitCheck": "Submit my answers",
+      "retry": "Try again",
+      "sending": "Checking…",
+      "failed": "{correct} correct out of {total}: not quite enough yet. Review your answers and try again.",
+      "passedTitle": "Module passed!",
+      "score": "{correct} correct out of {total}.",
+      "nextUnlocked": "The next module is unlocked.",
+      "allDone": "That was the last module: the final exam is now open.",
+      "nextModule": "Next module",
+      "goExam": "Take the final exam",
+      "backToModules": "All modules",
+      "errors": {
+        "notATutor": "Sign in with your tutor account.",
+        "locked": "Finish the earlier modules first.",
+        "unknownModule": "Module not found.",
+        "notInTraining": "Training isn't open."
+      }
+    },
     "title": "Training",
     "subtitle": "Complete the required training modules to move forward in your application.",
     "eyebrow": "Get approved",
@@ -3508,6 +3564,11 @@
     "acknowledging": "Saving…"
   },
   "tutorExam": {
+    "nextInterview": "Your online interview is now open.",
+    "goInterview": "Go to the interview",
+    "retryHint": "Review the modules if needed: a new exam is drawn at random on every attempt.",
+    "retryNow": "Try again now",
+    "reviewModules": "Review the modules",
     "title": "Platform Exam",
     "subtitle": "Answer every question, then submit. You'll see your result immediately.",
     "eyebrow": "Get approved",
@@ -3522,7 +3583,7 @@
     "submit": "Submit Exam",
     "passed": "You passed with a score of {score}%.",
     "failed": "You scored {score}%, which doesn't meet the passing threshold. You can try again.",
-    "errors": {
+    "errors": { "invalidDraw": "This exam has expired. Reload the page to get a new one.",
       "notATutor": "Only tutors can take this exam."
     }
   },

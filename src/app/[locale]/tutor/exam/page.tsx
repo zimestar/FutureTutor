@@ -4,7 +4,9 @@ import { redirect } from "@/i18n/navigation";
 import { db } from "@/lib/db";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { TutorExamForm } from "@/components/dashboard/TutorExamForm";
-import { PLATFORM_EXAM_QUESTIONS, shuffleExamQuestionOptions } from "@/lib/exam/examQuestions";
+import { shuffleExamQuestionOptions } from "@/lib/exam/examQuestions";
+import { drawFinalExam, localiseFinalExam } from "@/lib/exam/finalExamBank";
+import { signFinalExamDraw } from "@/lib/exam/finalExamKey.server";
 import { tutorNavItems } from "@/lib/tutorNav";
 import { Badge } from "@/components/ui/Badge";
 import { Alert } from "@/components/ui/Feedback";
@@ -67,7 +69,11 @@ export default async function TutorExamPage({
           {previousAttempts > 0 && <p className="text-sm font-semibold text-text-secondary">{t("previousAttempts", { count: previousAttempts })}</p>}
         </div>
         <div className="mt-6">
-        <TutorExamForm questions={shuffleExamQuestionOptions(PLATFORM_EXAM_QUESTIONS)} />
+        {(() => {
+          // TUTOR-TRAINING2 — a fresh draw of 20 from the 40-question bank on every visit.
+          const drawn = drawFinalExam();
+          return <TutorExamForm questions={shuffleExamQuestionOptions(localiseFinalExam(drawn, locale))} drawToken={signFinalExamDraw(tutorProfile.id, drawn)} />;
+        })()}
         </div>
       </Surface>
     </DashboardShell>

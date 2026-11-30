@@ -3493,6 +3493,62 @@
     }
   },
   "tutorTraining": {
+    "v2": {
+      "description": "{count} modules interactifs, environ {hours} h au total. Chaque module se termine par une courte vérification ; le suivant se débloque dès qu'elle est réussie.",
+      "percent": "{percent} % terminé",
+      "notYet": "La formation s'ouvre dès que vous soumettez votre profil et vos documents.",
+      "continueLabel": "Votre prochain module",
+      "start": "Commencer la formation",
+      "continue": "Continuer",
+      "minutes": "{minutes} min",
+      "moduleNumber": "Module {number}",
+      "allDoneTitle": "Formation terminée",
+      "allDoneText": "Bravo ! Tous les modules sont réussis. Vous pouvez les revoir à tout moment.",
+      "goExam": "Passer l'examen final",
+      "backToModules": "Tous les modules"
+    },
+    "player": {
+      "stepOf": "{current}/{total}",
+      "pageOf": "Page {current} sur {total}",
+      "scenarioOf": "Mise en situation {current} sur {total}",
+      "refs": "Référence : Entente des tuteurs {refs}",
+      "previous": "Retour",
+      "next": "Suivant",
+      "toCheck": "Vers la vérification",
+      "hintCapsule": "Regardez la capsule jusqu'au bout",
+      "hintExplore": "Explorez tous les éléments pour continuer",
+      "hintScenario": "Trouvez la bonne réaction pour continuer",
+      "capsule": "Capsule vidéo",
+      "capsuleLabel": "Capsule · module {number}",
+      "play": "Lecture",
+      "pause": "Pause",
+      "scene": "Scène {n}",
+      "skip": "Passer",
+      "flip": "Retourner",
+      "sortScore": "{score} bonnes réponses sur {total}.",
+      "whatDoYouDo": "Que faites-vous ?",
+      "tryAnother": "Ce n'est pas la meilleure réaction : essayez une autre réponse.",
+      "checkLabel": "Vérification",
+      "checkTitle": "Vérifiez vos connaissances",
+      "checkIntro": "Répondez à toutes les questions. Il faut {percent} % de bonnes réponses pour réussir le module. Vous pouvez recommencer tout de suite.",
+      "submitCheck": "Valider mes réponses",
+      "retry": "Réessayer",
+      "sending": "Vérification…",
+      "failed": "{correct} bonne(s) réponse(s) sur {total} : ce n'est pas encore suffisant. Revoyez vos réponses et réessayez.",
+      "passedTitle": "Module réussi !",
+      "score": "{correct} bonne(s) réponse(s) sur {total}.",
+      "nextUnlocked": "Le module suivant est débloqué.",
+      "allDone": "C'était le dernier module : l'examen final est maintenant ouvert.",
+      "nextModule": "Module suivant",
+      "goExam": "Passer l'examen final",
+      "backToModules": "Tous les modules",
+      "errors": {
+        "notATutor": "Connectez-vous avec votre compte tuteur.",
+        "locked": "Terminez d'abord les modules précédents.",
+        "unknownModule": "Module introuvable.",
+        "notInTraining": "La formation n'est pas ouverte."
+      }
+    },
     "title": "Formation",
     "subtitle": "Complétez les modules de formation requis pour avancer dans votre demande.",
     "eyebrow": "Obtenir l'approbation",
@@ -3508,6 +3564,11 @@
     "acknowledging": "Enregistrement…"
   },
   "tutorExam": {
+    "nextInterview": "Votre entrevue en ligne est maintenant ouverte.",
+    "goInterview": "Passer à l'entrevue",
+    "retryHint": "Revoyez les modules au besoin : un nouvel examen est tiré au hasard à chaque essai.",
+    "retryNow": "Recommencer maintenant",
+    "reviewModules": "Revoir les modules",
     "title": "Examen de la plateforme",
     "subtitle": "Répondez à chaque question, puis soumettez. Vous verrez votre résultat immédiatement.",
     "eyebrow": "Obtenir l'approbation",
@@ -3522,7 +3583,7 @@
     "submit": "Soumettre l'examen",
     "passed": "Vous avez réussi avec un score de {score} %.",
     "failed": "Vous avez obtenu {score} %, ce qui n'atteint pas le seuil de réussite. Vous pouvez réessayer.",
-    "errors": {
+    "errors": { "invalidDraw": "Cet examen a expiré. Rechargez la page pour en obtenir un nouveau.",
       "notATutor": "Seuls les tuteurs peuvent passer cet examen."
     }
   },

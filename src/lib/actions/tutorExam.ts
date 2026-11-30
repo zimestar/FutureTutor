@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { recordExamAttempt, requireExam, completeExam } from "@/services/tutorApplicationWorkflow";
 import { PLATFORM_EXAM_QUESTIONS } from "@/lib/exam/examQuestions";
 import { scoreExam } from "@/lib/exam/examAnswerKey.server";
+import { scoreFinalExam, verifyFinalExamDraw } from "@/lib/exam/finalExamKey.server";
 
 export type ExamActionState = { error?: string; success?: boolean; score?: number; passed?: boolean } | undefined;
 
@@ -41,12 +42,17 @@ export async function submitPlatformExamAction(
   const startedAtRaw = formData.get("startedAt");
   const startedAt = typeof startedAtRaw === "string" && startedAtRaw ? new Date(startedAtRaw) : new Date();
 
+  // TUTOR-TRAINING2 — the 40-question bank: the signed draw says which 20 were asked.
+  const drawToken = formData.get("drawToken");
+  const drawnIds = typeof drawToken === "string" && drawToken ? verifyFinalExamDraw(drawToken, tutorProfile.id) : null;
+  if (typeof drawToken === "string" && drawToken && !drawnIds) return { error: t("invalidDraw") };
+
   const answers: Record<string, string> = {};
-  for (const question of PLATFORM_EXAM_QUESTIONS) {
-    answers[question.id] = String(formData.get(`answer-${question.id}`) ?? "");
+  for (const id of drawnIds ?? PLATFORM_EXAM_QUESTIONS.map((question) => question.id)) {
+    answers[id] = String(formData.get(`answer-${id}`) ?? "");
   }
 
-  const { score, passed } = scoreExam(answers);
+  const { score, passed } = drawnIds ? scoreFinalExam(drawnIds, answers) : scoreExam(answers);
   const exam = await getOrCreatePlatformExam();
   await recordExamAttempt(tutorProfile.id, exam.id, score, passed, startedAt);
 
