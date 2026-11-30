@@ -1,0 +1,753 @@
+{
+ "slug": "platform",
+ "number": 1,
+ "locale": "fr",
+ "title": "Utiliser la plateforme",
+ "accent": "sky",
+ "music": "capsules/music.mp3",
+ "scenes": [
+  {
+   "icon": "monitor",
+   "visual": "A large screen showing the tutor space",
+   "line": "Bienvenue dans votre futur espace tuteur. En quelques minutes, voici tout ce que vous ferez au quotidien.",
+   "audio": "capsules/platform/fr/1.mp3",
+   "duration": 5.573,
+   "words": [
+    {
+     "text": "Bienvenue",
+     "start": 0,
+     "end": 0.511
+    },
+    {
+     "text": "dans",
+     "start": 0.534,
+     "end": 0.662
+    },
+    {
+     "text": "votre",
+     "start": 0.685,
+     "end": 0.929
+    },
+    {
+     "text": "futur",
+     "start": 0.975,
+     "end": 1.289
+    },
+    {
+     "text": "espace",
+     "start": 1.335,
+     "end": 1.637
+    },
+    {
+     "text": "tuteur.",
+     "start": 1.66,
+     "end": 2.218
+    },
+    {
+     "text": "En",
+     "start": 2.299,
+     "end": 2.45
+    },
+    {
+     "text": "quelques",
+     "start": 2.496,
+     "end": 2.798
+    },
+    {
+     "text": "minutes,",
+     "start": 2.821,
+     "end": 3.251
+    },
+    {
+     "text": "voici",
+     "start": 3.39,
+     "end": 3.75
+    },
+    {
+     "text": "tout",
+     "start": 3.796,
+     "end": 3.924
+    },
+    {
+     "text": "ce",
+     "start": 3.947,
+     "end": 3.994
+    },
+    {
+     "text": "que",
+     "start": 4.017,
+     "end": 4.098
+    },
+    {
+     "text": "vous",
+     "start": 4.145,
+     "end": 4.272
+    },
+    {
+     "text": "ferez",
+     "start": 4.307,
+     "end": 4.586
+    },
+    {
+     "text": "au",
+     "start": 4.609,
+     "end": 4.667
+    },
+    {
+     "text": "quotidien.",
+     "start": 4.714,
+     "end": 5.573
+    }
+   ]
+  },
+  {
+   "icon": "user",
+   "visual": "Zoom on the profile: photo, title, subjects",
+   "line": "Tout commence par votre profil. C'est lui que voient les familles : il doit être exact, clair et donner envie.",
+   "audio": "capsules/platform/fr/2.mp3",
+   "duration": 6.78,
+   "words": [
+    {
+     "text": "Tout",
+     "start": 0,
+     "end": 0.197
+    },
+    {
+     "text": "commence",
+     "start": 0.221,
+     "end": 0.731
+    },
+    {
+     "text": "par",
+     "start": 0.824,
+     "end": 1.022
+    },
+    {
+     "text": "votre",
+     "start": 1.068,
+     "end": 1.312
+    },
+    {
+     "text": "profil.",
+     "start": 1.358,
+     "end": 1.962
+    },
+    {
+     "text": "C'est",
+     "start": 2.159,
+     "end": 2.368
+    },
+    {
+     "text": "lui",
+     "start": 2.392,
+     "end": 2.496
+    },
+    {
+     "text": "que",
+     "start": 2.543,
+     "end": 2.647
+    },
+    {
+     "text": "voient",
+     "start": 2.682,
+     "end": 3.053
+    },
+    {
+     "text": "les",
+     "start": 3.077,
+     "end": 3.158
+    },
+    {
+     "text": "familles",
+     "start": 3.181,
+     "end": 3.669
+    },
+    {
+     "text": ":",
+     "start": 3.692,
+     "end": 3.762
+    },
+    {
+     "text": "il",
+     "start": 3.924,
+     "end": 4.029
+    },
+    {
+     "text": "doit",
+     "start": 4.063,
+     "end": 4.226
+    },
+    {
+     "text": "être",
+     "start": 4.307,
+     "end": 4.458
+    },
+    {
+     "text": "exact,",
+     "start": 4.481,
+     "end": 5.05
+    },
+    {
+     "text": "clair",
+     "start": 5.248,
+     "end": 5.677
+    },
+    {
+     "text": "et",
+     "start": 5.782,
+     "end": 5.921
+    },
+    {
+     "text": "donner",
+     "start": 5.956,
+     "end": 6.235
+    },
+    {
+     "text": "envie.",
+     "start": 6.281,
+     "end": 6.78
+    }
+   ]
+  },
+  {
+   "icon": "calendar",
+   "visual": "A calendar fills with green slots",
+   "line": "Ensuite, vos disponibilités. Plus elles sont à jour, plus vous recevez des occasions qui vous conviennent.",
+   "audio": "capsules/platform/fr/3.mp3",
+   "duration": 6.362,
+   "words": [
+    {
+     "text": "Ensuite,",
+     "start": 0,
+     "end": 0.639
+    },
+    {
+     "text": "vos",
+     "start": 0.743,
+     "end": 0.964
+    },
+    {
+     "text": "disponibilités.",
+     "start": 0.998,
+     "end": 2.043
+    },
+    {
+     "text": "Plus",
+     "start": 2.241,
+     "end": 2.438
+    },
+    {
+     "text": "elles",
+     "start": 2.485,
+     "end": 2.624
+    },
+    {
+     "text": "sont",
+     "start": 2.647,
+     "end": 2.844
+    },
+    {
+     "text": "à",
+     "start": 2.926,
+     "end": 2.949
+    },
+    {
+     "text": "jour,",
+     "start": 3.019,
+     "end": 3.471
+    },
+    {
+     "text": "plus",
+     "start": 3.669,
+     "end": 3.866
+    },
+    {
+     "text": "vous",
+     "start": 3.889,
+     "end": 4.04
+    },
+    {
+     "text": "recevez",
+     "start": 4.063,
+     "end": 4.493
+    },
+    {
+     "text": "des",
+     "start": 4.528,
+     "end": 4.644
+    },
+    {
+     "text": "occasions",
+     "start": 4.725,
+     "end": 5.213
+    },
+    {
+     "text": "qui",
+     "start": 5.248,
+     "end": 5.329
+    },
+    {
+     "text": "vous",
+     "start": 5.375,
+     "end": 5.492
+    },
+    {
+     "text": "conviennent.",
+     "start": 5.515,
+     "end": 6.362
+    }
+   ]
+  },
+  {
+   "icon": "sparkles",
+   "visual": "A 'New invitation' notification with a timer",
+   "line": "Avec Quick Match, une famille fait une demande et nous invitons les tuteurs disponibles. Répondez vite : le premier qui accepte obtient la séance.",
+   "audio": "capsules/platform/fr/4.mp3",
+   "duration": 8.127,
+   "words": [
+    {
+     "text": "Avec",
+     "start": 0,
+     "end": 0.325
+    },
+    {
+     "text": "Quick",
+     "start": 0.348,
+     "end": 0.534
+    },
+    {
+     "text": "Match,",
+     "start": 0.615,
+     "end": 0.964
+    },
+    {
+     "text": "une",
+     "start": 1.033,
+     "end": 1.173
+    },
+    {
+     "text": "famille",
+     "start": 1.196,
+     "end": 1.533
+    },
+    {
+     "text": "fait",
+     "start": 1.66,
+     "end": 1.8
+    },
+    {
+     "text": "une",
+     "start": 1.881,
+     "end": 1.962
+    },
+    {
+     "text": "demande",
+     "start": 1.985,
+     "end": 2.368
+    },
+    {
+     "text": "et",
+     "start": 2.45,
+     "end": 2.554
+    },
+    {
+     "text": "nous",
+     "start": 2.601,
+     "end": 2.728
+    },
+    {
+     "text": "invitons",
+     "start": 2.763,
+     "end": 3.158
+    },
+    {
+     "text": "les",
+     "start": 3.181,
+     "end": 3.262
+    },
+    {
+     "text": "tuteurs",
+     "start": 3.286,
+     "end": 3.634
+    },
+    {
+     "text": "disponibles.",
+     "start": 3.657,
+     "end": 4.412
+    },
+    {
+     "text": "Répondez",
+     "start": 4.574,
+     "end": 5.027
+    },
+    {
+     "text": "vite",
+     "start": 5.05,
+     "end": 5.364
+    },
+    {
+     "text": ":",
+     "start": 5.433,
+     "end": 5.515
+    },
+    {
+     "text": "le",
+     "start": 5.712,
+     "end": 5.828
+    },
+    {
+     "text": "premier",
+     "start": 5.875,
+     "end": 6.177
+    },
+    {
+     "text": "qui",
+     "start": 6.223,
+     "end": 6.316
+    },
+    {
+     "text": "accepte",
+     "start": 6.362,
+     "end": 6.78
+    },
+    {
+     "text": "obtient",
+     "start": 6.827,
+     "end": 7.198
+    },
+    {
+     "text": "la",
+     "start": 7.221,
+     "end": 7.291
+    },
+    {
+     "text": "séance.",
+     "start": 7.361,
+     "end": 8.127
+    }
+   ]
+  },
+  {
+   "icon": "video",
+   "visual": "Split screen: tutor and student in the classroom",
+   "line": "Les séances en ligne ont lieu dans notre classe virtuelle : caméra, micro, tableau partagé, partage d'écran, et parfois un parent en observateur.",
+   "audio": "capsules/platform/fr/5.mp3",
+   "duration": 8.824,
+   "words": [
+    {
+     "text": "Les",
+     "start": 0,
+     "end": 0.197
+    },
+    {
+     "text": "séances",
+     "start": 0.232,
+     "end": 0.639
+    },
+    {
+     "text": "en",
+     "start": 0.72,
+     "end": 0.778
+    },
+    {
+     "text": "ligne",
+     "start": 0.813,
+     "end": 1.022
+    },
+    {
+     "text": "ont",
+     "start": 1.057,
+     "end": 1.126
+    },
+    {
+     "text": "lieu",
+     "start": 1.149,
+     "end": 1.3
+    },
+    {
+     "text": "dans",
+     "start": 1.347,
+     "end": 1.463
+    },
+    {
+     "text": "notre",
+     "start": 1.486,
+     "end": 1.753
+    },
+    {
+     "text": "classe",
+     "start": 1.8,
+     "end": 2.032
+    },
+    {
+     "text": "virtuelle",
+     "start": 2.055,
+     "end": 2.624
+    },
+    {
+     "text": ":",
+     "start": 2.694,
+     "end": 2.74
+    },
+    {
+     "text": "caméra,",
+     "start": 2.902,
+     "end": 3.541
+    },
+    {
+     "text": "micro,",
+     "start": 3.611,
+     "end": 4.156
+    },
+    {
+     "text": "tableau",
+     "start": 4.191,
+     "end": 4.493
+    },
+    {
+     "text": "partagé,",
+     "start": 4.528,
+     "end": 5.19
+    },
+    {
+     "text": "partage",
+     "start": 5.224,
+     "end": 5.642
+    },
+    {
+     "text": "d'écran,",
+     "start": 5.666,
+     "end": 6.2
+    },
+    {
+     "text": "et",
+     "start": 6.397,
+     "end": 6.525
+    },
+    {
+     "text": "parfois",
+     "start": 6.56,
+     "end": 7.047
+    },
+    {
+     "text": "un",
+     "start": 7.117,
+     "end": 7.233
+    },
+    {
+     "text": "parent",
+     "start": 7.303,
+     "end": 7.558
+    },
+    {
+     "text": "en",
+     "start": 7.581,
+     "end": 7.651
+    },
+    {
+     "text": "observateur.",
+     "start": 7.732,
+     "end": 8.824
+    }
+   ]
+  },
+  {
+   "icon": "message",
+   "visual": "Message bubbles staying inside a FutureTutor frame",
+   "line": "Pour échanger avec les familles, utilisez la messagerie FutureTutor. Elle protège tout le monde.",
+   "audio": "capsules/platform/fr/6.mp3",
+   "duration": 5.805,
+   "words": [
+    {
+     "text": "Pour",
+     "start": 0,
+     "end": 0.221
+    },
+    {
+     "text": "échanger",
+     "start": 0.29,
+     "end": 0.65
+    },
+    {
+     "text": "avec",
+     "start": 0.673,
+     "end": 0.859
+    },
+    {
+     "text": "les",
+     "start": 0.929,
+     "end": 1.01
+    },
+    {
+     "text": "familles,",
+     "start": 1.033,
+     "end": 1.521
+    },
+    {
+     "text": "utilisez",
+     "start": 1.753,
+     "end": 2.322
+    },
+    {
+     "text": "la",
+     "start": 2.357,
+     "end": 2.415
+    },
+    {
+     "text": "messagerie",
+     "start": 2.461,
+     "end": 3.123
+    },
+    {
+     "text": "FutureTutor.",
+     "start": 3.251,
+     "end": 4.331
+    },
+    {
+     "text": "Elle",
+     "start": 4.423,
+     "end": 4.586
+    },
+    {
+     "text": "protège",
+     "start": 4.609,
+     "end": 5.016
+    },
+    {
+     "text": "tout",
+     "start": 5.039,
+     "end": 5.178
+    },
+    {
+     "text": "le",
+     "start": 5.201,
+     "end": 5.248
+    },
+    {
+     "text": "monde.",
+     "start": 5.271,
+     "end": 5.805
+    }
+   ]
+  },
+  {
+   "icon": "wallet",
+   "visual": "Coins dropping into a Stripe piggy bank",
+   "line": "Enfin, vos versements : votre rémunération est affichée avant que vous acceptiez, et elle vous est versée par Stripe après la séance.",
+   "audio": "capsules/platform/fr/7.mp3",
+   "duration": 7.477,
+   "words": [
+    {
+     "text": "Enfin,",
+     "start": 0,
+     "end": 0.383
+    },
+    {
+     "text": "vos",
+     "start": 0.406,
+     "end": 0.511
+    },
+    {
+     "text": "versements",
+     "start": 0.546,
+     "end": 1.091
+    },
+    {
+     "text": ":",
+     "start": 1.138,
+     "end": 1.184
+    },
+    {
+     "text": "votre",
+     "start": 1.347,
+     "end": 1.625
+    },
+    {
+     "text": "rémunération",
+     "start": 1.707,
+     "end": 2.415
+    },
+    {
+     "text": "est",
+     "start": 2.461,
+     "end": 2.531
+    },
+    {
+     "text": "affichée",
+     "start": 2.601,
+     "end": 2.984
+    },
+    {
+     "text": "avant",
+     "start": 3.007,
+     "end": 3.228
+    },
+    {
+     "text": "que",
+     "start": 3.262,
+     "end": 3.344
+    },
+    {
+     "text": "vous",
+     "start": 3.379,
+     "end": 3.506
+    },
+    {
+     "text": "acceptiez,",
+     "start": 3.553,
+     "end": 4.145
+    },
+    {
+     "text": "et",
+     "start": 4.377,
+     "end": 4.493
+    },
+    {
+     "text": "elle",
+     "start": 4.528,
+     "end": 4.632
+    },
+    {
+     "text": "vous",
+     "start": 4.656,
+     "end": 4.795
+    },
+    {
+     "text": "est",
+     "start": 4.865,
+     "end": 4.934
+    },
+    {
+     "text": "versée",
+     "start": 5.004,
+     "end": 5.515
+    },
+    {
+     "text": "par",
+     "start": 5.561,
+     "end": 5.735
+    },
+    {
+     "text": "Stripe",
+     "start": 5.759,
+     "end": 6.188
+    },
+    {
+     "text": "après",
+     "start": 6.223,
+     "end": 6.56
+    },
+    {
+     "text": "la",
+     "start": 6.583,
+     "end": 6.653
+    },
+    {
+     "text": "séance.",
+     "start": 6.699,
+     "end": 7.477
+    }
+   ]
+  }
+ ]
+}

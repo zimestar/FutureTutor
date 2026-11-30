@@ -1,0 +1,257 @@
+{
+ "slug": "policies",
+ "number": 6,
+ "locale": "en",
+ "title": "Policies to know",
+ "accent": "navy",
+ "music": "capsules/music.mp3",
+ "scenes": [
+  {
+   "icon": "clock",
+   "visual": "A clock a few minutes before the hour",
+   "line": "Arrive early and record your attendance honestly. If you're late, warn through messaging.",
+   "audio": "capsules/policies/en/1.mp3",
+   "duration": 5.48,
+   "words": [
+    {
+     "text": "Arrive",
+     "start": 0,
+     "end": 0.418
+    },
+    {
+     "text": "early",
+     "start": 0.464,
+     "end": 0.72
+    },
+    {
+     "text": "and",
+     "start": 0.766,
+     "end": 0.836
+    },
+    {
+     "text": "record",
+     "start": 0.882,
+     "end": 1.161
+    },
+    {
+     "text": "your",
+     "start": 1.196,
+     "end": 1.312
+    },
+    {
+     "text": "attendance",
+     "start": 1.335,
+     "end": 1.8
+    },
+    {
+     "text": "honestly.",
+     "start": 1.834,
+     "end": 2.473
+    },
+    {
+     "text": "If",
+     "start": 2.786,
+     "end": 2.949
+    },
+    {
+     "text": "you're",
+     "start": 2.984,
+     "end": 3.158
+    },
+    {
+     "text": "late,",
+     "start": 3.193,
+     "end": 3.611
+    },
+    {
+     "text": "warn",
+     "start": 3.843,
+     "end": 4.156
+    },
+    {
+     "text": "through",
+     "start": 4.191,
+     "end": 4.4
+    },
+    {
+     "text": "messaging.",
+     "start": 4.435,
+     "end": 5.48
+    }
+   ]
+  },
+  {
+   "icon": "calendar",
+   "visual": "A calendar slot crossed out early",
+   "line": "Cancel only when necessary, and as early as possible. The student may be matched with another tutor.",
+   "audio": "capsules/policies/en/2.mp3",
+   "duration": 7.384,
+   "words": [
+    {
+     "text": "Cancel",
+     "start": 0,
+     "end": 0.488
+    },
+    {
+     "text": "only",
+     "start": 0.58,
+     "end": 0.859
+    },
+    {
+     "text": "when",
+     "start": 0.906,
+     "end": 1.045
+    },
+    {
+     "text": "necessary,",
+     "start": 1.091,
+     "end": 1.927
+    },
+    {
+     "text": "and",
+     "start": 2.055,
+     "end": 2.252
+    },
+    {
+     "text": "as",
+     "start": 2.322,
+     "end": 2.403
+    },
+    {
+     "text": "early",
+     "start": 2.473,
+     "end": 2.728
+    },
+    {
+     "text": "as",
+     "start": 2.775,
+     "end": 2.844
+    },
+    {
+     "text": "possible.",
+     "start": 2.926,
+     "end": 3.541
+    },
+    {
+     "text": "The",
+     "start": 4.214,
+     "end": 4.354
+    },
+    {
+     "text": "student",
+     "start": 4.4,
+     "end": 4.76
+    },
+    {
+     "text": "may",
+     "start": 4.83,
+     "end": 4.992
+    },
+    {
+     "text": "be",
+     "start": 5.074,
+     "end": 5.155
+    },
+    {
+     "text": "matched",
+     "start": 5.236,
+     "end": 5.596
+    },
+    {
+     "text": "with",
+     "start": 5.642,
+     "end": 5.793
+    },
+    {
+     "text": "another",
+     "start": 5.84,
+     "end": 6.13
+    },
+    {
+     "text": "tutor.",
+     "start": 6.177,
+     "end": 7.384
+    }
+   ]
+  },
+  {
+   "icon": "wallet",
+   "visual": "A receipt and a calculator",
+   "line": "Your payouts come through Stripe; you declare your own income and, where applicable, GST/HST.",
+   "audio": "capsules/policies/en/3.mp3",
+   "duration": 6.502,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0,
+     "end": 0.197
+    },
+    {
+     "text": "payouts",
+     "start": 0.244,
+     "end": 0.615
+    },
+    {
+     "text": "come",
+     "start": 0.662,
+     "end": 0.801
+    },
+    {
+     "text": "through",
+     "start": 0.824,
+     "end": 1.045
+    },
+    {
+     "text": "Stripe;",
+     "start": 1.08,
+     "end": 1.625
+    },
+    {
+     "text": "you",
+     "start": 1.892,
+     "end": 1.997
+    },
+    {
+     "text": "declare",
+     "start": 2.078,
+     "end": 2.392
+    },
+    {
+     "text": "your",
+     "start": 2.426,
+     "end": 2.543
+    },
+    {
+     "text": "own",
+     "start": 2.589,
+     "end": 2.705
+    },
+    {
+     "text": "income",
+     "start": 2.752,
+     "end": 3.146
+    },
+    {
+     "text": "and,",
+     "start": 3.181,
+     "end": 3.286
+    },
+    {
+     "text": "where",
+     "start": 3.309,
+     "end": 3.483
+    },
+    {
+     "text": "applicable,",
+     "start": 3.506,
+     "end": 4.191
+    },
+    {
+     "text": "GST/HST.",
+     "start": 4.389,
+     "end": 6.502
+    }
+   ]
+  }
+ ]
+}

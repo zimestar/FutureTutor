@@ -1,0 +1,723 @@
+{
+ "slug": "welcome",
+ "number": 0,
+ "locale": "en",
+ "title": "Welcome to FutureTutor",
+ "accent": "blue",
+ "music": "capsules/music.mp3",
+ "scenes": [
+  {
+   "icon": "sparkles",
+   "visual": "Logo FutureTutor drawn on navy, soft light sweep",
+   "line": "Hello, and welcome to FutureTutor. This training takes you step by step to your first session.",
+   "audio": "capsules/welcome/en/1.mp3",
+   "duration": 5.526,
+   "words": [
+    {
+     "text": "Hello,",
+     "start": 0,
+     "end": 0.406
+    },
+    {
+     "text": "and",
+     "start": 0.43,
+     "end": 0.499
+    },
+    {
+     "text": "welcome",
+     "start": 0.546,
+     "end": 0.836
+    },
+    {
+     "text": "to",
+     "start": 0.859,
+     "end": 0.906
+    },
+    {
+     "text": "FutureTutor.",
+     "start": 0.975,
+     "end": 1.811
+    },
+    {
+     "text": "This",
+     "start": 2.589,
+     "end": 2.798
+    },
+    {
+     "text": "training",
+     "start": 2.844,
+     "end": 3.123
+    },
+    {
+     "text": "takes",
+     "start": 3.17,
+     "end": 3.39
+    },
+    {
+     "text": "you",
+     "start": 3.425,
+     "end": 3.506
+    },
+    {
+     "text": "step",
+     "start": 3.553,
+     "end": 3.785
+    },
+    {
+     "text": "by",
+     "start": 3.855,
+     "end": 3.959
+    },
+    {
+     "text": "step",
+     "start": 4.029,
+     "end": 4.284
+    },
+    {
+     "text": "to",
+     "start": 4.319,
+     "end": 4.365
+    },
+    {
+     "text": "your",
+     "start": 4.412,
+     "end": 4.516
+    },
+    {
+     "text": "first",
+     "start": 4.586,
+     "end": 4.795
+    },
+    {
+     "text": "session.",
+     "start": 4.83,
+     "end": 5.526
+    }
+   ]
+  },
+  {
+   "icon": "lightbulb",
+   "visual": "A student stuck on an exercise; a light bulb turns on",
+   "line": "Our mission is simple: help every student move forward with a qualified tutor, online or in person.",
+   "audio": "capsules/welcome/en/2.mp3",
+   "duration": 8.034,
+   "words": [
+    {
+     "text": "Our",
+     "start": 0,
+     "end": 0.197
+    },
+    {
+     "text": "mission",
+     "start": 0.244,
+     "end": 0.488
+    },
+    {
+     "text": "is",
+     "start": 0.534,
+     "end": 0.592
+    },
+    {
+     "text": "simple:",
+     "start": 0.639,
+     "end": 1.126
+    },
+    {
+     "text": "help",
+     "start": 1.614,
+     "end": 1.846
+    },
+    {
+     "text": "every",
+     "start": 1.916,
+     "end": 2.101
+    },
+    {
+     "text": "student",
+     "start": 2.148,
+     "end": 2.508
+    },
+    {
+     "text": "move",
+     "start": 2.577,
+     "end": 2.798
+    },
+    {
+     "text": "forward",
+     "start": 2.868,
+     "end": 3.239
+    },
+    {
+     "text": "with",
+     "start": 3.274,
+     "end": 3.413
+    },
+    {
+     "text": "a",
+     "start": 3.448,
+     "end": 3.471
+    },
+    {
+     "text": "qualified",
+     "start": 3.541,
+     "end": 4.168
+    },
+    {
+     "text": "tutor,",
+     "start": 4.203,
+     "end": 4.783
+    },
+    {
+     "text": "online",
+     "start": 5.352,
+     "end": 6.037
+    },
+    {
+     "text": "or",
+     "start": 6.107,
+     "end": 6.281
+    },
+    {
+     "text": "in",
+     "start": 6.362,
+     "end": 6.42
+    },
+    {
+     "text": "person.",
+     "start": 6.502,
+     "end": 8.034
+    }
+   ]
+  },
+  {
+   "icon": "users",
+   "visual": "Three circles connect: families, tutors, FutureTutor team",
+   "line": "FutureTutor connects students and their families with tutors like you. Our team handles matching, bookings, payments and safety.",
+   "audio": "capsules/welcome/en/3.mp3",
+   "duration": 8.313,
+   "words": [
+    {
+     "text": "FutureTutor",
+     "start": 0,
+     "end": 0.824
+    },
+    {
+     "text": "connects",
+     "start": 0.906,
+     "end": 1.207
+    },
+    {
+     "text": "students",
+     "start": 1.231,
+     "end": 1.73
+    },
+    {
+     "text": "and",
+     "start": 1.776,
+     "end": 1.881
+    },
+    {
+     "text": "their",
+     "start": 1.927,
+     "end": 2.067
+    },
+    {
+     "text": "families",
+     "start": 2.136,
+     "end": 2.496
+    },
+    {
+     "text": "with",
+     "start": 2.519,
+     "end": 2.635
+    },
+    {
+     "text": "tutors",
+     "start": 2.67,
+     "end": 3.1
+    },
+    {
+     "text": "like",
+     "start": 3.146,
+     "end": 3.309
+    },
+    {
+     "text": "you.",
+     "start": 3.355,
+     "end": 3.762
+    },
+    {
+     "text": "Our",
+     "start": 4.249,
+     "end": 4.389
+    },
+    {
+     "text": "team",
+     "start": 4.435,
+     "end": 4.609
+    },
+    {
+     "text": "handles",
+     "start": 4.679,
+     "end": 5.027
+    },
+    {
+     "text": "matching,",
+     "start": 5.108,
+     "end": 5.608
+    },
+    {
+     "text": "bookings,",
+     "start": 5.642,
+     "end": 6.177
+    },
+    {
+     "text": "payments",
+     "start": 6.211,
+     "end": 6.664
+    },
+    {
+     "text": "and",
+     "start": 6.711,
+     "end": 6.803
+    },
+    {
+     "text": "safety.",
+     "start": 6.885,
+     "end": 8.313
+    }
+   ]
+  },
+  {
+   "icon": "shield",
+   "visual": "Three badges appear: Competence, Safety, Reliability",
+   "line": "In return, every tutor makes three commitments: competence, safety and reliability.",
+   "audio": "capsules/welcome/en/4.mp3",
+   "duration": 6.873,
+   "words": [
+    {
+     "text": "In",
+     "start": 0,
+     "end": 0.174
+    },
+    {
+     "text": "return,",
+     "start": 0.255,
+     "end": 0.801
+    },
+    {
+     "text": "every",
+     "start": 0.871,
+     "end": 1.161
+    },
+    {
+     "text": "tutor",
+     "start": 1.231,
+     "end": 1.544
+    },
+    {
+     "text": "makes",
+     "start": 1.591,
+     "end": 1.776
+    },
+    {
+     "text": "three",
+     "start": 1.823,
+     "end": 2.043
+    },
+    {
+     "text": "commitments:",
+     "start": 2.09,
+     "end": 2.798
+    },
+    {
+     "text": "competence,",
+     "start": 3.158,
+     "end": 3.947
+    },
+    {
+     "text": "safety",
+     "start": 4.11,
+     "end": 4.667
+    },
+    {
+     "text": "and",
+     "start": 4.981,
+     "end": 5.19
+    },
+    {
+     "text": "reliability.",
+     "start": 5.271,
+     "end": 6.873
+    }
+   ]
+  },
+  {
+   "icon": "calendar",
+   "visual": "A calendar where slots tick freely",
+   "line": "You are an independent service provider: you choose your availability and you're free to accept or decline an opportunity. Once you accept, the student is counting on you.",
+   "audio": "capsules/welcome/en/5.mp3",
+   "duration": 12.585,
+   "words": [
+    {
+     "text": "You",
+     "start": 0,
+     "end": 0.186
+    },
+    {
+     "text": "are",
+     "start": 0.232,
+     "end": 0.383
+    },
+    {
+     "text": "an",
+     "start": 0.406,
+     "end": 0.464
+    },
+    {
+     "text": "independent",
+     "start": 0.546,
+     "end": 1.231
+    },
+    {
+     "text": "service",
+     "start": 1.393,
+     "end": 1.869
+    },
+    {
+     "text": "provider:",
+     "start": 1.916,
+     "end": 2.577
+    },
+    {
+     "text": "you",
+     "start": 3.065,
+     "end": 3.17
+    },
+    {
+     "text": "choose",
+     "start": 3.274,
+     "end": 3.564
+    },
+    {
+     "text": "your",
+     "start": 3.599,
+     "end": 3.715
+    },
+    {
+     "text": "availability",
+     "start": 3.75,
+     "end": 4.586
+    },
+    {
+     "text": "and",
+     "start": 4.818,
+     "end": 5.027
+    },
+    {
+     "text": "you're",
+     "start": 5.074,
+     "end": 5.248
+    },
+    {
+     "text": "free",
+     "start": 5.283,
+     "end": 5.48
+    },
+    {
+     "text": "to",
+     "start": 5.503,
+     "end": 5.561
+    },
+    {
+     "text": "accept",
+     "start": 5.631,
+     "end": 6.118
+    },
+    {
+     "text": "or",
+     "start": 6.2,
+     "end": 6.327
+    },
+    {
+     "text": "decline",
+     "start": 6.397,
+     "end": 6.978
+    },
+    {
+     "text": "an",
+     "start": 7.047,
+     "end": 7.163
+    },
+    {
+     "text": "opportunity.",
+     "start": 7.233,
+     "end": 8.15
+    },
+    {
+     "text": "Once",
+     "start": 8.638,
+     "end": 8.882
+    },
+    {
+     "text": "you",
+     "start": 8.905,
+     "end": 8.986
+    },
+    {
+     "text": "accept,",
+     "start": 9.033,
+     "end": 9.729
+    },
+    {
+     "text": "the",
+     "start": 9.927,
+     "end": 10.043
+    },
+    {
+     "text": "student",
+     "start": 10.089,
+     "end": 10.472
+    },
+    {
+     "text": "is",
+     "start": 10.519,
+     "end": 10.588
+    },
+    {
+     "text": "counting",
+     "start": 10.658,
+     "end": 10.983
+    },
+    {
+     "text": "on",
+     "start": 11.053,
+     "end": 11.122
+    },
+    {
+     "text": "you.",
+     "start": 11.169,
+     "end": 12.585
+    }
+   ]
+  },
+  {
+   "icon": "compass",
+   "visual": "A five-step timeline; Training glows",
+   "line": "After this training come the final exam, a short online interview, then the approval of your profile.",
+   "audio": "capsules/welcome/en/6.mp3",
+   "duration": 7.105,
+   "words": [
+    {
+     "text": "After",
+     "start": 0,
+     "end": 0.36
+    },
+    {
+     "text": "this",
+     "start": 0.406,
+     "end": 0.546
+    },
+    {
+     "text": "training",
+     "start": 0.615,
+     "end": 0.94
+    },
+    {
+     "text": "come",
+     "start": 1.01,
+     "end": 1.173
+    },
+    {
+     "text": "the",
+     "start": 1.196,
+     "end": 1.265
+    },
+    {
+     "text": "final",
+     "start": 1.335,
+     "end": 1.672
+    },
+    {
+     "text": "exam,",
+     "start": 1.741,
+     "end": 2.368
+    },
+    {
+     "text": "a",
+     "start": 2.728,
+     "end": 2.81
+    },
+    {
+     "text": "short",
+     "start": 2.914,
+     "end": 3.251
+    },
+    {
+     "text": "online",
+     "start": 3.344,
+     "end": 3.889
+    },
+    {
+     "text": "interview,",
+     "start": 3.924,
+     "end": 4.528
+    },
+    {
+     "text": "then",
+     "start": 4.841,
+     "end": 4.992
+    },
+    {
+     "text": "the",
+     "start": 5.039,
+     "end": 5.108
+    },
+    {
+     "text": "approval",
+     "start": 5.143,
+     "end": 5.561
+    },
+    {
+     "text": "of",
+     "start": 5.608,
+     "end": 5.654
+    },
+    {
+     "text": "your",
+     "start": 5.7,
+     "end": 5.805
+    },
+    {
+     "text": "profile.",
+     "start": 5.851,
+     "end": 7.105
+    }
+   ]
+  },
+  {
+   "icon": "book",
+   "visual": "The module menu; module 1 unlocks",
+   "line": "Each module starts with a short video, then interactive pages and a few questions. Your progress is saved: pick up whenever you like.",
+   "audio": "capsules/welcome/en/7.mp3",
+   "duration": 9.567,
+   "words": [
+    {
+     "text": "Each",
+     "start": 0,
+     "end": 0.244
+    },
+    {
+     "text": "module",
+     "start": 0.313,
+     "end": 0.813
+    },
+    {
+     "text": "starts",
+     "start": 0.859,
+     "end": 1.277
+    },
+    {
+     "text": "with",
+     "start": 1.324,
+     "end": 1.463
+    },
+    {
+     "text": "a",
+     "start": 1.509,
+     "end": 1.533
+    },
+    {
+     "text": "short",
+     "start": 1.602,
+     "end": 1.869
+    },
+    {
+     "text": "video,",
+     "start": 1.916,
+     "end": 2.577
+    },
+    {
+     "text": "then",
+     "start": 2.937,
+     "end": 3.111
+    },
+    {
+     "text": "interactive",
+     "start": 3.181,
+     "end": 3.75
+    },
+    {
+     "text": "pages",
+     "start": 3.785,
+     "end": 4.214
+    },
+    {
+     "text": "and",
+     "start": 4.261,
+     "end": 4.342
+    },
+    {
+     "text": "a",
+     "start": 4.377,
+     "end": 4.4
+    },
+    {
+     "text": "few",
+     "start": 4.447,
+     "end": 4.574
+    },
+    {
+     "text": "questions.",
+     "start": 4.621,
+     "end": 5.399
+    },
+    {
+     "text": "Your",
+     "start": 6.177,
+     "end": 6.362
+    },
+    {
+     "text": "progress",
+     "start": 6.409,
+     "end": 6.885
+    },
+    {
+     "text": "is",
+     "start": 6.931,
+     "end": 7.012
+    },
+    {
+     "text": "saved:",
+     "start": 7.082,
+     "end": 7.674
+    },
+    {
+     "text": "pick",
+     "start": 8.104,
+     "end": 8.313
+    },
+    {
+     "text": "up",
+     "start": 8.359,
+     "end": 8.429
+    },
+    {
+     "text": "whenever",
+     "start": 8.464,
+     "end": 8.754
+    },
+    {
+     "text": "you",
+     "start": 8.789,
+     "end": 8.858
+    },
+    {
+     "text": "like.",
+     "start": 8.94,
+     "end": 9.567
+    }
+   ]
+  }
+ ]
+}

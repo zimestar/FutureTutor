@@ -1,0 +1,431 @@
+{
+ "slug": "pedagogy",
+ "number": 3,
+ "locale": "fr",
+ "title": "Bien enseigner",
+ "accent": "mint",
+ "music": "capsules/music.mp3",
+ "scenes": [
+  {
+   "icon": "target",
+   "visual": "A blank page that fills with a clear plan",
+   "line": "Une bonne séance ne s'improvise pas. Elle commence par écouter l'élève, puis vise un objectif clair.",
+   "audio": "capsules/pedagogy/fr/1.mp3",
+   "duration": 5.341,
+   "words": [
+    {
+     "text": "Une",
+     "start": 0,
+     "end": 0.174
+    },
+    {
+     "text": "bonne",
+     "start": 0.209,
+     "end": 0.418
+    },
+    {
+     "text": "séance",
+     "start": 0.453,
+     "end": 0.824
+    },
+    {
+     "text": "ne",
+     "start": 0.848,
+     "end": 0.929
+    },
+    {
+     "text": "s'improvise",
+     "start": 0.964,
+     "end": 1.451
+    },
+    {
+     "text": "pas.",
+     "start": 1.474,
+     "end": 1.846
+    },
+    {
+     "text": "Elle",
+     "start": 2.043,
+     "end": 2.206
+    },
+    {
+     "text": "commence",
+     "start": 2.229,
+     "end": 2.519
+    },
+    {
+     "text": "par",
+     "start": 2.543,
+     "end": 2.682
+    },
+    {
+     "text": "écouter",
+     "start": 2.728,
+     "end": 3.065
+    },
+    {
+     "text": "l'élève,",
+     "start": 3.1,
+     "end": 3.576
+    },
+    {
+     "text": "puis",
+     "start": 3.611,
+     "end": 3.773
+    },
+    {
+     "text": "vise",
+     "start": 3.796,
+     "end": 4.017
+    },
+    {
+     "text": "un",
+     "start": 4.04,
+     "end": 4.087
+    },
+    {
+     "text": "objectif",
+     "start": 4.133,
+     "end": 4.586
+    },
+    {
+     "text": "clair.",
+     "start": 4.632,
+     "end": 5.341
+    }
+   ]
+  },
+  {
+   "icon": "lightbulb",
+   "visual": "Concrete object → drawing → symbols",
+   "line": "Pour expliquer, partez du concret, passez à une représentation, puis à l'abstrait. Un exemple résolu, un exemple à moitié résolu, puis un exercice.",
+   "audio": "capsules/pedagogy/fr/2.mp3",
+   "duration": 9.799,
+   "words": [
+    {
+     "text": "Pour",
+     "start": 0,
+     "end": 0.221
+    },
+    {
+     "text": "expliquer,",
+     "start": 0.255,
+     "end": 0.94
+    },
+    {
+     "text": "partez",
+     "start": 1.103,
+     "end": 1.428
+    },
+    {
+     "text": "du",
+     "start": 1.451,
+     "end": 1.521
+    },
+    {
+     "text": "concret,",
+     "start": 1.567,
+     "end": 2.125
+    },
+    {
+     "text": "passez",
+     "start": 2.264,
+     "end": 2.624
+    },
+    {
+     "text": "à",
+     "start": 2.647,
+     "end": 2.67
+    },
+    {
+     "text": "une",
+     "start": 2.717,
+     "end": 2.81
+    },
+    {
+     "text": "représentation,",
+     "start": 2.856,
+     "end": 3.692
+    },
+    {
+     "text": "puis",
+     "start": 3.715,
+     "end": 3.855
+    },
+    {
+     "text": "à",
+     "start": 3.889,
+     "end": 3.913
+    },
+    {
+     "text": "l'abstrait.",
+     "start": 3.982,
+     "end": 4.563
+    },
+    {
+     "text": "Un",
+     "start": 4.725,
+     "end": 4.876
+    },
+    {
+     "text": "exemple",
+     "start": 4.946,
+     "end": 5.375
+    },
+    {
+     "text": "résolu,",
+     "start": 5.422,
+     "end": 6.026
+    },
+    {
+     "text": "un",
+     "start": 6.223,
+     "end": 6.327
+    },
+    {
+     "text": "exemple",
+     "start": 6.409,
+     "end": 6.92
+    },
+    {
+     "text": "à",
+     "start": 6.989,
+     "end": 7.059
+    },
+    {
+     "text": "moitié",
+     "start": 7.152,
+     "end": 7.593
+    },
+    {
+     "text": "résolu,",
+     "start": 7.639,
+     "end": 8.22
+    },
+    {
+     "text": "puis",
+     "start": 8.417,
+     "end": 8.603
+    },
+    {
+     "text": "un",
+     "start": 8.638,
+     "end": 8.707
+    },
+    {
+     "text": "exercice.",
+     "start": 8.789,
+     "end": 9.799
+    }
+   ]
+  },
+  {
+   "icon": "message",
+   "visual": "A question mark turns into an exclamation mark",
+   "line": "Posez des questions ouvertes et laissez du temps pour réfléchir. C'est l'élève qui travaille pendant la pratique.",
+   "audio": "capsules/pedagogy/fr/3.mp3",
+   "duration": 5.759,
+   "words": [
+    {
+     "text": "Posez",
+     "start": 0,
+     "end": 0.348
+    },
+    {
+     "text": "des",
+     "start": 0.383,
+     "end": 0.464
+    },
+    {
+     "text": "questions",
+     "start": 0.488,
+     "end": 0.836
+    },
+    {
+     "text": "ouvertes",
+     "start": 0.906,
+     "end": 1.358
+    },
+    {
+     "text": "et",
+     "start": 1.556,
+     "end": 1.683
+    },
+    {
+     "text": "laissez",
+     "start": 1.73,
+     "end": 1.974
+    },
+    {
+     "text": "du",
+     "start": 2.009,
+     "end": 2.09
+    },
+    {
+     "text": "temps",
+     "start": 2.159,
+     "end": 2.357
+    },
+    {
+     "text": "pour",
+     "start": 2.38,
+     "end": 2.496
+    },
+    {
+     "text": "réfléchir.",
+     "start": 2.519,
+     "end": 3.239
+    },
+    {
+     "text": "C'est",
+     "start": 3.506,
+     "end": 3.715
+    },
+    {
+     "text": "l'élève",
+     "start": 3.738,
+     "end": 4.04
+    },
+    {
+     "text": "qui",
+     "start": 4.063,
+     "end": 4.156
+    },
+    {
+     "text": "travaille",
+     "start": 4.191,
+     "end": 4.574
+    },
+    {
+     "text": "pendant",
+     "start": 4.598,
+     "end": 4.865
+    },
+    {
+     "text": "la",
+     "start": 4.888,
+     "end": 4.946
+    },
+    {
+     "text": "pratique.",
+     "start": 4.992,
+     "end": 5.759
+    }
+   ]
+  },
+  {
+   "icon": "star",
+   "visual": "A progress bar with small victories",
+   "line": "Félicitez l'effort et la stratégie, pas seulement le résultat. Et ne promettez jamais une note : on peut aider, pas garantir.",
+   "audio": "capsules/pedagogy/fr/4.mp3",
+   "duration": 7.291,
+   "words": [
+    {
+     "text": "Félicitez",
+     "start": 0,
+     "end": 0.639
+    },
+    {
+     "text": "l'effort",
+     "start": 0.673,
+     "end": 1.219
+    },
+    {
+     "text": "et",
+     "start": 1.254,
+     "end": 1.393
+    },
+    {
+     "text": "la",
+     "start": 1.428,
+     "end": 1.486
+    },
+    {
+     "text": "stratégie,",
+     "start": 1.521,
+     "end": 2.159
+    },
+    {
+     "text": "pas",
+     "start": 2.183,
+     "end": 2.345
+    },
+    {
+     "text": "seulement",
+     "start": 2.368,
+     "end": 2.694
+    },
+    {
+     "text": "le",
+     "start": 2.728,
+     "end": 2.775
+    },
+    {
+     "text": "résultat.",
+     "start": 2.844,
+     "end": 3.495
+    },
+    {
+     "text": "Et",
+     "start": 3.541,
+     "end": 3.657
+    },
+    {
+     "text": "ne",
+     "start": 3.692,
+     "end": 3.762
+    },
+    {
+     "text": "promettez",
+     "start": 3.808,
+     "end": 4.272
+    },
+    {
+     "text": "jamais",
+     "start": 4.377,
+     "end": 4.714
+    },
+    {
+     "text": "une",
+     "start": 4.807,
+     "end": 4.899
+    },
+    {
+     "text": "note",
+     "start": 4.923,
+     "end": 5.248
+    },
+    {
+     "text": ":",
+     "start": 5.283,
+     "end": 5.306
+    },
+    {
+     "text": "on",
+     "start": 5.375,
+     "end": 5.503
+    },
+    {
+     "text": "peut",
+     "start": 5.573,
+     "end": 5.759
+    },
+    {
+     "text": "aider,",
+     "start": 5.782,
+     "end": 6.107
+    },
+    {
+     "text": "pas",
+     "start": 6.188,
+     "end": 6.362
+    },
+    {
+     "text": "garantir.",
+     "start": 6.397,
+     "end": 7.291
+    }
+   ]
+  }
+ ]
+}
