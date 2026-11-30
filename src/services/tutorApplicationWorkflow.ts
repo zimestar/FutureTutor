@@ -48,7 +48,7 @@ export class TransitionGateError extends Error {}
 /** TUTOR-PIPELINE1 — submission refused: no transcript, diploma or degree provided. */
 export class MissingEducationDocumentError extends TransitionGateError {}
 
-const REQUIRED_EDUCATION_DOCUMENT_TYPES: TutorDocumentType[] = ["TRANSCRIPT", "DIPLOMA", "DEGREE"];
+export const REQUIRED_EDUCATION_DOCUMENT_TYPES: TutorDocumentType[] = ["TRANSCRIPT", "DIPLOMA", "DEGREE"];
 const INTERVIEW_CRITERIA: TutorInterviewCriterion[] = [
   "COMMUNICATION",
   "PEDAGOGY",
@@ -101,7 +101,7 @@ async function loadTutorDisplayName(tx: Prisma.TransactionClient, tutorProfileId
 }
 
 /** Document statuses that still count as "provided" when submitting. */
-const SUBMITTABLE_DOCUMENT_STATUSES: TutorDocumentStatus[] = ["UPLOADED", "PENDING_REVIEW", "APPROVED"];
+export const SUBMITTABLE_DOCUMENT_STATUSES: TutorDocumentStatus[] = ["UPLOADED", "PENDING_REVIEW", "APPROVED"];
 
 async function assertStatus(
   tx: Prisma.TransactionClient,

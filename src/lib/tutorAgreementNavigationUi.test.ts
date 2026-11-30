@@ -17,7 +17,7 @@ describe("PROD-TUTOR-UX2 — Tutor Agreement sidebar navigation fix", () => {
   const shell = readFileSync("src/components/dashboard/DashboardShell.tsx", "utf8");
   const nav = readFileSync("src/lib/tutorNav.ts", "utf8");
   const banner = readFileSync("src/components/dashboard/TutorAgreementBanner.tsx", "utf8");
-  const profileForm = readFileSync("src/components/dashboard/TutorProfileForm.tsx", "utf8");
+  const profileForm = readFileSync("src/components/dashboard/TutorApplicationSubmitPanel.tsx", "utf8"); // TUTOR-AUTO1: agreement moved to the submission panel
   const agreementPage = readFileSync("src/app/[locale]/tutor-agreement/page.tsx", "utf8");
   const tutorProfileAction = readFileSync("src/lib/actions/tutorProfile.ts", "utf8");
 

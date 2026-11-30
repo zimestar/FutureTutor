@@ -107,7 +107,7 @@ export async function uploadDocumentAction(
 
   await notifyAdminsOfUpload(tutorProfile.id, createdDocumentId, "initial");
 
-  revalidatePath("/tutor/documents");
+  revalidatePath("/[locale]/tutor", "layout");
   return { success: true };
 }
 
@@ -192,7 +192,7 @@ export async function replaceDocumentAction(
   // The new storage key identifies this upload revision.
   await notifyAdminsOfUpload(tutorProfile.id, documentId, newKey);
 
-  revalidatePath("/tutor/documents");
+  revalidatePath("/[locale]/tutor", "layout");
   return { success: true };
 }
 
@@ -223,7 +223,7 @@ export async function removeDocumentAction(
   // a leftover unreferenced object is safe and can be cleaned up later.
   try { await storage.deletePrivateFile(existing.storageKey); } catch { /* orphan cleanup can be retried operationally */ }
 
-  revalidatePath("/tutor/documents");
+  revalidatePath("/[locale]/tutor", "layout");
   return { success: true };
 }
 

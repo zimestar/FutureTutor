@@ -5,7 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { tutorProfileSchema, type TutorProfileInput } from "@/schemas/tutorProfile";
-import { submitApplication, MissingEducationDocumentError } from "@/services/tutorApplicationWorkflow";
+import { redirect } from "@/i18n/navigation";
+import { submitApplication, MissingEducationDocumentError, TransitionGateError } from "@/services/tutorApplicationWorkflow";
 import { TUTOR_AGREEMENT_VERSION } from "@/content/legal/tutorAgreementContent.en";
 
 export type TutorProfileActionState = { error?: string; success?: boolean } | undefined;
@@ -51,7 +52,9 @@ async function applyTutorProfileFields(tutorProfileId: string, data: TutorProfil
   ]);
 }
 
-/** Handles both the "Save" and "Submit for Review" buttons, distinguished by a hidden `intent` field. */
+/** Saves the profile fields. Submitting the application is a separate step
+ * (submitTutorApplicationAction), offered at the end of the profile page once
+ * the profile is complete and a transcript, diploma or degree is uploaded. */
 export async function updateTutorProfileAction(
   _prevState: TutorProfileActionState,
   formData: FormData
@@ -59,17 +62,6 @@ export async function updateTutorProfileAction(
   const t = await getTranslations("tutorProfileForm.errors");
   const tutorProfile = await requireTutorProfile();
   if (!tutorProfile) return { error: t("notATutor") };
-
-  const intent = formData.get("intent");
-  if (intent === "submit" && tutorProfile.applicationStatus !== "DRAFT") {
-    return { error: t("alreadySubmitted") };
-  }
-
-  // FG-LEGAL2 — required only for the "submit" intent, not "save"; the
-  // profile can be saved as a draft repeatedly without accepting anything.
-  if (intent === "submit" && !formData.get("tutorAgreementAccepted")) {
-    return { error: t("tutorAgreementRequired") };
-  }
 
   const parsed = tutorProfileSchema.safeParse({
     headline: formData.get("headline"),
@@ -86,29 +78,49 @@ export async function updateTutorProfileAction(
 
   await applyTutorProfileFields(tutorProfile.id, parsed.data);
 
-  if (intent === "submit") {
-    const locale = typeof formData.get("locale") === "string" ? (formData.get("locale") as string) : "en";
-    // Written just before submitApplication, in its own statement — the
-    // service re-checks tutorAgreementAcceptedAt itself (defense in depth),
-    // so this write must land first for a genuine submission to pass its gate.
-    await db.tutorProfile.update({
-      where: { id: tutorProfile.id },
-      data: {
-        tutorAgreementAcceptedAt: new Date(),
-        tutorAgreementAcceptedVersion: TUTOR_AGREEMENT_VERSION,
-        tutorAgreementAcceptedLocale: locale,
-      },
-    });
-    try {
-      await submitApplication(tutorProfile.id, tutorProfile.userId);
-    } catch (error) {
-      if (error instanceof MissingEducationDocumentError) return { error: t("educationDocumentRequired") };
-      return { error: t("invalidInput") };
-    }
-    revalidatePath("/tutor/dashboard");
+  revalidatePath("/[locale]/tutor/profile", "page");
+  return { success: true };
+}
+
+/** TUTOR-AUTO1 — final step of the profile page: accepts the Tutor Agreement
+ * and submits the saved profile, which opens the training right away. */
+export async function submitTutorApplicationAction(
+  _prevState: TutorProfileActionState,
+  formData: FormData
+): Promise<TutorProfileActionState> {
+  const t = await getTranslations("tutorProfileForm.errors");
+  const tutorProfile = await requireTutorProfile();
+  if (!tutorProfile) return { error: t("notATutor") };
+  if (tutorProfile.applicationStatus !== "DRAFT") return { error: t("alreadySubmitted") };
+
+  // FG-LEGAL2 — the agreement is accepted at submission, never on a plain save.
+  if (!formData.get("tutorAgreementAccepted")) {
+    return { error: t("tutorAgreementRequired") };
   }
 
-  revalidatePath("/tutor/profile");
+  const locale = formData.get("locale") === "fr" ? "fr" : "en";
+  // Written just before submitApplication, in its own statement — the
+  // service re-checks tutorAgreementAcceptedAt itself (defense in depth),
+  // so this write must land first for a genuine submission to pass its gate.
+  await db.tutorProfile.update({
+    where: { id: tutorProfile.id },
+    data: {
+      tutorAgreementAcceptedAt: new Date(),
+      tutorAgreementAcceptedVersion: TUTOR_AGREEMENT_VERSION,
+      tutorAgreementAcceptedLocale: locale,
+    },
+  });
+  try {
+    await submitApplication(tutorProfile.id, tutorProfile.userId);
+  } catch (error) {
+    if (error instanceof MissingEducationDocumentError) return { error: t("educationDocumentRequired") };
+    if (error instanceof TransitionGateError) return { error: t("profileIncomplete") };
+    return { error: t("invalidInput") };
+  }
+
+  revalidatePath("/[locale]/tutor", "layout");
+  // The application is now in training: send the candidate straight there.
+  redirect({ href: "/tutor/training", locale });
   return { success: true };
 }
 

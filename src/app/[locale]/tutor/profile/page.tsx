@@ -11,6 +11,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Surface } from "@/components/ui/Surface";
 import { TutorProfileImageForm } from "@/components/dashboard/TutorProfileImageForm";
 import { TutorDocumentsSection } from "@/components/dashboard/TutorDocumentsSection";
+import { TutorApplicationSubmitPanel } from "@/components/dashboard/TutorApplicationSubmitPanel";
+import { REQUIRED_EDUCATION_DOCUMENT_TYPES, SUBMITTABLE_DOCUMENT_STATUSES } from "@/services/tutorApplicationWorkflow";
 
 export default async function TutorProfilePage({
   params,
@@ -53,6 +55,22 @@ export default async function TutorProfilePage({
     orderBy: { uploadedAt: "desc" },
     select: { id: true, type: true, status: true, originalFileName: true, rejectionReason: true },
   });
+
+  const isDraft = tutorProfile.applicationStatus === "DRAFT";
+  const profileComplete = Boolean(
+    tutorProfile.headline &&
+      tutorProfile.bio &&
+      tutorProfile.subjects.length > 0 &&
+      tutorProfile.levels.length > 0 &&
+      tutorProfile.languages.length > 0 &&
+      tutorProfile.yearsExperience !== null &&
+      tutorProfile.city &&
+      tutorProfile.province &&
+      tutorProfile.learningMode,
+  );
+  const hasEducationDocument = documents.some(
+    (d) => REQUIRED_EDUCATION_DOCUMENT_TYPES.includes(d.type) && SUBMITTABLE_DOCUMENT_STATUSES.includes(d.status),
+  );
 
   return (
     <DashboardShell navItems={tutorNavItems(tNav, tutorProfile.applicationStatus)} userName={user.name ?? ""} userImage={tutorProfile.user.image}>
@@ -119,6 +137,16 @@ export default async function TutorProfilePage({
         <p className="mt-1 text-sm leading-6 text-text-secondary">{t("sections.documents.description")}</p>
         <TutorDocumentsSection documents={documents} t={tDocuments} />
       </section>
+
+      {isDraft && (
+        <Surface className="mt-6 max-w-4xl border-2 border-blue/30" padding="lg" aria-labelledby="profile-submit-title">
+          <h2 id="profile-submit-title" className="text-lg font-extrabold text-text-primary">{t("submitPanel.title")}</h2>
+          <p className="mt-1 text-sm leading-6 text-text-secondary">{t("submitPanel.description")}</p>
+          <div className="mt-6">
+            <TutorApplicationSubmitPanel profileComplete={profileComplete} hasEducationDocument={hasEducationDocument} />
+          </div>
+        </Surface>
+      )}
 
       <Surface className="mt-6 max-w-4xl bg-surface-subtle" aria-labelledby="public-profile-title">
         <h2 id="public-profile-title" className="text-lg font-extrabold text-text-primary">{t("sections.publicProfile.title")}</h2>

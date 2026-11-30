@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { db } from "@/lib/db";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { TutorDocumentsSection } from "@/components/dashboard/TutorDocumentsSection";
@@ -40,6 +40,14 @@ export default async function TutorDocumentsPage({
   return (
     <DashboardShell navItems={tutorNavItems(tNav, tutorProfile.applicationStatus)} userName={user.name ?? ""}>
       <PageHeader title={t("title")} description={t("subtitle")} eyebrow={t("eyebrow")} />
+      {tutorProfile.applicationStatus === "DRAFT" && (
+        <p className="mt-6 max-w-4xl rounded-md bg-blue/5 px-4 py-3 text-sm text-slate">
+          {t("draftSubmitHint")}{" "}
+          <Link href="/tutor/profile#profile-submit-title" className="font-semibold text-blue hover:text-blue-hover">
+            {t("draftSubmitLink")}
+          </Link>
+        </p>
+      )}
       <TutorDocumentsSection documents={documents} t={t} />
     </DashboardShell>
   );

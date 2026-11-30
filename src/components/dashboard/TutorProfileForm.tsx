@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Link } from "@/i18n/navigation";
 import { subjects } from "@/content/subjects";
 import { updateTutorProfileAction } from "@/lib/actions/tutorProfile";
 import type { TutorApplicationStatus } from "@/generated/prisma/enums";
@@ -80,7 +79,8 @@ export function TutorProfileForm({
   const locale = useLocale();
   const [state, formAction, pending] = useActionState(updateTutorProfileAction, undefined);
 
-  const canSubmit = applicationStatus === "DRAFT";
+  // Submission happens in the last block of the page, once documents are in.
+  const isDraft = applicationStatus === "DRAFT";
 
   return (
     <form action={formAction} className="flex flex-col gap-6">
@@ -209,27 +209,12 @@ export function TutorProfileForm({
 
       <input type="hidden" name="locale" value={locale} />
 
-      {canSubmit && (
-        <label className="flex items-start gap-3 rounded-md border border-neutral-200 bg-surface-subtle px-4 py-3 text-sm text-slate">
-          <input type="checkbox" name="tutorAgreementAccepted" value="true" required className="mt-0.5" />
-          <span>
-            {t("tutorAgreementPrefix")}{/['’]$/.test(t("tutorAgreementPrefix")) ? "" : " "}
-            <Link href="/tutor-agreement" target="_blank" className="font-semibold text-blue hover:text-blue-hover">
-              {t("tutorAgreementLink")}
-            </Link>
-            .
-          </span>
-        </label>
-      )}
-
       <div className="flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-6">
-        <Button type="submit" name="intent" value="save" variant="outline" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {t("saveDraft")}
         </Button>
-        {canSubmit ? (
-          <Button type="submit" name="intent" value="submit" disabled={pending}>
-            {t("submitForReview")}
-          </Button>
+        {isDraft ? (
+          <p className="text-sm text-text-secondary">{t("saveThenContinue")}</p>
         ) : (
           <Badge variant={applicationStatus === "APPROVED" ? "mint" : "outline"}>
             {tStatus(applicationStatus)}

@@ -866,6 +866,18 @@
     "saveDraft": "Enregistrer",
     "submitForReview": "Soumettre pour révision",
     "saved": "Enregistré.",
+    "saveThenContinue": "Enregistrez, puis ajoutez vos documents plus bas et soumettez votre candidature en bas de la page.",
+    "submitPanel": {
+      "title": "Soumettre votre candidature",
+      "description": "Dernière étape de cette page. Dès la soumission, votre formation s'ouvre.",
+      "checkProfile": "Profil enregistré : titre, présentation, matières, niveaux, langues, expérience, ville et province",
+      "checkDocument": "Au moins un relevé de notes, un diplôme ou un grade déposé dans Documents justificatifs",
+      "goThere": "Compléter",
+      "done": "fait",
+      "todo": "à faire",
+      "ready": "Tout est prêt. Acceptez l'entente, puis soumettez.",
+      "notReady": "Complétez les éléments ci-dessus pour pouvoir soumettre."
+    },
     "tutorAgreementPrefix": "J'ai lu et j'accepte l'",
     "tutorAgreementLink": "Entente de prestataire de services indépendant pour les tuteurs",
     "errors": {
@@ -873,6 +885,7 @@
       "invalidInput": "Veuillez vérifier vos informations — certains champs sont manquants ou trop courts.",
       "alreadySubmitted": "Votre profil a déjà été soumis et ne peut plus être modifié ici.",
       "tutorAgreementRequired": "Vous devez lire et accepter l'Entente de prestataire de services indépendant pour les tuteurs avant de soumettre.",
+      "profileIncomplete": "Votre profil est incomplet. Enregistrez tous les champs du profil, puis soumettez de nouveau.",
       "educationDocumentRequired": "Déposez au moins un relevé de notes, un diplôme ou un grade dans Documents avant de soumettre votre candidature."
     }
   },
@@ -3434,6 +3447,8 @@
     }
   },
   "tutorDocuments": {
+    "draftSubmitHint": "Une fois votre relevé de notes, diplôme ou grade déposé, soumettez votre candidature depuis votre profil.",
+    "draftSubmitLink": "Aller à la soumission",
     "title": "Documents",
     "subtitle": "Téléversez vos relevés de notes, diplômes ou certificats pour appuyer votre demande. Ces documents sont privés et visibles uniquement par vous et les administrateurs FutureTutor.",
     "eyebrow": "Obtenir l'approbation",

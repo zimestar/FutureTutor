@@ -866,6 +866,18 @@
     "saveDraft": "Save",
     "submitForReview": "Submit for Review",
     "saved": "Saved.",
+    "saveThenContinue": "Save, then add your documents below and submit your application at the bottom of the page.",
+    "submitPanel": {
+      "title": "Submit your application",
+      "description": "Last step on this page. Once submitted, your training opens right away.",
+      "checkProfile": "Profile saved: headline, introduction, subjects, levels, languages, experience, city and province",
+      "checkDocument": "At least one transcript, diploma or degree uploaded in Supporting documents",
+      "goThere": "Complete",
+      "done": "done",
+      "todo": "to do",
+      "ready": "Everything is ready. Accept the agreement, then submit.",
+      "notReady": "Complete the items above to enable submission."
+    },
     "tutorAgreementPrefix": "I have read and agree to the",
     "tutorAgreementLink": "Tutor Independent Service Provider Agreement",
     "errors": {
@@ -873,6 +885,7 @@
       "invalidInput": "Please check your information — some fields are missing or too short.",
       "alreadySubmitted": "Your profile has already been submitted and can no longer be edited here.",
       "tutorAgreementRequired": "You must read and accept the Tutor Independent Service Provider Agreement before submitting.",
+      "profileIncomplete": "Your profile is incomplete. Save every field of the profile, then submit again.",
       "educationDocumentRequired": "Upload at least one transcript, diploma or degree in Documents before submitting your application."
     }
   },
@@ -3434,6 +3447,8 @@
     }
   },
   "tutorDocuments": {
+    "draftSubmitHint": "Once your transcript, diploma or degree is uploaded, submit your application from your profile.",
+    "draftSubmitLink": "Go to submission",
     "title": "Documents",
     "subtitle": "Upload transcripts, diplomas, or certificates to support your application. These are private and only visible to you and FutureTutor admins.",
     "eyebrow": "Get approved",
