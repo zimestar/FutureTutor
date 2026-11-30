@@ -2054,6 +2054,48 @@
         "tutorQualified": "Referred tutors qualified",
         "cta": "See referrals"
       },
+      "posthog": {
+        "title": "On-site behaviour (PostHog)",
+        "pending": "The family funnel, recorded sessions and most-clicked elements will show here once the PostHog personal API key (read-only) is configured.",
+        "description": "Visitors who accepted analytics cookies, on public pages only.",
+        "error": "PostHog did not respond. Check the personal API key and the project ID.",
+        "funnelTitle": "Family funnel",
+        "funnelNote": "Same person, in order, within 14 days.",
+        "stepRate": "{pct} of the previous step",
+        "steps": {
+          "home": "Home page",
+          "search": "Tutor search",
+          "profile": "Tutor profile viewed",
+          "signup": "Click to sign up"
+        },
+        "visitors": "Visitors",
+        "sessions": "Sessions",
+        "recordings": "Recordings",
+        "topClicks": "Most-clicked elements",
+        "ctas": "Key actions",
+        "ctaNames": {
+          "find_tutor_cta_clicked": "\"Find a tutor\" clicks",
+          "become_tutor_cta_clicked": "\"Become a tutor\" clicks",
+          "search_started": "Searches started",
+          "signup_started": "Clicks to sign up"
+        },
+        "openReplays": "Watch recordings in PostHog"
+      },
+      "bing": {
+        "title": "Bing search (Bing Webmaster Tools)",
+        "pending": "Clicks and appearances in Bing (which also powers ChatGPT and Copilot search), queries and indexed pages will show here once the Bing API key is configured.",
+        "description": "Bing also powers ChatGPT and Copilot search.",
+        "error": "Bing did not respond. Check the Bing API key.",
+        "tiles": {
+          "clicks": "Clicks from Bing",
+          "impressions": "Appearances in Bing",
+          "position": "Average position in Bing",
+          "indexed": "Pages indexed by Bing"
+        },
+        "previous": "Previous period: {value}",
+        "topQueries": "Bing searches leading to the site",
+        "empty": "No searches recorded yet: Bing started crawling the site recently."
+      },
       "google": {
         "title": "Google Analytics and Search Console: to connect",
         "description": "Site visits, traffic sources and Google rankings will appear here as soon as a Google service account has access to the Analytics property and Search Console. Nothing is estimated in the meantime.",

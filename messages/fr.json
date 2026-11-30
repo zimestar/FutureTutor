@@ -2054,6 +2054,48 @@
         "tutorQualified": "Tuteurs parrainés qualifiés",
         "cta": "Voir les parrainages"
       },
+      "posthog": {
+        "title": "Comportement sur le site (PostHog)",
+        "pending": "L'entonnoir des familles, les sessions enregistrées et les éléments les plus cliqués s'afficheront ici dès que la clé API personnelle PostHog (lecture seule) sera configurée.",
+        "description": "Visiteurs ayant accepté les témoins d'analyse, sur les pages publiques seulement.",
+        "error": "PostHog n'a pas répondu. Vérifiez la clé API personnelle et l'ID du projet.",
+        "funnelTitle": "Entonnoir des familles",
+        "funnelNote": "Une même personne, dans l'ordre, en 14 jours au plus.",
+        "stepRate": "{pct} de l'étape précédente",
+        "steps": {
+          "home": "Page d'accueil",
+          "search": "Recherche de tuteur",
+          "profile": "Profil de tuteur consulté",
+          "signup": "Clic vers l'inscription"
+        },
+        "visitors": "Visiteurs",
+        "sessions": "Sessions",
+        "recordings": "Enregistrements",
+        "topClicks": "Éléments les plus cliqués",
+        "ctas": "Actions clés",
+        "ctaNames": {
+          "find_tutor_cta_clicked": "Clic « Trouver un tuteur »",
+          "become_tutor_cta_clicked": "Clic « Devenir tuteur »",
+          "search_started": "Recherches lancées",
+          "signup_started": "Clics vers l'inscription"
+        },
+        "openReplays": "Regarder les enregistrements dans PostHog"
+      },
+      "bing": {
+        "title": "Recherche Bing (Bing Webmaster Tools)",
+        "pending": "Les clics et apparitions dans Bing (qui alimente aussi ChatGPT et Copilot), les recherches et les pages indexées s'afficheront ici dès que la clé API Bing sera configurée.",
+        "description": "Bing alimente aussi la recherche de ChatGPT et de Copilot.",
+        "error": "Bing n'a pas répondu. Vérifiez la clé API Bing.",
+        "tiles": {
+          "clicks": "Clics depuis Bing",
+          "impressions": "Apparitions dans Bing",
+          "position": "Position moyenne dans Bing",
+          "indexed": "Pages indexées par Bing"
+        },
+        "previous": "Période précédente : {value}",
+        "topQueries": "Recherches Bing qui mènent au site",
+        "empty": "Pas encore de recherches enregistrées : Bing explore le site depuis peu."
+      },
       "google": {
         "title": "Google Analytics et Search Console : à connecter",
         "description": "Les visites du site, les sources de trafic et les positions dans Google s'afficheront ici dès qu'un compte de service Google aura accès à la propriété Analytics et à la Search Console. Aucune donnée n'est estimée en attendant.",

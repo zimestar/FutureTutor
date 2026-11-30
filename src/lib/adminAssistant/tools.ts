@@ -6,6 +6,8 @@ import { loadTutorPipeline } from "@/services/tutorPipelineQueue";
 import { BOOKABLE_TUTOR_WHERE } from "@/lib/tutorBookability";
 import { getMarketingOverview } from "@/services/marketingMetrics";
 import { getGoogleMarketing } from "@/services/googleMarketing";
+import { getPostHogMarketing } from "@/services/posthogMarketing";
+import { getBingMarketing } from "@/services/bingMarketing";
 
 /**
  * ADMIN-AI1 — the tools Claude may call from the admin dashboard.
@@ -477,7 +479,7 @@ export const ADMIN_TOOLS = [
     input: z.object({ days: z.union([z.literal(7), z.literal(30), z.literal(90)]).optional() }),
     inputSchema: { type: "object", properties: { days: { type: "integer", enum: [7, 30, 90], description: "Period length in days (default 30)" } } },
     run: async (input, { now }) => {
-      const [data, google] = await Promise.all([getMarketingOverview({ periodDays: input.days ?? 30, now }), getGoogleMarketing({ periodDays: input.days ?? 30, now })]);
+      const [data, google, posthog, bing] = await Promise.all([getMarketingOverview({ periodDays: input.days ?? 30, now }), getGoogleMarketing({ periodDays: input.days ?? 30, now }), getPostHogMarketing({ periodDays: input.days ?? 30 }), getBingMarketing({ periodDays: input.days ?? 30, now })]);
       return {
         ...data,
         from: isoDay(data.from),
@@ -486,6 +488,8 @@ export const ADMIN_TOOLS = [
         revenueCents: undefined,
         promotions: { ...data.promotions, discount: money(data.promotions.discountCents), discountCents: undefined },
         google: google.status === "ok" ? google.data : "not connected (Google Analytics / Search Console credentials missing)",
+        onSiteBehaviour: posthog.status === "ok" ? posthog.data : `PostHog ${posthog.status === "error" ? "unavailable" : "not connected"}`,
+        bingSearch: bing.status === "ok" ? bing.data : `Bing ${bing.status === "error" ? "unavailable" : "not connected"}`,
       };
     },
   }),
