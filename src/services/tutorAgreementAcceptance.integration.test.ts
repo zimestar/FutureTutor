@@ -186,7 +186,7 @@ describe("FG-LEGAL2 — submitApplication requires Tutor Agreement acceptance", 
     });
     const result = await submitApplication(tutor.id, user.id);
     // TUTOR-PIPELINE1 — submission goes straight into review.
-    expect(result.applicationStatus).toBe("UNDER_REVIEW");
+    expect(result.applicationStatus).toBe("TRAINING_REQUIRED"); // TUTOR-AUTO1 — submission opens the training directly
     const reloaded = await db.tutorProfile.findUniqueOrThrow({ where: { id: tutor.id } });
     expect(reloaded.tutorAgreementAcceptedVersion).toBe("2026-08-30");
     expect(reloaded.tutorAgreementAcceptedLocale).toBe("fr");

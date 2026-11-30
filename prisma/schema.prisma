@@ -775,6 +775,14 @@ enum TutorInterviewStatus {
   NO_SHOW
 }
 
+/// TUTOR-AUTO1 — HUMAN: scheduled with an admin (older order). AI: the
+/// candidate's self-paced online interview (questions read aloud, spoken
+/// answers recorded, transcribed and pre-scored by AI, decided by an admin).
+enum TutorInterviewMode {
+  HUMAN
+  AI
+}
+
 model TutorInterview {
   id                String               @id @default(cuid())
   tutorProfileId    String
@@ -783,11 +791,44 @@ model TutorInterview {
   interviewerUserId String?
   status            TutorInterviewStatus @default(SCHEDULED)
   overallNotes      String?              @db.Text
+  mode              TutorInterviewMode   @default(HUMAN)
+  /// Language the AI interview was taken in ("fr" | "en").
+  locale            String?
+  /// AI pre-scoring: PASS | REVIEW | FAIL, a short summary, when and with which model.
+  aiRecommendation  String?
+  aiSummary         String?              @db.Text
+  aiScoredAt        DateTime?
+  aiModel           String?
+  aiError           String?
 
   tutorProfile TutorProfile               @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
   evaluations  TutorInterviewEvaluation[]
+  answers      TutorInterviewAnswer[]
 
   @@index([tutorProfileId, status])
+}
+
+/// TUTOR-AUTO1 — one recorded spoken answer of an AI interview. The audio
+/// lives in the private tutor-interview-recordings bucket; only admins with
+/// ADMIN_TUTORS_REVIEW can play it back.
+model TutorInterviewAnswer {
+  id               String    @id @default(cuid())
+  tutorInterviewId String
+  questionKey      String
+  position         Int
+  audioStorageKey  String    @unique
+  mimeType         String
+  sizeBytes        Int
+  durationSeconds  Int
+  recordedAt       DateTime  @default(now())
+  transcript       String?   @db.Text
+  transcribedAt    DateTime?
+  aiScore          Int?
+  aiNotes          String?   @db.Text
+
+  tutorInterview TutorInterview @relation(fields: [tutorInterviewId], references: [id], onDelete: Cascade)
+
+  @@unique([tutorInterviewId, questionKey])
 }
 
 enum TutorInterviewCriterion {
@@ -2266,6 +2307,7 @@ enum TutorApplicationNotificationEvent {
   TRAINING_COMPLETED
   EXAM_UNLOCKED
   EXAM_PASSED
+  INTERVIEW_UNLOCKED
   EXAM_FAILED
   FINAL_REVIEW_STARTED
   APPLICATION_APPROVED
@@ -2426,6 +2468,7 @@ enum AdminAlertEvent {
   TUTOR_DOCUMENT_UPLOADED
   TUTOR_TRAINING_COMPLETED
   TUTOR_EXAM_PASSED
+  TUTOR_INTERVIEW_SUBMITTED
   TUTOR_PIPELINE_DIGEST
   SAFETY_CONCERN_REPORTED
   MATCHING_LEAD_CREATED

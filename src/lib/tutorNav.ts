@@ -30,6 +30,7 @@ export function tutorNavItems(
     { label: tNav("documents"), href: "/tutor/documents", group: tNav("approvalGroup") },
     { label: tNav("training"), href: "/tutor/training", group: tNav("approvalGroup") },
     { label: tNav("exam"), href: "/tutor/exam", group: tNav("approvalGroup") },
+    { label: tNav("interview"), href: "/tutor/interview", group: tNav("approvalGroup") },
     { label: tNav("availability"), href: "/tutor/availability", group: tNav("approvalGroup") },
     { label: tNav("tutorAgreement"), href: "/tutor-agreement", group: tNav("approvalGroup"), openInNewTab: true },
   ];

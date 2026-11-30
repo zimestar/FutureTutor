@@ -75,11 +75,11 @@ describe("Tutor lifecycle", () => {
     expect(result.reminderEligible).toBe(false);
   });
 
-  it("§6/§7 INTERVIEW_REQUIRED has no tutor-facing action anywhere in source (scheduleInterview/recordInterviewEvaluation are 100% admin-only) -> WAITING_ON_ADMIN, never USER_ACTION_REQUIRED", () => {
+  it("TUTOR-AUTO1 INTERVIEW_REQUIRED is the candidate's own online interview -> USER_ACTION_REQUIRED at /tutor/interview", () => {
     const result = assessTutorLifecycle(baseTutorInput({ applicationStatus: "INTERVIEW_REQUIRED" }), NOW);
-    expect(result.status).toBe("WAITING_ON_ADMIN");
-    expect(result.userActionRequired).toBe(false);
-    expect(result.suppressionReason).toBe("WAITING_ON_ADMIN");
+    expect(result.status).toBe("USER_ACTION_REQUIRED");
+    expect(result.userActionRequired).toBe(true);
+    expect(result.nextAction).toBe("/tutor/interview");
   });
 
   it("§8 tutor training incomplete -> TRAINING_REQUIRED, USER_ACTION_REQUIRED", () => {

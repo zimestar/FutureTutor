@@ -54,8 +54,16 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
   const userImage = tutorProfile?.user.image;
 
   if (status !== "APPROVED") {
-    const experience = getTutorExperience(status);
-    const stateKey = `experience.states.${status}` as const;
+    // TUTOR-AUTO1 — the journey is built from what the candidate has actually
+    // done, so the older admin-driven order is still described correctly.
+    const [completedInterviews, passedExamAttempts] = tutorProfile
+      ? await Promise.all([
+          db.tutorInterview.count({ where: { tutorProfileId: tutorProfile.id, status: "COMPLETED" } }),
+          db.tutorExamAttempt.count({ where: { tutorProfileId: tutorProfile.id, passed: true } }),
+        ])
+      : [0, 0];
+    const experience = getTutorExperience(status, { interviewDone: completedInterviews > 0, examPassed: passedExamAttempts > 0 });
+    const stateKey = `experience.states.${experience.copyKey}` as const;
 
     // PROD-TUTOR-APPLICATION-NOTIFICATIONS1 — a read-only history view over
     // the same rows the notification outbox already creates, not a second

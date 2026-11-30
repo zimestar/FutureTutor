@@ -191,12 +191,13 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
       throw new MissingEducationDocumentError("At least one transcript, diploma or degree must be uploaded before submitting");
     }
 
-    // TUTOR-PIPELINE1 — a submitted application goes straight into review:
-    // the separate "start review" click added a delay and no information.
-    // SUBMITTED stays a valid state for applications submitted before this.
+    // TUTOR-AUTO1 — a submitted application goes straight into training: the
+    // documents no longer block the candidate, the admin checks them once, at
+    // final review, together with the interview. SUBMITTED / UNDER_REVIEW stay
+    // valid for applications that entered the older admin-driven order.
     const updated = await tx.tutorProfile.update({
       where: { id: tutorProfileId },
-      data: { applicationStatus: "UNDER_REVIEW" },
+      data: { applicationStatus: "TRAINING_REQUIRED" },
     });
     await writeAuditLog(
       { actorUserId, action: "tutor.application.submitted", entityType: "TutorProfile", entityId: tutorProfileId },
@@ -205,7 +206,7 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
     await writeAuditLog(
       {
         actorUserId,
-        action: "tutor.documentReview.started",
+        action: "tutor.trainingStage.entered",
         entityType: "TutorProfile",
         entityId: tutorProfileId,
         metadata: { automatic: true },
@@ -215,11 +216,11 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
     await emitTutorApplicationEvent(tx, {
       tutorProfileId,
       recipientUserId: updated.userId,
-      event: "APPLICATION_SUBMITTED",
-      dedupeKey: `tutorProfile:${tutorProfileId}:APPLICATION_SUBMITTED`,
+      event: "TRAINING_UNLOCKED",
+      dedupeKey: `tutorProfile:${tutorProfileId}:TRAINING_UNLOCKED`,
       applicationStatus: updated.applicationStatus,
-      inAppTitle: "Application submitted",
-      inAppBody: "We received your FutureTutor tutor application — it's now in our review queue.",
+      inAppTitle: "Application received — training unlocked",
+      inAppBody: "Your application is in. Your training modules are open: start whenever you are ready.",
     });
     const tutorName = await loadTutorDisplayName(tx, tutorProfileId);
     await emitAdminAlert(tx, {
@@ -228,7 +229,7 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
       tutorProfileId,
       detail: { tutorName, applicationStatus: updated.applicationStatus },
       inAppTitle: "New tutor application",
-      inAppBody: `${tutorName} submitted an application. Their documents are ready for review.`,
+      inAppBody: `${tutorName} submitted an application and started the training. Documents are checked at final review.`,
     });
     return updated;
   });
@@ -350,7 +351,7 @@ export async function completeTraining(tutorProfileId: string, actorUserId: stri
     if (!(await allRequiredTrainingComplete(tx, tutorProfileId))) {
       throw new TransitionGateError("Not all required training modules have been completed");
     }
-    const updated = await tx.tutorProfile.update({
+    await tx.tutorProfile.update({
       where: { id: tutorProfileId },
       data: { applicationStatus: "TRAINING_COMPLETED" },
     });
@@ -358,23 +359,23 @@ export async function completeTraining(tutorProfileId: string, actorUserId: stri
       { actorUserId, action: "tutor.training.completed", entityType: "TutorProfile", entityId: tutorProfileId },
       tx
     );
+    // TUTOR-AUTO1 — the exam opens on its own as soon as training is done.
+    const updated = await tx.tutorProfile.update({
+      where: { id: tutorProfileId },
+      data: { applicationStatus: "EXAM_REQUIRED" },
+    });
+    await writeAuditLog(
+      { actorUserId, action: "tutor.examStage.entered", entityType: "TutorProfile", entityId: tutorProfileId, metadata: { automatic: true } },
+      tx
+    );
     await emitTutorApplicationEvent(tx, {
       tutorProfileId,
       recipientUserId: updated.userId,
-      event: "TRAINING_COMPLETED",
-      dedupeKey: `tutorProfile:${tutorProfileId}:TRAINING_COMPLETED`,
+      event: "EXAM_UNLOCKED",
+      dedupeKey: `tutorProfile:${tutorProfileId}:EXAM_UNLOCKED`,
       applicationStatus: updated.applicationStatus,
-      inAppTitle: "Training completed",
-      inAppBody: "You've completed all required training modules.",
-    });
-    const tutorName = await loadTutorDisplayName(tx, tutorProfileId);
-    await emitAdminAlert(tx, {
-      event: "TUTOR_TRAINING_COMPLETED",
-      dedupeKey: `tutorProfile:${tutorProfileId}:TRAINING_COMPLETED`,
-      tutorProfileId,
-      detail: { tutorName, applicationStatus: updated.applicationStatus },
-      inAppTitle: "Training completed",
-      inAppBody: `${tutorName} completed the training. The exam can now be unlocked.`,
+      inAppTitle: "Training completed — exam unlocked",
+      inAppBody: "Well done: every module is complete. The final exam is now open.",
     });
     return updated;
   });
@@ -415,7 +416,7 @@ export async function completeExam(tutorProfileId: string, actorUserId: string) 
     if (!(await hasPassedExam(tx, tutorProfileId))) {
       throw new TransitionGateError("Tutor has not passed the required exam");
     }
-    const updated = await tx.tutorProfile.update({
+    await tx.tutorProfile.update({
       where: { id: tutorProfileId },
       data: { applicationStatus: "EXAM_COMPLETED" },
     });
@@ -423,24 +424,54 @@ export async function completeExam(tutorProfileId: string, actorUserId: string) 
       { actorUserId, action: "tutor.exam.stageCompleted", entityType: "TutorProfile", entityId: tutorProfileId },
       tx
     );
-    await emitTutorApplicationEvent(tx, {
-      tutorProfileId,
-      recipientUserId: updated.userId,
-      event: "EXAM_PASSED",
-      dedupeKey: `tutorProfile:${tutorProfileId}:EXAM_PASSED`,
-      applicationStatus: updated.applicationStatus,
-      inAppTitle: "Exam passed",
-      inAppBody: "Congratulations — you passed the platform exam.",
+    // TUTOR-AUTO1 — next stage without an admin click: the AI interview for
+    // the current order; final review for candidates of the older order who
+    // already had their (human) interview before training.
+    const interviewDone = (await tx.tutorInterview.count({ where: { tutorProfileId, status: "COMPLETED" } })) > 0;
+    const updated = await tx.tutorProfile.update({
+      where: { id: tutorProfileId },
+      data: { applicationStatus: interviewDone ? "FINAL_REVIEW" : "INTERVIEW_REQUIRED" },
     });
-    const tutorName = await loadTutorDisplayName(tx, tutorProfileId);
-    await emitAdminAlert(tx, {
-      event: "TUTOR_EXAM_PASSED",
-      dedupeKey: `tutorProfile:${tutorProfileId}:EXAM_PASSED`,
-      tutorProfileId,
-      detail: { tutorName, applicationStatus: updated.applicationStatus },
-      inAppTitle: "Exam passed",
-      inAppBody: `${tutorName} passed the platform exam. The application is ready for final review.`,
-    });
+    await writeAuditLog(
+      {
+        actorUserId,
+        action: interviewDone ? "tutor.sentToFinalReview" : "tutor.interviewStage.entered",
+        entityType: "TutorProfile",
+        entityId: tutorProfileId,
+        metadata: { automatic: true },
+      },
+      tx
+    );
+    await emitTutorApplicationEvent(tx, interviewDone
+      ? {
+          tutorProfileId,
+          recipientUserId: updated.userId,
+          event: "FINAL_REVIEW_STARTED",
+          dedupeKey: `tutorProfile:${tutorProfileId}:FINAL_REVIEW_STARTED`,
+          applicationStatus: updated.applicationStatus,
+          inAppTitle: "Exam passed — final review",
+          inAppBody: "Congratulations, you passed the exam. Your application is now in final review.",
+        }
+      : {
+          tutorProfileId,
+          recipientUserId: updated.userId,
+          event: "INTERVIEW_UNLOCKED",
+          dedupeKey: `tutorProfile:${tutorProfileId}:INTERVIEW_UNLOCKED`,
+          applicationStatus: updated.applicationStatus,
+          inAppTitle: "Exam passed — interview unlocked",
+          inAppBody: "Congratulations, you passed the exam. Your online interview is open: take it whenever you are ready.",
+        });
+    if (interviewDone) {
+      const tutorName = await loadTutorDisplayName(tx, tutorProfileId);
+      await emitAdminAlert(tx, {
+        event: "TUTOR_EXAM_PASSED",
+        dedupeKey: `tutorProfile:${tutorProfileId}:EXAM_PASSED`,
+        tutorProfileId,
+        detail: { tutorName, applicationStatus: updated.applicationStatus },
+        inAppTitle: "Ready for final review",
+        inAppBody: `${tutorName} passed the platform exam. The application is ready for final review.`,
+      });
+    }
     return updated;
   });
   await dispatchAfterCommit(tutorProfileId);
@@ -1009,4 +1040,131 @@ export async function recordTutorDocumentUploaded(tutorProfileId: string, docume
     return true;
   });
   if (emitted) await dispatchAdminAlertsAfterCommit();
+}
+
+// --- TUTOR-AUTO1: self-paced online (AI) interview -----------------------
+
+export class InterviewNotAvailableError extends TransitionGateError {}
+export class InterviewIncompleteError extends TransitionGateError {}
+
+/**
+ * Opens (or resumes) the candidate's online interview. Only available in the
+ * current order: interview stage reached by passing the exam.
+ */
+export async function startAiInterview(tutorProfileId: string, locale: string) {
+  return db.$transaction(async (tx) => {
+    await assertStatus(tx, tutorProfileId, "INTERVIEW_REQUIRED");
+    if (!(await hasPassedExam(tx, tutorProfileId))) {
+      throw new InterviewNotAvailableError("The online interview opens once the exam is passed");
+    }
+    const open = await tx.tutorInterview.findFirst({
+      where: { tutorProfileId, mode: "AI", status: "SCHEDULED" },
+      orderBy: { scheduledAt: "desc" },
+    });
+    if (open) return open;
+    const interview = await tx.tutorInterview.create({
+      data: { tutorProfileId, mode: "AI", status: "SCHEDULED", scheduledAt: new Date(), locale: locale === "fr" ? "fr" : "en" },
+    });
+    await writeAuditLog(
+      { actorUserId: null, action: "tutor.aiInterview.started", entityType: "TutorInterview", entityId: interview.id, metadata: { tutorProfileId } },
+      tx
+    );
+    return interview;
+  });
+}
+
+/**
+ * The candidate finished every question: the interview is closed and the
+ * application goes straight to final review. AI pre-scoring runs afterwards
+ * (see aiInterviewScoring.ts) and never blocks this step.
+ */
+export async function submitAiInterview(tutorProfileId: string, actorUserId: string, requiredQuestionKeys: string[]) {
+  const updated = await db.$transaction(async (tx) => {
+    await assertStatus(tx, tutorProfileId, "INTERVIEW_REQUIRED");
+    const interview = await tx.tutorInterview.findFirst({
+      where: { tutorProfileId, mode: "AI", status: "SCHEDULED" },
+      orderBy: { scheduledAt: "desc" },
+      include: { answers: { select: { questionKey: true } } },
+    });
+    if (!interview) throw new InterviewNotAvailableError("No online interview in progress");
+    const answered = new Set(interview.answers.map((a) => a.questionKey));
+    const missing = requiredQuestionKeys.filter((key) => !answered.has(key));
+    if (missing.length > 0) throw new InterviewIncompleteError(`Unanswered questions: ${missing.join(", ")}`);
+
+    await tx.tutorInterview.update({ where: { id: interview.id }, data: { status: "COMPLETED", completedAt: new Date() } });
+    await tx.tutorProfile.update({ where: { id: tutorProfileId }, data: { applicationStatus: "INTERVIEW_COMPLETED" } });
+    await writeAuditLog(
+      { actorUserId, action: "tutor.interview.completed", entityType: "TutorInterview", entityId: interview.id, metadata: { mode: "AI" } },
+      tx
+    );
+    const updated = await tx.tutorProfile.update({ where: { id: tutorProfileId }, data: { applicationStatus: "FINAL_REVIEW" } });
+    await writeAuditLog(
+      { actorUserId, action: "tutor.sentToFinalReview", entityType: "TutorProfile", entityId: tutorProfileId, metadata: { automatic: true } },
+      tx
+    );
+    await emitTutorApplicationEvent(tx, {
+      tutorProfileId,
+      recipientUserId: updated.userId,
+      event: "FINAL_REVIEW_STARTED",
+      dedupeKey: `tutorProfile:${tutorProfileId}:FINAL_REVIEW_STARTED`,
+      applicationStatus: updated.applicationStatus,
+      inAppTitle: "Interview complete — final review",
+      inAppBody: "Thank you! Your interview is recorded. The FutureTutor team now checks your documents and answers.",
+    });
+    const tutorName = await loadTutorDisplayName(tx, tutorProfileId);
+    await emitAdminAlert(tx, {
+      event: "TUTOR_INTERVIEW_SUBMITTED",
+      dedupeKey: `interview:${interview.id}:SUBMITTED`,
+      tutorProfileId,
+      detail: { tutorName, applicationStatus: updated.applicationStatus },
+      inAppTitle: "Interview ready to review",
+      inAppBody: `${tutorName} finished the online interview. Check the documents, listen to the answers and decide.`,
+    });
+    return { profile: updated, interviewId: interview.id };
+  });
+  await dispatchAfterCommit(tutorProfileId);
+  await dispatchAdminAlertsAfterCommit();
+  return updated;
+}
+
+/**
+ * Writes the AI pre-scores as the interview's rubric evaluations (one per
+ * criterion, 1–5), unless an admin has already scored that criterion.
+ * Never changes applicationStatus: the decision stays with an admin.
+ */
+export async function recordAiInterviewScores(
+  tutorInterviewId: string,
+  result: {
+    criteria: { criterion: TutorInterviewCriterion; score: number; notes: string }[];
+    answers: { answerId: string; score: number; notes: string }[];
+    recommendation: "PASS" | "REVIEW" | "FAIL";
+    summary: string;
+    model: string;
+  }
+) {
+  return db.$transaction(async (tx) => {
+    const existing = await tx.tutorInterviewEvaluation.findMany({ where: { tutorInterviewId }, select: { criterion: true } });
+    const scoredByAdmin = new Set(existing.map((e) => e.criterion));
+    for (const item of result.criteria) {
+      if (scoredByAdmin.has(item.criterion)) continue;
+      await tx.tutorInterviewEvaluation.create({
+        data: { tutorInterviewId, criterion: item.criterion, score: Math.min(5, Math.max(1, Math.round(item.score))), notes: `[AI] ${item.notes}`.slice(0, 2000) },
+      });
+    }
+    for (const answer of result.answers) {
+      await tx.tutorInterviewAnswer.update({
+        where: { id: answer.answerId },
+        data: { aiScore: Math.min(5, Math.max(1, Math.round(answer.score))), aiNotes: answer.notes.slice(0, 2000) },
+      });
+    }
+    const interview = await tx.tutorInterview.update({
+      where: { id: tutorInterviewId },
+      data: { aiRecommendation: result.recommendation, aiSummary: result.summary.slice(0, 4000), aiScoredAt: new Date(), aiModel: result.model, aiError: null },
+    });
+    await writeAuditLog(
+      { actorUserId: null, action: "tutor.aiInterview.scored", entityType: "TutorInterview", entityId: tutorInterviewId, metadata: { recommendation: result.recommendation, model: result.model } },
+      tx
+    );
+    return interview;
+  });
 }

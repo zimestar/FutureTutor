@@ -34,11 +34,11 @@ describe("buildTutorApplicationEmailContent", () => {
     expect(content.subject).not.toBe(enMessages.tutorApplicationEmail.events.APPLICATION_SUBMITTED.subject);
   });
 
-  it("every one of the 18 events produces distinct, real EN copy with no unresolved key in the output", async () => {
+  it("every one of the 19 events produces distinct, real EN copy with no unresolved key in the output", async () => {
     const events = Object.keys(enMessages.tutorApplicationEmail.events) as Array<
       keyof typeof enMessages.tutorApplicationEmail.events
     >;
-    expect(events).toHaveLength(18);
+    expect(events).toHaveLength(19);
     for (const event of events) {
       const content = await buildTutorApplicationEmailContent(
         baseContext({

@@ -36,6 +36,7 @@ export async function loadTutorPipeline(now: Date = new Date()): Promise<Pipelin
         },
         select: { status: true, uploadedAt: true },
       },
+      examAttempts: { where: { passed: true }, take: 1, select: { id: true } },
       interviews: {
         where: { status: "SCHEDULED", scheduledAt: { not: null } },
         orderBy: { scheduledAt: "desc" },
@@ -54,6 +55,7 @@ export async function loadTutorPipeline(now: Date = new Date()): Promise<Pipelin
         oldestPendingDocumentAt: pending.length > 0 ? new Date(Math.min(...pending)) : null,
         hasApprovedEducationDocument: tutor.documents.some((doc) => doc.status === "APPROVED"),
         scheduledInterviewAt: tutor.interviews[0]?.scheduledAt ?? null,
+        passedExam: tutor.examAttempts.length > 0,
       },
       now
     );

@@ -20,6 +20,8 @@ export type PipelineNextAction =
   | "scheduleInterview"
   | "attendInterview"
   | "recordInterview"
+  | "takeInterview"
+  | "reviewInterview"
   | "requireTraining"
   | "completeTraining"
   | "requireExam"
@@ -37,6 +39,8 @@ export interface PipelineFacts {
   hasApprovedEducationDocument: boolean;
   /** Most recent interview still in SCHEDULED state, if any. */
   scheduledInterviewAt: Date | null;
+  /** TUTOR-AUTO1 — exam already passed: the interview is the candidate's online (AI) interview. */
+  passedExam?: boolean;
 }
 
 export interface PipelineItem {
@@ -67,6 +71,8 @@ export function classifyPipelineItem(facts: PipelineFacts, now: Date): PipelineI
       if (facts.hasApprovedEducationDocument) return admin("requireInterview");
       return candidate("uploadDocuments");
     case "INTERVIEW_REQUIRED":
+      // TUTOR-AUTO1 — current order: the candidate takes the online interview.
+      if (facts.passedExam) return candidate("takeInterview");
       if (!facts.scheduledInterviewAt) return admin("scheduleInterview");
       if (facts.scheduledInterviewAt.getTime() > now.getTime()) {
         return { owner: "none", nextAction: "attendInterview", waitingSince: since };
@@ -83,6 +89,8 @@ export function classifyPipelineItem(facts: PipelineFacts, now: Date): PipelineI
     case "EXAM_COMPLETED":
       return admin("sendToFinalReview");
     case "FINAL_REVIEW":
+      // Documents are checked here now (they no longer block the candidate earlier).
+      if (facts.oldestPendingDocumentAt) return admin("reviewDocuments", facts.oldestPendingDocumentAt);
       return admin("finalDecision");
     default:
       return { owner: "none", nextAction: "none", waitingSince: since };

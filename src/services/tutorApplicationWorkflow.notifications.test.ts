@@ -34,6 +34,7 @@ const mocks = vi.hoisted(() => ({
   tutorInterviewFindFirstOrThrow: vi.fn(),
   tutorInterviewCreate: vi.fn(),
   tutorInterviewUpdate: vi.fn(),
+  tutorInterviewCount: vi.fn(),
   tutorTrainingProgressFindMany: vi.fn(),
   trainingModuleFindMany: vi.fn(),
   tutorExamAttemptFindFirst: vi.fn(),
@@ -78,6 +79,7 @@ function fakeTx() {
       findFirstOrThrow: mocks.tutorInterviewFindFirstOrThrow,
       create: mocks.tutorInterviewCreate,
       update: mocks.tutorInterviewUpdate,
+      count: mocks.tutorInterviewCount,
     },
     tutorTrainingProgress: { findMany: mocks.tutorTrainingProgressFindMany },
     trainingModule: { findMany: mocks.trainingModuleFindMany },
@@ -130,7 +132,7 @@ beforeEach(() => {
 });
 
 describe("item 1/2 — meaningful Admin/Super Admin transitions create notifications (actor role is not distinguished by this service — enforced upstream by requireAdminPermission; identical wiring either way)", () => {
-  it("submitApplication fires APPLICATION_SUBMITTED, goes straight to UNDER_REVIEW and alerts the admin team", async () => {
+  it("TUTOR-AUTO1: submitApplication opens the training right away (TRAINING_UNLOCKED) and alerts the admin team", async () => {
     mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({
       ...TUTOR,
       ...TUTOR_USER,
@@ -142,20 +144,20 @@ describe("item 1/2 — meaningful Admin/Super Admin transitions create notificat
     mocks.tutorSubjectCount.mockResolvedValue(1);
     mocks.tutorLevelCount.mockResolvedValue(1);
     mocks.tutorDocumentCount.mockResolvedValue(1);
-    mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "UNDER_REVIEW" });
+    mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "TRAINING_REQUIRED" });
 
     await submitApplication("tutor-1", "student-actor");
 
-    expect(mocks.tutorProfileUpdate).toHaveBeenCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "UNDER_REVIEW" } });
+    expect(mocks.tutorProfileUpdate).toHaveBeenCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "TRAINING_REQUIRED" } });
     expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledTimes(1);
     expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({
         tutorProfileId: "tutor-1",
         recipientUserId: "user-1",
-        event: "APPLICATION_SUBMITTED",
-        dedupeKey: "tutorProfile:tutor-1:APPLICATION_SUBMITTED",
-        applicationStatus: "UNDER_REVIEW",
+        event: "TRAINING_UNLOCKED",
+        dedupeKey: "tutorProfile:tutor-1:TRAINING_UNLOCKED",
+        applicationStatus: "TRAINING_REQUIRED",
       })
     );
     expect(mocks.emitAdminAlert).toHaveBeenCalledWith(
@@ -164,7 +166,7 @@ describe("item 1/2 — meaningful Admin/Super Admin transitions create notificat
         event: "TUTOR_APPLICATION_SUBMITTED",
         dedupeKey: "tutorProfile:tutor-1:APPLICATION_SUBMITTED",
         tutorProfileId: "tutor-1",
-        detail: { tutorName: "Ada Tutor", applicationStatus: "UNDER_REVIEW" },
+        detail: { tutorName: "Ada Tutor", applicationStatus: "TRAINING_REQUIRED" },
       })
     );
     expect(mocks.dispatchTutorApplicationNotifications).toHaveBeenCalledWith("tutor-1");
@@ -359,19 +361,18 @@ it("item 10 — requireTraining fires TRAINING_UNLOCKED", async () => {
   expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "TRAINING_UNLOCKED" }));
 });
 
-it("item 11 — completeTraining fires TRAINING_COMPLETED", async () => {
+it("item 11 / TUTOR-AUTO1 — completeTraining opens the exam on its own (EXAM_UNLOCKED), no admin click", async () => {
   mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({ ...TUTOR, ...TUTOR_USER, applicationStatus: "TRAINING_REQUIRED" });
   mocks.trainingModuleFindMany.mockResolvedValue([{ id: "mod-1" }]);
   mocks.tutorTrainingProgressFindMany.mockResolvedValue([{ id: "progress-1" }]);
-  mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "TRAINING_COMPLETED" });
+  mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "EXAM_REQUIRED" });
 
   await completeTraining("tutor-1", "user-1");
 
-  expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "TRAINING_COMPLETED" }));
-  expect(mocks.emitAdminAlert).toHaveBeenCalledWith(
-    expect.anything(),
-    expect.objectContaining({ event: "TUTOR_TRAINING_COMPLETED", dedupeKey: "tutorProfile:tutor-1:TRAINING_COMPLETED" })
-  );
+  expect(mocks.tutorProfileUpdate).toHaveBeenCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "TRAINING_COMPLETED" } });
+  expect(mocks.tutorProfileUpdate).toHaveBeenLastCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "EXAM_REQUIRED" } });
+  expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "EXAM_UNLOCKED" }));
+  expect(mocks.emitAdminAlert).not.toHaveBeenCalled();
 });
 
 it("item 12 — requireExam fires EXAM_UNLOCKED", async () => {
@@ -383,14 +384,29 @@ it("item 12 — requireExam fires EXAM_UNLOCKED", async () => {
   expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "EXAM_UNLOCKED" }));
 });
 
-it("item 13 — completeExam fires EXAM_PASSED", async () => {
+it("item 13 / TUTOR-AUTO1 — passing the exam opens the online interview (INTERVIEW_UNLOCKED)", async () => {
   mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({ ...TUTOR, ...TUTOR_USER, applicationStatus: "EXAM_REQUIRED" });
   mocks.tutorExamAttemptFindFirst.mockResolvedValue({ passed: true, attemptNumber: 1 });
-  mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "EXAM_COMPLETED" });
+  mocks.tutorInterviewCount.mockResolvedValue(0);
+  mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "INTERVIEW_REQUIRED" });
 
   await completeExam("tutor-1", "user-1");
 
-  expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "EXAM_PASSED" }));
+  expect(mocks.tutorProfileUpdate).toHaveBeenLastCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "INTERVIEW_REQUIRED" } });
+  expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "INTERVIEW_UNLOCKED" }));
+  expect(mocks.emitAdminAlert).not.toHaveBeenCalled();
+});
+
+it("TUTOR-AUTO1 — older order (human interview already done): passing the exam goes straight to final review", async () => {
+  mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({ ...TUTOR, ...TUTOR_USER, applicationStatus: "EXAM_REQUIRED" });
+  mocks.tutorExamAttemptFindFirst.mockResolvedValue({ passed: true, attemptNumber: 1 });
+  mocks.tutorInterviewCount.mockResolvedValue(1);
+  mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "FINAL_REVIEW" });
+
+  await completeExam("tutor-1", "user-1");
+
+  expect(mocks.tutorProfileUpdate).toHaveBeenLastCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "FINAL_REVIEW" } });
+  expect(mocks.emitTutorApplicationEvent).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ event: "FINAL_REVIEW_STARTED" }));
   expect(mocks.emitAdminAlert).toHaveBeenCalledWith(
     expect.anything(),
     expect.objectContaining({ event: "TUTOR_EXAM_PASSED", dedupeKey: "tutorProfile:tutor-1:EXAM_PASSED" })

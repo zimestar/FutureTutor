@@ -5,7 +5,7 @@ import {
   BookOpenCheck, CalendarDays, ClipboardCheck, CreditCard, FileText, FileSearch,
   GraduationCap, Heart, LayoutDashboard, Mail, MessageCircle, MessageSquareWarning,
   Search, ShieldAlert, ShieldCheck, SlidersHorizontal, Sparkles, UserCog, UserRound,
-  UsersRound, Video, WalletCards, Receipt, ScrollText, Baby, Bot, Ellipsis, Megaphone,
+  UsersRound, Video, WalletCards, Receipt, ScrollText, Baby, Bot, Ellipsis, Megaphone, Mic,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -55,6 +55,7 @@ const navIcons: Record<string, typeof LayoutDashboard> = {
   "/tutor/documents": FileText,
   "/tutor/training": GraduationCap,
   "/tutor/exam": ClipboardCheck,
+  "/tutor/interview": Mic,
   "/tutor/availability": CalendarDays,
   "/tutor/quick-match": Sparkles,
   "/tutor/bookings": BookOpenCheck,
@@ -157,6 +158,10 @@ const TAB_PRIORITY: { href: string; key: string }[] = [
   { href: "/tutor/bookings", key: "sessions" },
   { href: "/admin/tutors", key: "tutors" },
   { href: "/dashboard/bookings", key: "sessions" },
+  // Applicants (TUTOR-AUTO1): the three steps they do themselves come first.
+  { href: "/tutor/training", key: "training" },
+  { href: "/tutor/exam", key: "exam" },
+  { href: "/tutor/interview", key: "interview" },
   { href: "/tutor/availability", key: "availability" },
   { href: "/admin/bookings", key: "sessions" },
   { href: "/messages", key: "messages" },

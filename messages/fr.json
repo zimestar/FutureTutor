@@ -1455,6 +1455,11 @@
         "subject": "Votre compte tuteur FutureTutor est réactivé",
         "heading": "Compte réactivé",
         "intro": "Votre compte tuteur a été réactivé et est de nouveau actif."
+      },
+      "INTERVIEW_UNLOCKED": {
+        "subject": "Votre entrevue en ligne est ouverte — FutureTutor",
+        "heading": "Entrevue débloquée",
+        "intro": "Bravo, vous avez réussi l'examen. Votre entrevue en ligne est ouverte : faites-la quand vous voulez, dans un endroit calme."
       }
     }
   },
@@ -1485,7 +1490,7 @@
   },
   "dashboard": {
     "tabBarLabel": "Navigation principale",
-    "tabs": {"home": "Accueil", "tutors": "Tuteurs", "sessions": "Séances", "availability": "Horaire", "messages": "Messages", "profile": "Profil", "training": "Formation", "marketing": "Marketing", "payments": "Paiements", "more": "Plus"},
+    "tabs": {"exam": "Examen", "interview": "Entrevue", "home": "Accueil", "tutors": "Tuteurs", "sessions": "Séances", "availability": "Horaire", "messages": "Messages", "profile": "Profil", "training": "Formation", "marketing": "Marketing", "payments": "Paiements", "more": "Plus"},
     "logOut": "Déconnexion",
     "openNavigation": "Ouvrir la navigation du tableau de bord",
     "closeNavigation": "Fermer la navigation du tableau de bord",
@@ -1520,7 +1525,7 @@
       "admins": "Administrateurs",
       "documents": "Documents",
       "training": "Formation",
-      "exam": "Examen",
+      "exam": "Examen", "interview": "Entrevue",
       "referrals": "Parrainages",
       "marketing": "Marketing",
       "promotions": "Promotions",
@@ -1697,20 +1702,20 @@
         },
         "journeySteps": {
           "profile": "Présentez votre expérience, votre approche et les matières enseignées.",
-          "documents": "Fournissez des preuves privées à l'appui de vos qualifications.",
-          "interview": "Rencontrez FutureTutor dans le cadre du processus d'évaluation.",
-          "training": "Terminez les modules de formation actifs de la plateforme.",
-          "exam": "Passez l'examen de la plateforme lorsque cette étape est ouverte.",
-          "approved": "Terminez l'évaluation et accédez à votre espace de tutorat."
+          "documents": "Téléversez vos preuves de formation ; elles sont vérifiées à l'étape finale.",
+          "interview": "Répondez à voix haute aux questions de l'entrevue en ligne.",
+          "training": "Suivez les modules interactifs et réussissez leurs quiz.",
+          "exam": "Réussissez l'examen final (80 %).",
+          "approved": "FutureTutor valide votre candidature et votre profil devient visible."
         },
         "states": {
           "DRAFT": {
             "title": "Candidature en préparation",
-            "description": "Créez un profil de tuteur clair avant de soumettre votre candidature.",
+            "description": "Complétez votre profil et téléversez vos documents : la formation s'ouvre dès que vous soumettez.",
             "actionTitle": "Complétez votre profil de tuteur",
-            "actionDescription": "Ajoutez votre présentation professionnelle, vos renseignements d'enseignement et vos qualifications, puis soumettez votre candidature lorsque vous serez prêt.",
+            "actionDescription": "Ajoutez votre présentation, vos matières et niveaux, puis au moins un relevé de notes, diplôme ou grade. Soumettez ensuite votre candidature.",
             "actionCta": "Compléter le profil",
-            "whatNext": "Après la soumission, FutureTutor examinera votre profil et les renseignements à l'appui."
+            "whatNext": "Dès la soumission, la formation interactive s'ouvre automatiquement. Vos documents seront vérifiés à l'étape finale."
           },
           "SUBMITTED": {
             "title": "Candidature soumise",
@@ -1727,26 +1732,27 @@
             "whatNext": "L'équipe déterminera si votre candidature est prête pour l'étape de l'entrevue."
           },
           "INTERVIEW_REQUIRED": {
-            "title": "L'entrevue est la prochaine étape",
-            "description": "Votre candidature est maintenant rendue à l'étape de l'entrevue.",
-            "actionTitle": "FutureTutor communiquera avec vous",
-            "actionDescription": "Votre compte ne contient aucune action de planification. FutureTutor vous transmettra directement les détails.",
-            "whatNext": "Surveillez les communications de FutureTutor au sujet de votre entrevue. Aucune date ni heure n'est affichée ici."
+            "title": "À vous : l'entrevue en ligne",
+            "description": "Vous avez réussi l'examen. Votre entrevue en ligne est ouverte, à faire quand vous voulez.",
+            "actionTitle": "Passez votre entrevue",
+            "actionDescription": "Environ 15 minutes : testez votre micro, puis répondez à voix haute aux questions posées. Choisissez un endroit calme.",
+            "whatNext": "Après l'entrevue, l'équipe FutureTutor vérifie vos documents et vos réponses, puis rend sa décision.",
+            "actionCta": "Commencer l'entrevue"
           },
           "INTERVIEW_COMPLETED": {
             "title": "Entrevue terminée",
-            "description": "Votre entrevue est terminée et FutureTutor prépare la prochaine étape.",
-            "actionTitle": "Aucune action n'est requise pour le moment",
-            "actionDescription": "FutureTutor mettra votre candidature à jour lorsque la prochaine étape sera disponible.",
-            "whatNext": "Si votre candidature progresse, la formation requise deviendra votre prochaine action."
+            "description": "Merci ! Vos réponses ont bien été enregistrées.",
+            "actionTitle": "La prochaine étape appartient à FutureTutor",
+            "actionDescription": "Aucune action n'est requise de votre part pour le moment.",
+            "whatNext": "L'équipe FutureTutor vérifie vos documents et vos réponses, puis rend sa décision."
           },
           "TRAINING_REQUIRED": {
-            "title": "Formation requise",
-            "description": "Vos modules de formation actifs sont prêts.",
+            "title": "À vous : la formation",
+            "description": "Vos modules de formation sont ouverts. Suivez-les dans l'ordre, à votre rythme.",
             "actionTitle": "Poursuivez votre formation",
-            "actionDescription": "Consultez et confirmez chaque module actif afin de progresser.",
+            "actionDescription": "Chaque module se termine par un court quiz. Le module suivant se débloque dès que vous le réussissez.",
             "actionCta": "Ouvrir la formation",
-            "whatNext": "Lorsque la formation sera terminée, FutureTutor fera progresser votre candidature vers l'examen."
+            "whatNext": "Quand tous les modules sont terminés, l'examen final s'ouvre automatiquement."
           },
           "TRAINING_COMPLETED": {
             "title": "Formation terminée",
@@ -1756,12 +1762,12 @@
             "whatNext": "L'examen de la plateforme devrait suivre, mais commencez-le seulement lorsque votre état indiquera Examen requis."
           },
           "EXAM_REQUIRED": {
-            "title": "Examen de la plateforme requis",
-            "description": "L'étape de l'examen est ouverte pour votre candidature.",
-            "actionTitle": "Passez l'examen de la plateforme",
-            "actionDescription": "Répondez à toutes les questions et soumettez votre tentative lorsque vous êtes prêt.",
+            "title": "À vous : l'examen final",
+            "description": "La formation est terminée. L'examen final est ouvert.",
+            "actionTitle": "Passez l'examen final",
+            "actionDescription": "Note de passage : 80 %. En cas d'échec, vous pouvez revoir les modules et recommencer tout de suite.",
             "actionCta": "Ouvrir l'examen",
-            "whatNext": "Après la réussite de l'examen, votre candidature pourra passer à l'évaluation finale."
+            "whatNext": "Dès que vous réussissez l'examen, votre entrevue en ligne s'ouvre automatiquement."
           },
           "EXAM_COMPLETED": {
             "title": "Examen terminé",
@@ -1772,10 +1778,10 @@
           },
           "FINAL_REVIEW": {
             "title": "Candidature en évaluation finale",
-            "description": "FutureTutor effectue la dernière évaluation de votre candidature.",
+            "description": "Toutes vos étapes sont terminées. FutureTutor fait la vérification finale.",
             "actionTitle": "La prochaine étape appartient à FutureTutor",
-            "actionDescription": "Aucune action supplémentaire n'est requise de votre part.",
-            "whatNext": "FutureTutor consignera la décision finale lorsque l'évaluation sera terminée."
+            "actionDescription": "Aucune action n'est requise de votre part. Nous vérifions vos documents et votre entrevue.",
+            "whatNext": "Vous recevrez un courriel dès que la décision est prise. Ensuite : vos disponibilités et votre compte de versement, et votre profil devient visible."
           },
           "REJECTED": {
             "title": "Candidature non approuvée",
@@ -1790,6 +1796,13 @@
             "actionTitle": "La réactivation est gérée par FutureTutor",
             "actionDescription": "Votre compte ne comporte aucune action de réactivation libre-service.",
             "whatNext": "Seul un administrateur FutureTutor peut réactiver un compte de tuteur suspendu."
+          },
+          "INTERVIEW_SCHEDULING": {
+            "title": "L'entrevue est la prochaine étape",
+            "description": "Votre candidature est maintenant rendue à l'étape de l'entrevue.",
+            "actionTitle": "FutureTutor communiquera avec vous",
+            "actionDescription": "Votre compte ne contient aucune action de planification. FutureTutor vous transmettra directement les détails.",
+            "whatNext": "Surveillez les communications de FutureTutor au sujet de votre entrevue. Aucune date ni heure n'est affichée ici."
           }
         }
       },
@@ -4632,7 +4645,7 @@
       "requireInterview": "Passer à l'entretien",
       "scheduleInterview": "Planifier l'entretien",
       "attendInterview": "Entretien planifié",
-      "recordInterview": "Saisir le résultat de l'entretien",
+      "recordInterview": "Saisir le résultat de l'entretien", "takeInterview": "Le candidat passe l'entrevue en ligne", "reviewInterview": "Écouter l'entrevue",
       "requireTraining": "Débloquer la formation",
       "completeTraining": "Le candidat suit la formation",
       "requireExam": "Débloquer l'examen",
@@ -4674,6 +4687,12 @@
         "subject": "{tutorName} a terminé la formation",
         "heading": "Formation terminée",
         "intro": "{tutorName} a terminé tous les modules de formation obligatoires. Vous pouvez maintenant débloquer l'examen.",
+        "cta": "Ouvrir la candidature"
+      },
+      "TUTOR_INTERVIEW_SUBMITTED": {
+        "subject": "{tutorName} a terminé l'entrevue en ligne",
+        "heading": "Entrevue prête à écouter",
+        "intro": "{tutorName} a terminé toutes les étapes (formation, examen, entrevue en ligne). Vérifiez les documents, écoutez les réponses et rendez la décision finale.",
         "cta": "Ouvrir la candidature"
       },
       "TUTOR_EXAM_PASSED": {
@@ -5543,5 +5562,88 @@
       "disclaimer": "Réponses générées par une IA à partir de la bibliothèque FutureTutor : vérifiez-les avant de les utiliser en séance. Ne partagez pas d'informations personnelles sur vos élèves. Ni la conversation ni les photos ne sont enregistrées."
     }
   },
-  "publicTabs": {"label": "Navigation principale", "home": "Accueil", "tutors": "Tuteurs", "library": "Bibliothèque", "signIn": "Connexion", "mySpace": "Mon espace"}
+  "publicTabs": {"label": "Navigation principale", "home": "Accueil", "tutors": "Tuteurs", "library": "Bibliothèque", "signIn": "Connexion", "mySpace": "Mon espace"},
+  "tutorInterview": {
+    "title": "Entrevue en ligne",
+    "description": "Répondez à voix haute à quelques questions, à votre rythme. Environ 15 minutes.",
+    "intro": {
+      "title": "Avant de commencer",
+      "description": "Vous allez entendre {count} questions. Pour chacune, vous avez un court temps de préparation, puis vous répondez à voix haute. Vous pouvez réécouter votre réponse avant de la valider.",
+      "tips": {
+        "duration": "Jusqu'à {duration} par réponse ; visez une réponse claire et concrète.",
+        "quiet": "Installez-vous dans un endroit calme, idéalement avec des écouteurs.",
+        "retake": "Vous pouvez recommencer chaque réponse {retakes} fois.",
+        "aloud": "Les questions sont lues à voix haute et affichées à l'écran."
+      },
+      "consent": "J'accepte que mes réponses soient enregistrées, transcrites et pré-analysées par un outil d'intelligence artificielle, puis écoutées par l'équipe FutureTutor, dans le seul but d'évaluer ma candidature.",
+      "start": "Commencer : tester mon micro"
+    },
+    "micTest": {
+      "title": "Testez votre micro",
+      "description": "Parlez normalement : les barres doivent bouger. Enregistrez ensuite un court essai et réécoutez-le.",
+      "hearing": "On vous entend bien.",
+      "speak": "Dites quelques mots…",
+      "record": "Enregistrer un essai (4 s)",
+      "recording": "Enregistrement…",
+      "continue": "Mon micro marche : commencer"
+    },
+    "question": {
+      "progress": "Question {current} sur {total}",
+      "listening": "Écoutez la question…",
+      "skipToAnswer": "Passer et répondre maintenant",
+      "prep": "secondes pour préparer votre réponse",
+      "answerNow": "Répondre maintenant",
+      "recording": "Enregistrement en cours",
+      "stop": "Terminer ma réponse",
+      "listenBack": "Réécoutez votre réponse",
+      "retake": "Recommencer ({left} restant)",
+      "validate": "Valider et continuer",
+      "saving": "Enregistrement…"
+    },
+    "done": {
+      "title": "Toutes les questions sont répondues",
+      "description": "Envoyez votre entrevue. L'équipe FutureTutor vérifiera ensuite vos documents et vos réponses, puis rendra sa décision.",
+      "submit": "Envoyer mon entrevue",
+      "submitting": "Envoi…"
+    },
+    "submitted": {
+      "title": "Merci, votre entrevue est envoyée",
+      "description": "Votre candidature est maintenant en évaluation finale. Vous recevrez un courriel dès que la décision sera prise.",
+      "cta": "Retour au tableau de bord"
+    },
+    "closed": {
+      "lockedTitle": "L'entrevue n'est pas encore ouverte",
+      "lockedText": "Elle s'ouvre automatiquement dès que vous réussissez l'examen final.",
+      "finishedTitle": "Votre entrevue est déjà envoyée",
+      "finishedText": "Merci ! L'équipe FutureTutor l'examine avec vos documents.",
+      "cta": "Voir mon parcours"
+    },
+    "errors": {
+      "start": "L'entrevue n'a pas pu démarrer. Rechargez la page et réessayez.",
+      "micDenied": "Nous n'avons pas accès à votre micro. Autorisez le micro dans votre navigateur, puis rechargez la page.",
+      "tooShort": "Votre réponse est trop courte (moins de {seconds} secondes). Recommencez-la.",
+      "upload": "Votre réponse n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez.",
+      "incomplete": "Il manque des réponses. Rechargez la page pour les compléter.",
+      "submit": "L'envoi a échoué. Réessayez dans un instant."
+    },
+    "admin": {
+      "title": "Entrevue en ligne",
+      "recommendation": "Recommandation de l'IA",
+      "recommendations": {
+        "PASS": "Réussie",
+        "REVIEW": "À examiner",
+        "FAIL": "Non réussie"
+      },
+      "pending": "Analyse par l'IA en cours ou non disponible.",
+      "error": "L'analyse automatique a échoué : {reason}",
+      "rescore": "Relancer la transcription et l'analyse",
+      "aiNote": "Pré-évaluation automatique : écoutez les réponses et ajustez les notes au besoin avant de décider.",
+      "answer": "Réponse {n}",
+      "duration": "{seconds} s",
+      "transcript": "Transcription",
+      "noTranscript": "Pas encore de transcription.",
+      "lookFor": "Ce qu'une bonne réponse contient",
+      "score": "Note IA : {score}/5"
+    }
+  }
 }

@@ -1455,6 +1455,11 @@
         "subject": "Your FutureTutor tutor account is reactivated",
         "heading": "Account reactivated",
         "intro": "Your tutor account has been reactivated and is active again."
+      },
+      "INTERVIEW_UNLOCKED": {
+        "subject": "Your online interview is open — FutureTutor",
+        "heading": "Interview unlocked",
+        "intro": "Congratulations, you passed the exam. Your online interview is open: take it whenever you like, somewhere quiet."
       }
     }
   },
@@ -1485,7 +1490,7 @@
   },
   "dashboard": {
     "tabBarLabel": "Main navigation",
-    "tabs": {"home": "Home", "tutors": "Tutors", "sessions": "Sessions", "availability": "Schedule", "messages": "Messages", "profile": "Profile", "training": "Training", "marketing": "Marketing", "payments": "Payments", "more": "More"},
+    "tabs": {"exam": "Exam", "interview": "Interview", "home": "Home", "tutors": "Tutors", "sessions": "Sessions", "availability": "Schedule", "messages": "Messages", "profile": "Profile", "training": "Training", "marketing": "Marketing", "payments": "Payments", "more": "More"},
     "logOut": "Log Out",
     "openNavigation": "Open dashboard navigation",
     "closeNavigation": "Close dashboard navigation",
@@ -1520,7 +1525,7 @@
       "admins": "Administrators",
       "documents": "Documents",
       "training": "Training",
-      "exam": "Exam",
+      "exam": "Exam", "interview": "Interview",
       "referrals": "Referrals",
       "marketing": "Marketing",
       "promotions": "Promotions",
@@ -1696,21 +1701,21 @@
           "needsAction": "Action needed"
         },
         "journeySteps": {
-          "profile": "Introduce your experience, teaching approach and subjects.",
-          "documents": "Provide private evidence that supports your qualifications.",
-          "interview": "Meet with FutureTutor as part of the review process.",
-          "training": "Complete the active platform training modules.",
-          "exam": "Complete the platform exam when this stage opens.",
-          "approved": "Finish the review and unlock your tutoring workspace."
+          "profile": "Present your experience, your approach and the subjects you teach.",
+          "documents": "Upload proof of your education; it is checked at the final step.",
+          "interview": "Answer the online interview questions out loud.",
+          "training": "Take the interactive modules and pass their quizzes.",
+          "exam": "Pass the final exam (80%).",
+          "approved": "FutureTutor approves your application and your profile goes live."
         },
         "states": {
           "DRAFT": {
             "title": "Application in progress",
-            "description": "Build a clear tutor profile before sending your application for review.",
+            "description": "Complete your profile and upload your documents: the training opens as soon as you submit.",
             "actionTitle": "Complete your tutor profile",
-            "actionDescription": "Add your professional introduction, teaching details and qualifications, then submit when you are ready.",
+            "actionDescription": "Add your introduction, subjects and levels, then at least one transcript, diploma or degree. Then submit your application.",
             "actionCta": "Complete profile",
-            "whatNext": "After you submit, FutureTutor will review your profile and supporting information."
+            "whatNext": "As soon as you submit, the interactive training opens automatically. Your documents are checked at the final step."
           },
           "SUBMITTED": {
             "title": "Application submitted",
@@ -1727,26 +1732,27 @@
             "whatNext": "The review team will determine whether your application is ready for the interview stage."
           },
           "INTERVIEW_REQUIRED": {
-            "title": "Interview is the next step",
-            "description": "Your application has progressed to the interview stage.",
-            "actionTitle": "FutureTutor will contact you",
-            "actionDescription": "There is no interview scheduling action in your account. FutureTutor will provide the details directly.",
-            "whatNext": "Watch for communication from FutureTutor about your interview. No date or time is currently shown here."
+            "title": "Your turn: the online interview",
+            "description": "You passed the exam. Your online interview is open, whenever you like.",
+            "actionTitle": "Take your interview",
+            "actionDescription": "About 15 minutes: test your microphone, then answer the questions out loud. Pick a quiet place.",
+            "whatNext": "After the interview, the FutureTutor team checks your documents and answers, then makes its decision.",
+            "actionCta": "Start the interview"
           },
           "INTERVIEW_COMPLETED": {
-            "title": "Interview completed",
-            "description": "Your interview is complete and FutureTutor is preparing the next stage.",
-            "actionTitle": "No action is required right now",
-            "actionDescription": "FutureTutor will update your application when the next stage is available.",
-            "whatNext": "If your application proceeds, required training will become your next action."
+            "title": "Interview complete",
+            "description": "Thank you! Your answers have been recorded.",
+            "actionTitle": "The next step is FutureTutor's",
+            "actionDescription": "Nothing is needed from you for now.",
+            "whatNext": "The FutureTutor team checks your documents and answers, then makes its decision."
           },
           "TRAINING_REQUIRED": {
-            "title": "Training required",
-            "description": "Your active training modules are ready to complete.",
+            "title": "Your turn: the training",
+            "description": "Your training modules are open. Take them in order, at your own pace.",
             "actionTitle": "Continue your training",
-            "actionDescription": "Review and acknowledge every active module to move forward.",
+            "actionDescription": "Each module ends with a short quiz. The next module unlocks as soon as you pass it.",
             "actionCta": "Open training",
-            "whatNext": "Once training is complete, FutureTutor will move your application toward the exam stage."
+            "whatNext": "When every module is complete, the final exam opens automatically."
           },
           "TRAINING_COMPLETED": {
             "title": "Training completed",
@@ -1756,12 +1762,12 @@
             "whatNext": "The platform exam is expected next, but it should only be started once your status changes to Exam required."
           },
           "EXAM_REQUIRED": {
-            "title": "Platform exam required",
-            "description": "The exam stage is open for your application.",
-            "actionTitle": "Take the platform exam",
-            "actionDescription": "Answer every question and submit your attempt when you are ready.",
+            "title": "Your turn: the final exam",
+            "description": "Training is complete. The final exam is open.",
+            "actionTitle": "Take the final exam",
+            "actionDescription": "Pass mark: 80%. If you don't pass, you can review the modules and try again right away.",
             "actionCta": "Open exam",
-            "whatNext": "After a successful exam result, your application can proceed to final review."
+            "whatNext": "As soon as you pass the exam, your online interview opens automatically."
           },
           "EXAM_COMPLETED": {
             "title": "Exam completed",
@@ -1772,10 +1778,10 @@
           },
           "FINAL_REVIEW": {
             "title": "Application in final review",
-            "description": "FutureTutor is completing the last review of your application.",
-            "actionTitle": "FutureTutor has the next step",
-            "actionDescription": "No additional action is required from you at this stage.",
-            "whatNext": "FutureTutor will record the final application decision when the review is complete."
+            "description": "Every step is done. FutureTutor is doing the final check.",
+            "actionTitle": "The next step is FutureTutor's",
+            "actionDescription": "Nothing is needed from you. We are checking your documents and interview.",
+            "whatNext": "You'll get an email as soon as a decision is made. Then: your availability and payout account, and your profile goes live."
           },
           "REJECTED": {
             "title": "Application not approved",
@@ -1790,6 +1796,13 @@
             "actionTitle": "Reactivation is managed by FutureTutor",
             "actionDescription": "There is no self-service Reactivate action in your account.",
             "whatNext": "Only a FutureTutor administrator can reactivate a suspended Tutor account."
+          },
+          "INTERVIEW_SCHEDULING": {
+            "title": "The interview is the next step",
+            "description": "Your application has reached the interview stage.",
+            "actionTitle": "FutureTutor will contact you",
+            "actionDescription": "There is nothing to schedule in your account. FutureTutor will send you the details directly.",
+            "whatNext": "Watch for FutureTutor's messages about your interview. No date or time is shown here."
           }
         }
       },
@@ -4632,7 +4645,7 @@
       "requireInterview": "Move to interview",
       "scheduleInterview": "Schedule the interview",
       "attendInterview": "Interview scheduled",
-      "recordInterview": "Record the interview result",
+      "recordInterview": "Record the interview result", "takeInterview": "Candidate is taking the online interview", "reviewInterview": "Listen to the interview",
       "requireTraining": "Unlock training",
       "completeTraining": "Candidate is doing the training",
       "requireExam": "Unlock the exam",
@@ -4674,6 +4687,12 @@
         "subject": "{tutorName} completed the training",
         "heading": "Training completed",
         "intro": "{tutorName} completed every required training module. You can now unlock the exam.",
+        "cta": "Open the application"
+      },
+      "TUTOR_INTERVIEW_SUBMITTED": {
+        "subject": "{tutorName} finished the online interview",
+        "heading": "Interview ready to review",
+        "intro": "{tutorName} completed every step (training, exam, online interview). Check the documents, listen to the answers and make the final decision.",
         "cta": "Open the application"
       },
       "TUTOR_EXAM_PASSED": {
@@ -5543,5 +5562,88 @@
       "disclaimer": "AI-generated answers based on the FutureTutor library: check them before using them in a session. Don't share personal information about your students. Neither the conversation nor the photos are saved."
     }
   },
-  "publicTabs": {"label": "Main navigation", "home": "Home", "tutors": "Tutors", "library": "Library", "signIn": "Sign in", "mySpace": "My space"}
+  "publicTabs": {"label": "Main navigation", "home": "Home", "tutors": "Tutors", "library": "Library", "signIn": "Sign in", "mySpace": "My space"},
+  "tutorInterview": {
+    "title": "Online interview",
+    "description": "Answer a few questions out loud, at your own pace. About 15 minutes.",
+    "intro": {
+      "title": "Before you start",
+      "description": "You will hear {count} questions. For each one, you get a short preparation time, then you answer out loud. You can listen to your answer before validating it.",
+      "tips": {
+        "duration": "Up to {duration} per answer; aim for a clear, concrete answer.",
+        "quiet": "Sit somewhere quiet, ideally with headphones.",
+        "retake": "You can redo each answer {retakes} time.",
+        "aloud": "Questions are read aloud and shown on screen."
+      },
+      "consent": "I agree that my answers are recorded, transcribed and pre-analysed by an artificial-intelligence tool, then listened to by the FutureTutor team, for the sole purpose of evaluating my application.",
+      "start": "Start: test my microphone"
+    },
+    "micTest": {
+      "title": "Test your microphone",
+      "description": "Speak normally: the bars should move. Then record a short test and listen to it.",
+      "hearing": "We can hear you.",
+      "speak": "Say a few words…",
+      "record": "Record a test (4 s)",
+      "recording": "Recording…",
+      "continue": "My mic works: start"
+    },
+    "question": {
+      "progress": "Question {current} of {total}",
+      "listening": "Listen to the question…",
+      "skipToAnswer": "Skip and answer now",
+      "prep": "seconds to prepare your answer",
+      "answerNow": "Answer now",
+      "recording": "Recording",
+      "stop": "Finish my answer",
+      "listenBack": "Listen to your answer",
+      "retake": "Redo ({left} left)",
+      "validate": "Validate and continue",
+      "saving": "Saving…"
+    },
+    "done": {
+      "title": "Every question is answered",
+      "description": "Send your interview. The FutureTutor team will then check your documents and answers and make its decision.",
+      "submit": "Send my interview",
+      "submitting": "Sending…"
+    },
+    "submitted": {
+      "title": "Thank you, your interview is sent",
+      "description": "Your application is now in final review. You'll get an email as soon as a decision is made.",
+      "cta": "Back to dashboard"
+    },
+    "closed": {
+      "lockedTitle": "The interview isn't open yet",
+      "lockedText": "It opens automatically as soon as you pass the final exam.",
+      "finishedTitle": "Your interview has already been sent",
+      "finishedText": "Thank you! The FutureTutor team is reviewing it with your documents.",
+      "cta": "See my journey"
+    },
+    "errors": {
+      "start": "The interview couldn't start. Reload the page and try again.",
+      "micDenied": "We can't access your microphone. Allow the microphone in your browser, then reload the page.",
+      "tooShort": "Your answer is too short (under {seconds} seconds). Please redo it.",
+      "upload": "Your answer couldn't be saved. Check your connection and try again.",
+      "incomplete": "Some answers are missing. Reload the page to complete them.",
+      "submit": "Sending failed. Try again in a moment."
+    },
+    "admin": {
+      "title": "Online interview",
+      "recommendation": "AI recommendation",
+      "recommendations": {
+        "PASS": "Passed",
+        "REVIEW": "To review",
+        "FAIL": "Not passed"
+      },
+      "pending": "AI analysis in progress or unavailable.",
+      "error": "Automatic analysis failed: {reason}",
+      "rescore": "Re-run transcription and analysis",
+      "aiNote": "Automatic pre-assessment: listen to the answers and adjust the scores if needed before deciding.",
+      "answer": "Answer {n}",
+      "duration": "{seconds} s",
+      "transcript": "Transcript",
+      "noTranscript": "No transcript yet.",
+      "lookFor": "What a strong answer contains",
+      "score": "AI score: {score}/5"
+    }
+  }
 }

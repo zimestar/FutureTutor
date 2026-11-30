@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Input";
 import { AdminInterviewSection } from "@/components/dashboard/AdminInterviewSection";
+import { AiInterviewReview } from "@/components/admin/AiInterviewReview";
 import { TutorPayoutTierSelect } from "@/components/dashboard/TutorPayoutTierSelect";
 import {
   hasApprovedEducationDocument,
@@ -50,6 +51,7 @@ export default async function AdminTutorDetailPage({
   }
 
   const t = await getTranslations({ locale, namespace: "admin.tutorDetail" });
+  const tInterview = await getTranslations({ locale, namespace: "tutorInterview.admin" });
   const tNav = await getTranslations({ locale, namespace: "dashboard.nav" });
   const tStatus = await getTranslations({ locale, namespace: "dashboard.tutor.applicationStatus" });
   const tDocType = await getTranslations({ locale, namespace: "tutorDocuments.types" });
@@ -63,7 +65,7 @@ export default async function AdminTutorDetailPage({
       education: true,
       certifications: true,
       documents: { orderBy: { uploadedAt: "desc" } },
-      interviews: { orderBy: { scheduledAt: "desc" }, include: { evaluations: true } },
+      interviews: { orderBy: { scheduledAt: "desc" }, include: { evaluations: true, answers: { orderBy: { position: "asc" } } } },
       trainingProgress: true,
       examAttempts: { orderBy: { attemptNumber: "desc" } },
       scores: { where: { scopeType: "OVERALL", scopeKey: "OVERALL" } },
@@ -378,6 +380,9 @@ export default async function AdminTutorDetailPage({
       {/* --- Interview --- */}
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-bold text-navy">{t("interviewTitle")}</h2>
+        {latestInterview?.mode === "AI" && latestInterview.answers.length > 0 && (
+          <AiInterviewReview interview={latestInterview} tutorProfileId={tutor.id} t={(key, values) => tInterview(key, values)} />
+        )}
         <AdminInterviewSection
           tutorProfileId={tutor.id}
           showInitial={status === "INTERVIEW_REQUIRED" || Boolean(latestInterview)}
