@@ -37,7 +37,7 @@ test("authenticated install entry is localized and iOS guidance is honest", asyn
     Object.defineProperty(navigator, "platform", { configurable: true, get: () => "iPhone" });
   });
   await login(page, "student", student!.email, student!.password, "fr");
-  await page.locator('button[aria-controls="dashboard-mobile-navigation"]').click();
+  await page.locator('button[aria-controls="dashboard-mobile-navigation"]').first().click();
   const action = page.getByRole("button", { name: "Installer FutureTutor" });
   await expect(action).toBeVisible();
   await action.click();
@@ -50,7 +50,7 @@ test("install action invokes a captured Android prompt only after an explicit cl
   test.skip(!student, "Student E2E credentials are not configured.");
   test.skip(testInfo.project.name !== "chromium-375", "Install interaction runs once at mobile width.");
   await login(page, "student", student!.email, student!.password);
-  await page.locator('button[aria-controls="dashboard-mobile-navigation"]').click();
+  await page.locator('button[aria-controls="dashboard-mobile-navigation"]').first().click();
   const installAction = page.getByRole("button", { name: "Install FutureTutor" });
   await expect(installAction).toBeVisible();
   await page.evaluate(() => {
@@ -77,7 +77,7 @@ test("install action is absent in standalone display mode", async ({ page }, tes
       : original(query);
   });
   await login(page, "student", student!.email, student!.password);
-  await page.locator('button[aria-controls="dashboard-mobile-navigation"]').click();
+  await page.locator('button[aria-controls="dashboard-mobile-navigation"]').first().click();
   await expect(page.getByRole("button", { name: "Install FutureTutor" })).toHaveCount(0);
 });
 

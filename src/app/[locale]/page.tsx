@@ -8,7 +8,7 @@ import { FAQ } from "@/components/marketing/FAQ";
 import { Footer } from "@/components/marketing/Footer";
 import { HomeHowItWorks, HomeParents, HomePricing, HomeResources, HomeSafety } from "@/components/marketing/HomeSections";
 import { HomeClassroom, HomeFounders, HomePlatform, HomeRoles, HomeVoices } from "@/components/marketing/HomeShowcase";
-import { MobileStickyCta } from "@/components/marketing/MobileStickyCta";
+import { PublicTabBar } from "@/components/app/PublicTabBar";
 import { Section } from "@/components/ui/Section";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/content/site";
@@ -102,9 +102,9 @@ export default async function Home({
         </Section>
         <FAQ />
         <HomeRoles locale={locale} />
-        <MobileStickyCta />
       </main>
       <Footer />
+      <PublicTabBar />
     </>
   );
 }

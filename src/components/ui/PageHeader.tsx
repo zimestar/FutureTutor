@@ -31,7 +31,7 @@ export function PageHeader({
     <header
       className={cn(
         "relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between",
-        panel && "isolate overflow-hidden rounded-[28px] border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sun-50 px-6 py-6 sm:px-8 sm:py-7",
+        panel && "isolate overflow-hidden rounded-[22px] border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sun-50 px-5 py-5 sm:rounded-[28px] sm:px-8 sm:py-7",
         className
       )}
     >
@@ -46,7 +46,7 @@ export function PageHeader({
         {breadcrumbs}
         {eyebrow && <p className="mb-2 inline-flex rounded-full bg-blue px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-white">{eyebrow}</p>}
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-extrabold tracking-tight text-text-primary sm:text-3xl">{title}</h1>
+          <h1 className="text-[1.6rem] font-extrabold leading-tight tracking-tight text-text-primary sm:text-3xl">{title}</h1>
           {status}
         </div>
         {description && <p className="mt-2 text-sm leading-6 text-text-secondary sm:text-base">{description}</p>}

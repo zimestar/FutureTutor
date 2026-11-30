@@ -79,9 +79,9 @@
     "subjectLabel": "What do you need help with?",
     "subjectPlaceholder": "Math, English, French, Chemistry...",
     "levelLabel": "Grade / Level",
-    "levelPlaceholder": "Grade / Level",
+    "levelPlaceholder": "Any level",
     "modeLabel": "Online or in person",
-    "modePlaceholder": "Online or In Person",
+    "modePlaceholder": "Any format",
     "online": "Online",
     "inPerson": "In Person",
     "submit": "Search Tutors",
@@ -1482,6 +1482,8 @@
     "manageCta": "Manage cookie preferences"
   },
   "dashboard": {
+    "tabBarLabel": "Main navigation",
+    "tabs": {"home": "Home", "tutors": "Tutors", "sessions": "Sessions", "availability": "Schedule", "messages": "Messages", "profile": "Profile", "training": "Training", "marketing": "Marketing", "payments": "Payments", "more": "More"},
     "logOut": "Log Out",
     "openNavigation": "Open dashboard navigation",
     "closeNavigation": "Close dashboard navigation",
@@ -5534,5 +5536,6 @@
       "quotaText": "Your 10 free questions come back on the 1st of the month. Every session you teach earns you 15 questions, and you can top up now.",
       "disclaimer": "AI-generated answers based on the FutureTutor library: check them before using them in a session. Don't share personal information about your students. Neither the conversation nor the photos are saved."
     }
-  }
+  },
+  "publicTabs": {"label": "Main navigation", "home": "Home", "tutors": "Tutors", "library": "Library", "signIn": "Sign in", "mySpace": "My space"}
 }

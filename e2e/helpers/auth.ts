@@ -21,7 +21,7 @@ export async function logout(page: Page, locale = "en") {
   });
 
   if (await visibleLogout.count() === 0) {
-    await page.locator('button[aria-controls="dashboard-mobile-navigation"]').click();
+    await page.locator('button[aria-controls="dashboard-mobile-navigation"]').first().click();
   }
 
   await visibleLogout.click();

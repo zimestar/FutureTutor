@@ -86,18 +86,18 @@ export default async function AdminMarketingPage({ params, searchParams }: { par
       <PostHogMarketingSection result={posthog} t={(key, values) => t(key, values)} locale={locale} />
       <BingMarketingSection result={bing} t={(key, values) => t(key, values)} locale={locale} />
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="rounded-2xl border border-border bg-white p-6" aria-labelledby="weekly-title">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section className="min-w-0 rounded-2xl border border-border bg-white p-5 sm:p-6" aria-labelledby="weekly-title">
           <h2 id="weekly-title" className="text-lg font-bold text-navy">{t("weekly.title")}</h2>
           <p className="mt-1 text-sm text-text-secondary">{t("weekly.description")}</p>
-          <div className="mt-6 flex h-48 items-end gap-2" role="img" aria-label={t("weekly.aria")}>
+          <div className="mt-6 flex h-48 items-end gap-1 sm:gap-2" role="img" aria-label={t("weekly.aria")}>
             {data.weekly.map((week) => (
-              <div key={week.weekStart} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+              <div key={week.weekStart} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
                 <span className="text-xs font-semibold text-navy">{week.families || ""}</span>
                 <div className="relative w-full rounded-t-md bg-blue-100" style={{ height: `${(week.families / maxWeekly) * 100}%`, minHeight: week.families ? 6 : 2 }}>
                   {week.firstPayments > 0 && <div className="absolute inset-x-0 bottom-0 rounded-t-md bg-mint" style={{ height: `${Math.min(100, (week.firstPayments / Math.max(1, week.families)) * 100)}%` }} />}
                 </div>
-                <span className="text-[10px] text-text-muted">{day.format(new Date(`${week.weekStart}T00:00:00Z`))}</span>
+                <span className="max-w-full truncate text-[10px] text-text-muted">{day.format(new Date(`${week.weekStart}T00:00:00Z`))}</span>
               </div>
             ))}
           </div>

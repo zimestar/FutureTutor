@@ -34,7 +34,7 @@ export function DashboardHero({
 }) {
   const c = tones[tone];
   return (
-    <section aria-labelledby={headingId} className={cn("relative isolate overflow-hidden rounded-[28px] px-6 py-8 sm:px-9 sm:py-10", c.box)}>
+    <section aria-labelledby={headingId} className={cn("relative isolate overflow-hidden rounded-[24px] px-5 py-6 sm:rounded-[28px] sm:px-9 sm:py-10", c.box)}>
       <span aria-hidden="true" className={cn("motion-settle pointer-events-none absolute -right-14 -top-16 size-56 rounded-full sm:size-64", c.circle)} />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 size-56 rounded-full bg-white/10" />
       <DotCluster delay={300} className={cn("right-[18%] top-6 hidden w-12 md:block", c.dots)} />
@@ -42,11 +42,11 @@ export function DashboardHero({
       <HalfCircles delay={1100} className={cn("bottom-4 right-8 hidden w-20 sm:block", c.half)} />
       <div className="relative max-w-2xl">
         {badge && <div className="motion-intro mb-3">{badge}</div>}
-        <h1 id={headingId} className="motion-intro text-3xl font-extrabold tracking-[-0.025em] [--motion-delay:60ms] sm:text-4xl">
+        <h1 id={headingId} className="motion-intro text-[1.75rem] font-extrabold leading-tight tracking-[-0.025em] [--motion-delay:60ms] sm:text-4xl">
           {title}
         </h1>
-        {description && <p className={cn("motion-intro mt-2 text-base leading-7 [--motion-delay:120ms] sm:text-lg", c.body)}>{description}</p>}
-        {actions && <div className="motion-intro mt-6 flex flex-col gap-3 [--motion-delay:180ms] sm:flex-row sm:flex-wrap">{actions}</div>}
+        {description && <p className={cn("motion-intro mt-2 text-[15px] leading-6 [--motion-delay:120ms] sm:text-lg sm:leading-7", c.body)}>{description}</p>}
+        {actions && <div className="motion-intro mt-5 grid grid-cols-2 gap-2.5 [--motion-delay:180ms] *:min-w-0 [&>*:first-child]:col-span-2 [&>*:only-child]:col-span-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">{actions}</div>}
       </div>
     </section>
   );

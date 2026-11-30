@@ -14,9 +14,9 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
   const priceFromCad = tutor.priceFromCents != null ? tutor.priceFromCents / 100 : null;
 
   return (
-    <Card className="flex h-full flex-col p-5 hover:shadow-card-hover">
+    <Card className="relative flex h-full flex-col rounded-2xl p-4 hover:shadow-card-hover sm:rounded-lg sm:p-5">
       <div className="flex items-start gap-4">
-        <Avatar name={tutor.firstName} src={tutor.image ?? undefined} size={56} />
+        <Avatar name={tutor.firstName} src={tutor.image ?? undefined} size={52} />
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-lg font-bold text-navy">{tutor.firstName}</h3>
           <p className="text-sm font-semibold text-slate">{tutor.headline}</p>
@@ -29,7 +29,7 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
           )}
         </div>
         {tutor.isFavorited !== undefined && (
-          <FavoriteButton tutorProfileId={tutor.id} initialFavorited={tutor.isFavorited} />
+          <div className="relative z-10"><FavoriteButton tutorProfileId={tutor.id} initialFavorited={tutor.isFavorited} /></div>
         )}
       </div>
 
@@ -43,9 +43,9 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
         </div>
       )}
 
-      <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-neutral-600">{tutor.bio}</p>
+      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-600 sm:mt-4">{tutor.bio}</p>
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
         {tutor.subjectLabels.map((label) => (
           <Badge key={label} variant="neutral">
             {label}
@@ -53,7 +53,7 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
         ))}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate sm:mt-4">
         <span className="flex items-center gap-1">
           <Laptop size={14} aria-hidden="true" />
           {t(`mode.${tutor.learningMode}`)}
@@ -67,7 +67,7 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
         <span>{t("yearsExperience", { count: tutor.yearsExperience })}</span>
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-neutral-200 pt-4">
+      <div className="mt-4 flex items-center justify-between border-t border-neutral-200 pt-3 sm:mt-5 sm:pt-4">
         {priceFromCad != null ? (
           <p className="text-lg font-extrabold text-navy">
             {t("priceFrom")} {formatHourlyRate(priceFromCad, locale)}
@@ -77,7 +77,7 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
         )}
         <Link
           href={`/tutors/${tutor.slug}`}
-          className="text-sm font-bold text-blue hover:text-blue-hover"
+          className="text-sm font-bold text-blue after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] hover:text-blue-hover"
         >
           {t("viewProfile")} →
         </Link>

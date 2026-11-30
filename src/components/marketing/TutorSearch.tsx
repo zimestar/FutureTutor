@@ -100,11 +100,11 @@ export function TutorSearch({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`${isHero ? "rounded-[28px] border border-neutral-200/70 bg-white p-5 shadow-(--shadow-pop) md:p-6" : "rounded-xl border border-neutral-200 bg-white p-3 shadow-pop md:p-4"} ${className ?? ""}`}
+      className={`${isHero ? "rounded-[24px] border border-neutral-200/70 bg-white p-3 shadow-(--shadow-pop) sm:rounded-[28px] sm:p-5 md:p-6" : "rounded-xl border border-neutral-200 bg-white p-3 shadow-pop md:p-4"} ${className ?? ""}`}
     >
-      <div className={`grid grid-cols-1 gap-3 ${isPanel ? "sm:grid-cols-2 sm:items-end" : isHero ? "md:grid-cols-2 lg:grid-cols-[1.35fr_1.15fr_1fr_auto] lg:items-end" : "md:grid-cols-[1.4fr_1fr_1fr_auto]"}`}>
-        <div ref={subjectRoot} className={isPanel ? "relative sm:col-span-2" : "relative"}>
-          <label htmlFor="search-subject" className={isHero ? "mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-navy/70" : "sr-only"}>
+      <div className={`grid grid-cols-2 gap-2.5 sm:grid-cols-1 sm:gap-3 ${isPanel ? "sm:grid-cols-2 sm:items-end" : isHero ? "md:grid-cols-2 lg:grid-cols-[1.35fr_1.15fr_1fr_auto] lg:items-end" : "md:grid-cols-[1.4fr_1fr_1fr_auto]"}`}>
+        <div ref={subjectRoot} className={isPanel ? "relative col-span-2" : "relative col-span-2 sm:col-span-1"}>
+          <label htmlFor="search-subject" className={isHero ? "sr-only sm:not-sr-only sm:mb-2 sm:block sm:text-xs sm:font-bold sm:uppercase sm:tracking-[0.08em] sm:text-navy/70" : "sr-only"}>
             {t("subjectLabel")}
           </label>
           <Input
@@ -126,7 +126,7 @@ export function TutorSearch({
             }}
             onKeyDown={handleSubjectKeyDown}
           />
-          <ChevronDown className="pointer-events-none absolute right-3 top-[calc(50%+0.75rem)] size-5 -translate-y-1/2 text-slate" aria-hidden="true" />
+          <ChevronDown className={`pointer-events-none absolute right-3 size-5 -translate-y-1/2 text-slate ${isHero ? "top-1/2 sm:top-[calc(50%+0.75rem)]" : "top-1/2"}`} aria-hidden="true" />
           {subjectOpen && filteredSubjects.length > 0 ? (
             <ul id="subject-options" role="listbox" className="absolute left-0 right-0 top-full z-[70] mt-2 max-h-64 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_18px_45px_rgba(15,35,67,0.2)]">
               {filteredSubjects.map(({ slug, label }, index) => {
@@ -151,7 +151,7 @@ export function TutorSearch({
         </div>
 
         <div>
-          <label htmlFor="search-mode" className={isHero ? "mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-navy/70" : "sr-only"}>
+          <label htmlFor="search-mode" className={isHero ? "sr-only sm:not-sr-only sm:mb-2 sm:block sm:text-xs sm:font-bold sm:uppercase sm:tracking-[0.08em] sm:text-navy/70" : "sr-only"}>
             {t("modeLabel")}
           </label>
           <Select id="search-mode" value={mode} onChange={(e) => setMode(e.target.value)}>
@@ -162,7 +162,7 @@ export function TutorSearch({
         </div>
 
         <div>
-          <label htmlFor="search-level" className={isHero ? "mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-navy/70" : "sr-only"}>
+          <label htmlFor="search-level" className={isHero ? "sr-only sm:not-sr-only sm:mb-2 sm:block sm:text-xs sm:font-bold sm:uppercase sm:tracking-[0.08em] sm:text-navy/70" : "sr-only"}>
             {t("levelLabel")}
           </label>
           <Select id="search-level" value={level} onChange={(e) => setLevel(e.target.value)}>
@@ -175,7 +175,7 @@ export function TutorSearch({
           </Select>
         </div>
 
-        <Button type="submit" size="md" className={isPanel ? "h-12 w-full sm:col-span-2" : isHero ? "h-12 w-full md:col-span-2 lg:col-span-1 lg:w-auto" : "w-full md:w-auto"}>
+        <Button type="submit" size="md" className={isPanel ? "col-span-2 h-12 w-full" : isHero ? "col-span-2 h-12 w-full sm:col-span-1 md:col-span-2 lg:col-span-1 lg:w-auto" : "col-span-2 w-full sm:col-span-1 md:w-auto"}>
           <Search size={18} aria-hidden="true" />
           <span>{t(isHero ? "heroSubmit" : "submit")}</span>
         </Button>

@@ -48,8 +48,8 @@ export function Header() {
         scrolled ? "border-neutral-200 shadow-[0_8px_24px_-18px_rgba(13,27,42,0.35)]" : "border-transparent"
       )}
     >
-      <div className="mx-auto flex h-[72px] w-full max-w-(--container-page) items-center gap-5 px-5 md:px-10 2xl:gap-8">
-        <Logo className="h-8" />
+      <div className="mx-auto flex h-14 w-full max-w-(--container-page) items-center gap-5 px-4 md:h-[72px] md:px-10 2xl:gap-8">
+        <Logo className="h-7 md:h-8" />
 
         <nav data-testid="desktop-navigation" aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-1">

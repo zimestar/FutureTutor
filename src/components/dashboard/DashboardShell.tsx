@@ -3,9 +3,9 @@
 import { useCallback, useState, type ReactNode } from "react";
 import {
   BookOpenCheck, CalendarDays, ClipboardCheck, CreditCard, FileText, FileSearch,
-  GraduationCap, Heart, LayoutDashboard, Mail, Menu, MessageCircle, MessageSquareWarning,
+  GraduationCap, Heart, LayoutDashboard, Mail, MessageCircle, MessageSquareWarning,
   Search, ShieldAlert, ShieldCheck, SlidersHorizontal, Sparkles, UserCog, UserRound,
-  UsersRound, Video, WalletCards, Receipt, ScrollText, Baby, Bot,
+  UsersRound, Video, WalletCards, Receipt, ScrollText, Baby, Bot, Ellipsis, Megaphone,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/Avatar";
 import { NotificationBell } from "@/components/dashboard/NotificationBell";
 import { AccountMenu } from "@/components/dashboard/AccountMenu";
+import { MobileTabBar, type MobileTab } from "@/components/app/MobileTabBar";
 
 export interface DashboardNavItem {
   label: string;
@@ -75,6 +76,7 @@ const navIcons: Record<string, typeof LayoutDashboard> = {
   "/admin/message-reports": MessageSquareWarning,
   "/admin/safety-reports": ShieldAlert,
   "/admin/audit-log": ScrollText,
+  "/admin/marketing": Megaphone,
   "/tutor-agreement": ShieldCheck,
   "/report-concern": FileSearch,
 };
@@ -141,23 +143,55 @@ function DashboardNavigation({ navItems, onNavigate }: { navItems: DashboardNavI
   );
 }
 
-function AccountArea({ userName, userImage, compact = false }: { userName: string; userImage?: string | null; compact?: boolean }) {
-  const t = useTranslations("dashboard");
-  return (
-    <div className={cn("flex items-center gap-3", compact ? "min-w-0" : "rounded-lg border border-border bg-surface-subtle p-3")}>
-      <Avatar name={userName || "FutureTutor"} src={userImage ?? undefined} size={36} className="shrink-0" />
-      <div className="min-w-0 flex-1">
-        {!compact && <p className="text-xs text-text-muted">{t("signedInAs")}</p>}
-        <p className="truncate text-sm font-bold text-text-primary">{userName}</p>
-      </div>
-    </div>
-  );
+/**
+ * MOBILE-APP1 — the four destinations promoted to the phone tab bar, in
+ * priority order, per space (learner/parent, tutor, applicant, admin). Only
+ * entries present in the person's own navigation are used; everything else
+ * stays one tap away under "More".
+ */
+const TAB_PRIORITY: { href: string; key: string }[] = [
+  { href: "/dashboard", key: "home" },
+  { href: "/tutor/dashboard", key: "home" },
+  { href: "/admin", key: "home" },
+  { href: "/dashboard/find-tutors", key: "tutors" },
+  { href: "/tutor/bookings", key: "sessions" },
+  { href: "/admin/tutors", key: "tutors" },
+  { href: "/dashboard/bookings", key: "sessions" },
+  { href: "/tutor/availability", key: "availability" },
+  { href: "/admin/bookings", key: "sessions" },
+  { href: "/messages", key: "messages" },
+  { href: "/tutor/profile", key: "profile" },
+  { href: "/tutor/training", key: "training" },
+  { href: "/admin/marketing", key: "marketing" },
+  { href: "/admin/payments", key: "payments" },
+];
+
+function pickTabs(navItems: DashboardNavItem[]) {
+  const present = new Set(navItems.filter((item) => !item.openInNewTab).map((item) => item.href));
+  const picked: { href: string; key: string }[] = [];
+  for (const candidate of TAB_PRIORITY) {
+    if (picked.length === 4) break;
+    if (present.has(candidate.href) && !picked.some((p) => p.href === candidate.href)) picked.push(candidate);
+  }
+  return picked;
 }
 
 export function DashboardShell({ navItems, userName, userImage, children }: { navItems: DashboardNavItem[]; userName: string; userImage?: string | null; children: ReactNode }) {
   const t = useTranslations("dashboard");
+  const tTabs = useTranslations("dashboard.tabs");
+  const pathname = usePathname();
   const [navigationOpen, setNavigationOpen] = useState(false);
   const closeNavigation = useCallback(() => setNavigationOpen(false), []);
+  const tabs: MobileTab[] = pickTabs(navItems).map((tab) => {
+    const item = navItems.find((n) => n.href === tab.href);
+    return {
+      key: tab.href,
+      href: tab.href,
+      label: tTabs(tab.key),
+      icon: navIcons[tab.href] ?? LayoutDashboard,
+      active: isActiveRoute(pathname, tab.href) || (item?.activePrefix !== undefined && isActiveRoute(pathname, item.activePrefix)),
+    };
+  });
 
   return (
     <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)]">
@@ -173,18 +207,19 @@ export function DashboardShell({ navItems, userName, userImage, children }: { na
       </aside>
 
       <div className="min-w-0 lg:col-start-2">
-        <header className="sticky top-0 z-10 flex min-h-16 items-center gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur-sm sm:px-6 lg:hidden">
-          <button type="button" onClick={() => setNavigationOpen(true)} className="flex size-11 shrink-0 items-center justify-center rounded-md text-text-primary hover:bg-surface-subtle" aria-label={t("openNavigation")} aria-expanded={navigationOpen} aria-controls="dashboard-mobile-navigation">
-            <Menu className="size-5" aria-hidden="true" />
-          </button>
-          <Logo className="h-8" />
-          <div className="ml-auto flex min-w-0 items-center gap-1">
+        {/* MOBILE-APP1 — compact app bar on phones: brand, notifications, account. Navigation lives in the bottom tab bar. */}
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-neutral-200/70 bg-white/85 pl-4 pr-2 pt-[env(safe-area-inset-top)] backdrop-blur-xl sm:pl-6 lg:hidden">
+          <Logo className="h-7" />
+          <div className="ml-auto flex min-w-0 items-center gap-0.5">
             <NotificationBell />
-            <AccountArea userName={userName} userImage={userImage} compact />
+            <button type="button" onClick={() => setNavigationOpen(true)} className="app-press flex size-11 items-center justify-center rounded-full" aria-label={t("openNavigation")} aria-expanded={navigationOpen} aria-controls="dashboard-mobile-navigation">
+              <Avatar name={userName || "FutureTutor"} src={userImage ?? undefined} size={32} />
+            </button>
           </div>
         </header>
 
-        <main id="dashboard-main" className="relative min-h-screen bg-[radial-gradient(700px_380px_at_100%_0%,var(--color-sun-50)_0%,transparent_70%),radial-gradient(600px_400px_at_0%_100%,var(--color-blue-50)_0%,transparent_70%)] px-(--spacing-page-x) py-(--spacing-page-y)">{children}</main>
+        <main id="dashboard-main" className="relative min-h-[calc(100dvh-3.5rem)] bg-[radial-gradient(700px_380px_at_100%_0%,var(--color-sun-50)_0%,transparent_70%),radial-gradient(600px_400px_at_0%_100%,var(--color-blue-50)_0%,transparent_70%)] px-4 py-5 sm:px-(--spacing-page-x) sm:py-(--spacing-page-y) lg:min-h-screen">{children}</main>
+        <MobileTabBar tabs={tabs} ariaLabel={t("tabBarLabel")} action={{ label: tTabs("more"), icon: Ellipsis, onClick: () => setNavigationOpen(true), expanded: navigationOpen, controls: "dashboard-mobile-navigation" }} />
       </div>
 
       <Drawer open={navigationOpen} onClose={closeNavigation} id="dashboard-mobile-navigation" title={<Logo className="h-8" />} closeLabel={t("closeNavigation")}>

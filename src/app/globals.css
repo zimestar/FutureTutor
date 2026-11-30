@@ -148,6 +148,50 @@
   textarea {
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* MOBILE-APP1 — app-like touch behaviour on phones. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* iOS zooms into any field under 16px on focus; keep phones at 16px. */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* MOBILE-APP1 — a quick, native-feeling press response for tappable surfaces. */
+@layer components {
+  .app-press {
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+
+  .app-press:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+
+  /* Horizontal swipe rows (chips, cards) without a visible scrollbar. */
+  .app-scroll-row {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .app-scroll-row::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

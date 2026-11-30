@@ -28,6 +28,8 @@ const display = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   themeColor: "#2563eb",
   colorScheme: "light",
+  // MOBILE-APP1 — draw under the notch / home indicator; layouts pad with env(safe-area-inset-*).
+  viewportFit: "cover",
 };
 
 export function generateStaticParams() {

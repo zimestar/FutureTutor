@@ -44,16 +44,16 @@ export function SiteBannerBar({ id, message, ctaLabel, ctaHref, promoCode }: { i
   if (hidden) return null;
   return (
     <div className="relative bg-gradient-to-r from-blue via-[#1d4ed8] to-[#0f766e] text-white" role="region" aria-label={t("label")} data-testid="site-banner">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-12 py-2.5 text-center text-sm">
-        <span className="inline-flex items-center gap-2 font-semibold">
+      <div className="mx-auto flex max-w-6xl items-center gap-x-3 py-2 pl-4 pr-11 text-[13px] sm:flex-wrap sm:justify-center sm:gap-x-4 sm:gap-y-2 sm:px-12 sm:py-2.5 sm:text-center sm:text-sm">
+        <span className="inline-flex min-w-0 items-center gap-2 font-semibold">
           <Gift className="size-4 shrink-0" aria-hidden="true" />
-          {message}
+          <span className="truncate sm:whitespace-normal">{message}</span>
         </span>
         {promoCode && (
-          <span className="rounded-md bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider ring-1 ring-white/30">{promoCode}</span>
+          <span className="shrink-0 rounded-md bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider ring-1 ring-white/30">{promoCode}</span>
         )}
         {ctaLabel && ctaHref && (
-          <Link href={ctaHref} onClick={remember} className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-navy shadow-sm transition-colors hover:bg-blue-50">
+          <Link href={ctaHref} onClick={remember} className="hidden rounded-full bg-white px-3.5 py-1 text-xs font-bold text-navy shadow-sm transition-colors hover:bg-blue-50 sm:inline-flex">
             {ctaLabel}
           </Link>
         )}

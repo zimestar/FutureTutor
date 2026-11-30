@@ -79,9 +79,9 @@
     "subjectLabel": "Avec quoi avez-vous besoin d'aide?",
     "subjectPlaceholder": "Maths, anglais, français, chimie...",
     "levelLabel": "Niveau scolaire",
-    "levelPlaceholder": "Niveau scolaire",
+    "levelPlaceholder": "Tout niveau",
     "modeLabel": "En ligne ou en personne",
-    "modePlaceholder": "En ligne ou en personne",
+    "modePlaceholder": "Tout format",
     "online": "En ligne",
     "inPerson": "En personne",
     "submit": "Rechercher",
@@ -1482,6 +1482,8 @@
     "manageCta": "Gérer mes préférences de témoins"
   },
   "dashboard": {
+    "tabBarLabel": "Navigation principale",
+    "tabs": {"home": "Accueil", "tutors": "Tuteurs", "sessions": "Séances", "availability": "Horaire", "messages": "Messages", "profile": "Profil", "training": "Formation", "marketing": "Marketing", "payments": "Paiements", "more": "Plus"},
     "logOut": "Déconnexion",
     "openNavigation": "Ouvrir la navigation du tableau de bord",
     "closeNavigation": "Fermer la navigation du tableau de bord",
@@ -5534,5 +5536,6 @@
       "quotaText": "Vos 10 questions gratuites reviennent le 1er du mois. Chaque séance que vous donnez vous rapporte 15 questions, et vous pouvez recharger dès maintenant.",
       "disclaimer": "Réponses générées par une IA à partir de la bibliothèque FutureTutor : vérifiez-les avant de les utiliser en séance. Ne partagez pas d'informations personnelles sur vos élèves. Ni la conversation ni les photos ne sont enregistrées."
     }
-  }
+  },
+  "publicTabs": {"label": "Navigation principale", "home": "Accueil", "tutors": "Tuteurs", "library": "Bibliothèque", "signIn": "Connexion", "mySpace": "Mon espace"}
 }
