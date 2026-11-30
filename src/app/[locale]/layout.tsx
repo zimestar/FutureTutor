@@ -69,6 +69,8 @@ export async function generateMetadata({
       "exam prep tutor",
     ],
     authors: [{ name: site.name }],
+    // SEO — Bing Webmaster Tools site ownership (public token, must stay in place).
+    verification: { other: { "msvalidate.01": "A232E91C3C560448D45AFE9C7D1AD4EA" } },
     alternates: {
       canonical: `/${locale}`,
       languages: {
