@@ -9,6 +9,7 @@ import { pick, type TrainingModuleContent } from "@/content/training";
 import { completeTrainingModuleAction, type CompleteModuleResult } from "@/lib/actions/tutorTraining";
 import { Interaction } from "./Interactions";
 import { TrainingIcon, ACCENTS } from "./TrainingIcon";
+import { choiceOrder } from "@/lib/displayOrder";
 
 /**
  * TUTOR-TRAINING2 — one module, step by step: capsule → interactive pages →
@@ -150,13 +151,15 @@ function Scenario({ module, index, locale, onAnswered }: { module: TrainingModul
   const scenario = module.scenarios[index];
   const [chosen, setChosen] = useState<number | null>(null);
   const a = ACCENTS[module.accent];
+  const order = useMemo(() => choiceOrder(scenario.choices.map((c) => c.correct), index + module.number * 5 + 7, module.slug + ":" + index), [scenario, index, module.number, module.slug]);
   return (
     <section aria-labelledby="scenario-title">
       <p className={cn("text-xs font-extrabold uppercase tracking-[0.14em]", a.text)}>{t("scenarioOf", { current: index + 1, total: module.scenarios.length })}</p>
       <h2 id="scenario-title" className="mt-2 rounded-3xl bg-white p-5 text-xl font-bold leading-snug text-navy shadow-(--shadow-card) sm:p-6">{pick(scenario.situation, locale)}</h2>
       <p className="mt-4 text-sm font-semibold text-text-muted">{t("whatDoYouDo")}</p>
       <ul className="mt-3 space-y-2.5">
-        {scenario.choices.map((choice, i) => {
+        {order.map((i) => {
+          const choice = scenario.choices[i];
           const picked = chosen === i;
           const reveal = chosen !== null && (picked || choice.correct);
           return (
@@ -231,7 +234,7 @@ function KnowledgeCheck({ module, locale }: { module: TrainingModuleContent; loc
           <li key={q.id} className="rounded-3xl border border-neutral-200 bg-white p-5 shadow-(--shadow-card)">
             <p className="font-bold text-navy"><span className="text-text-muted">{qi + 1}. </span>{pick(q.question, locale)}</p>
             <div className="mt-3 space-y-2">
-              {q.choices.map((choice, ci) => (
+              {choiceOrder(q.choices.map((c) => c.correct), qi + module.number * 3, q.id).map((ci) => ({ ci, choice: q.choices[ci] })).map(({ ci, choice }) => (
                 <label key={ci} className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border p-3 transition-colors", answers[q.id] === ci ? `border-transparent ${a.soft} ring-2 ${a.ring}` : "border-neutral-200 hover:border-neutral-300")}>
                   <input type="radio" name={q.id} checked={answers[q.id] === ci} onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: ci }))} className="mt-1 size-4 accent-blue" />
                   <span className="text-[15px] font-medium text-navy">{pick(choice.text, locale)}</span>

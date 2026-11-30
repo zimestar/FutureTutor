@@ -1819,6 +1819,36 @@
           }
         }
       },
+      "setup": {
+        "title": "Préparez vos premières séances",
+        "description": "Vous êtes approuvé ! Deux étapes rapides vous rendent visible et réservable par les familles.",
+        "stepLabel": "Étape {number}",
+        "done": "Terminé.",
+        "close": "Fermer",
+        "steps": {
+          "availability": {
+            "title": "Indiquer vos disponibilités",
+            "description": "Dites aux familles quand vous pouvez enseigner : choisissez vos jours et vos heures chaque semaine.",
+            "cta": "Indiquer mes disponibilités"
+          },
+          "payouts": {
+            "title": "Configurer vos paiements",
+            "description": "Connectez votre compte Stripe pour recevoir vos revenus après chaque séance.",
+            "cta": "Configurer mes paiements"
+          }
+        },
+        "popup": {
+          "congratsTitle": "Félicitations, vous êtes approuvé !",
+          "congratsDescription": "Bienvenue chez FutureTutor. Préparons-vous à recevoir vos premiers élèves : commencez par vos disponibilités.",
+          "nextTitle": "Plus qu'une étape",
+          "nextDescription": "Vos disponibilités sont enregistrées. Dernière étape : configurez vos paiements pour être payé.",
+          "later": "Plus tard"
+        },
+        "afterAvailability": {
+          "title": "Prochaine étape : vos paiements",
+          "description": "Vos disponibilités sont enregistrées. Configurez vos paiements Stripe pour recevoir vos revenus."
+        }
+      },
       "approved": {
         "title": "Bon retour, {name}",
         "description": "Consultez votre prochaine séance, les occasions actives et les éléments essentiels à votre activité de tutorat.",

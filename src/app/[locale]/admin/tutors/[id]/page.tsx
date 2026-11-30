@@ -56,7 +56,7 @@ export default async function AdminTutorDetailPage({
   const tStatus = await getTranslations({ locale, namespace: "dashboard.tutor.applicationStatus" });
   const tDocType = await getTranslations({ locale, namespace: "tutorDocuments.types" });
   const tDocStatus = await getTranslations({ locale, namespace: "tutorDocuments.status" });
-  const tLifecycle = await getTranslations({ locale, namespace: "admin.lifecycle" });
+  const tLifecycle = await getTranslations({ locale, namespace: "admin" });
 
   const tutor = await db.tutorProfile.findUnique({
     where: { id },

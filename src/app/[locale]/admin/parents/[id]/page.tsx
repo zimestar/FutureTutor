@@ -31,7 +31,7 @@ export default async function AdminParentDetailPage({ params }: { params: Promis
   try { await requireActiveAdmin(session); } catch { redirect({ href: "/login", locale }); return; }
   const t = await getTranslations({ locale, namespace: "admin.operations.parentDetail" });
   const tNav = await getTranslations({ locale, namespace: "dashboard.nav" });
-  const tLifecycle = await getTranslations({ locale, namespace: "admin.lifecycle" });
+  const tLifecycle = await getTranslations({ locale, namespace: "admin" });
 
   const parent = await db.parentProfile.findUnique({
     where: { id },

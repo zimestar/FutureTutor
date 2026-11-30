@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { pick, type TrainingInteraction } from "@/content/training";
 import { TrainingIcon, ACCENTS } from "./TrainingIcon";
+import { sortOrder } from "@/lib/displayOrder";
 
 type Accent = keyof typeof ACCENTS;
 
@@ -153,7 +154,8 @@ function Sort({ interaction, locale, onExplored }: { interaction: Extract<Traini
   return (
     <div>
       <ul className="space-y-2.5">
-        {interaction.items.map((item, i) => {
+        {sortOrder(interaction.items.map((item) => item.bucket)).map((i) => {
+          const item = interaction.items[i];
           const chosen = answers[i];
           const right = chosen !== undefined && chosen === item.bucket;
           return (

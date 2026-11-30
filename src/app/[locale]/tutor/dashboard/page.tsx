@@ -7,6 +7,7 @@ import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { TutorApprovalJourney } from "@/components/dashboard/TutorApprovalJourney";
 import { TutorApplicationTimeline } from "@/components/dashboard/TutorApplicationTimeline";
 import { TutorAgreementBanner } from "@/components/dashboard/TutorAgreementBanner";
+import { TutorSetupGuide } from "@/components/dashboard/TutorSetupGuide";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
@@ -47,6 +48,7 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
       id: true,
       applicationStatus: true,
       tutorAgreementAcceptedAt: true,
+      stripeConnectStatus: true,
       user: { select: { image: true } },
     },
   });
@@ -209,6 +211,12 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
           <TutorAgreementBanner />
         </div>
       )}
+
+      {/* Payouts count as set up once submitted to Stripe (PENDING = Stripe verifying). */}
+      <TutorSetupGuide
+        availabilityDone={availabilityDays > 0}
+        payoutsDone={tutorProfile?.stripeConnectStatus === "ACTIVE" || tutorProfile?.stripeConnectStatus === "PENDING"}
+      />
 
       <div className="reveal-stagger mt-8 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
         <Surface className="border-blue-100 bg-blue-50 xl:row-span-2" aria-labelledby="next-booking-title">

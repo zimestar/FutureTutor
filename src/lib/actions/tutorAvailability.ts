@@ -50,6 +50,6 @@ export async function saveTutorAvailabilityAction(
     }),
   ]);
 
-  revalidatePath("/tutor/availability");
+  revalidatePath("/[locale]/tutor", "layout");
   return { success: true };
 }

@@ -40,42 +40,46 @@ async function transcribe(audio: Buffer, mimeType: string, locale: string): Prom
   return (body.text ?? "").trim();
 }
 
-const ASSESSMENT_TOOL: Anthropic.Tool = {
-  name: "record_interview_assessment",
-  description: "Record the structured assessment of the tutor candidate's interview.",
-  input_schema: {
-    type: "object",
-    properties: {
-      answers: {
-        type: "array",
-        items: {
-          type: "object",
-          properties: {
-            questionKey: { type: "string" },
-            score: { type: "integer", minimum: 1, maximum: 5 },
-            notes: { type: "string", description: "2-3 sentences: strengths, gaps, any red flag." },
-          },
-          required: ["questionKey", "score", "notes"],
+// Structured output (output_config.format): the response is guaranteed to be
+// JSON matching this schema. Forced tool_choice is refused by Sonnet 5.5.
+// Numeric ranges are not expressible here, so scores are clamped to 1–5 below.
+const ASSESSMENT_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    answers: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          questionKey: { type: "string" },
+          score: { type: "integer", description: "1 to 5" },
+          notes: { type: "string", description: "2-3 sentences: strengths, gaps, any red flag." },
         },
+        required: ["questionKey", "score", "notes"],
       },
-      criteria: {
-        type: "array",
-        items: {
-          type: "object",
-          properties: {
-            criterion: { type: "string", enum: CRITERIA },
-            score: { type: "integer", minimum: 1, maximum: 5 },
-            notes: { type: "string" },
-          },
-          required: ["criterion", "score", "notes"],
-        },
-      },
-      recommendation: { type: "string", enum: ["PASS", "REVIEW", "FAIL"] },
-      summary: { type: "string", description: "4-6 sentences for the admin, written in the language of the interview." },
     },
-    required: ["answers", "criteria", "recommendation", "summary"],
+    criteria: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          criterion: { type: "string", enum: CRITERIA },
+          score: { type: "integer", description: "1 to 5" },
+          notes: { type: "string" },
+        },
+        required: ["criterion", "score", "notes"],
+      },
+    },
+    recommendation: { type: "string", enum: ["PASS", "REVIEW", "FAIL"] },
+    summary: { type: "string", description: "4-6 sentences for the admin, written in the language of the interview." },
   },
+  required: ["answers", "criteria", "recommendation", "summary"],
 };
+
+const clampScore = (score: number) => Math.min(5, Math.max(1, Math.round(score)));
 
 const SYSTEM_PROMPT = `You assess recorded interview answers from candidates applying to tutor children and teens on FutureTutor, a Canadian tutoring marketplace. Your assessment pre-fills a human admin's review; the admin makes the decision.
 
@@ -128,28 +132,28 @@ export async function scoreAiInterview(tutorInterviewId: string): Promise<void> 
 
     const message = await client.messages.create({
       model: INTERVIEW_SCORING_MODEL,
-      max_tokens: 4000,
+      max_tokens: 16000,
       system: SYSTEM_PROMPT,
-      tools: [ASSESSMENT_TOOL],
-      tool_choice: { type: "tool", name: ASSESSMENT_TOOL.name },
+      output_config: { format: { type: "json_schema", schema: ASSESSMENT_SCHEMA } },
       messages: [{ role: "user", content: `Interview language: ${locale === "fr" ? "French" : "English"}.\n\n${transcriptBlock}` }],
     });
-    const toolUse = message.content.find((block): block is Anthropic.ToolUseBlock => block.type === "tool_use");
-    if (!toolUse) throw new Error(`No assessment returned (stop_reason: ${message.stop_reason})`);
-    const input = toolUse.input as {
+    const text = message.content.find((block): block is Anthropic.TextBlock => block.type === "text")?.text;
+    if (!text || message.stop_reason !== "end_turn") throw new Error(`No assessment returned (stop_reason: ${message.stop_reason})`);
+    const input = JSON.parse(text) as {
       answers?: { questionKey: string; score: number; notes: string }[];
       criteria?: { criterion: string; score: number; notes: string }[];
       recommendation?: string;
       summary?: string;
     };
-    const criteria = (input.criteria ?? []).filter((c): c is { criterion: TutorInterviewCriterion; score: number; notes: string } => (CRITERIA as string[]).includes(c.criterion) && Number.isFinite(c.score));
+    const criteria = (input.criteria ?? []).filter((c): c is { criterion: TutorInterviewCriterion; score: number; notes: string } => (CRITERIA as string[]).includes(c.criterion) && Number.isFinite(c.score))
+      .map((c) => ({ ...c, score: clampScore(c.score) }));
     const recommendation = input.recommendation === "PASS" || input.recommendation === "FAIL" ? input.recommendation : "REVIEW";
     if (criteria.length !== CRITERIA.length || !input.summary) throw new Error("Incomplete assessment returned");
 
     await recordAiInterviewScores(tutorInterviewId, {
       criteria,
       answers: (input.answers ?? [])
-        .map((a) => ({ answerId: interview.answers.find((x) => x.questionKey === a.questionKey)?.id ?? "", score: a.score, notes: a.notes ?? "" }))
+        .map((a) => ({ answerId: interview.answers.find((x) => x.questionKey === a.questionKey)?.id ?? "", score: clampScore(a.score), notes: a.notes ?? "" }))
         .filter((a) => a.answerId && Number.isFinite(a.score)),
       recommendation,
       summary: input.summary,

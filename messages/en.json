@@ -1819,6 +1819,36 @@
           }
         }
       },
+      "setup": {
+        "title": "Get ready for your first sessions",
+        "description": "You're approved! Two quick steps make you visible and bookable by families.",
+        "stepLabel": "Step {number}",
+        "done": "Done.",
+        "close": "Close",
+        "steps": {
+          "availability": {
+            "title": "Set your availability",
+            "description": "Tell families when you can teach: choose your days and hours each week.",
+            "cta": "Set my availability"
+          },
+          "payouts": {
+            "title": "Set up your payouts",
+            "description": "Connect your Stripe account so your earnings can be paid out to you after each session.",
+            "cta": "Set up my payouts"
+          }
+        },
+        "popup": {
+          "congratsTitle": "Congratulations, you're approved!",
+          "congratsDescription": "Welcome to FutureTutor. Let's get you ready to receive your first students: start with your availability.",
+          "nextTitle": "One more step",
+          "nextDescription": "Your availability is set. Last step: set up your payouts so you can be paid.",
+          "later": "Later"
+        },
+        "afterAvailability": {
+          "title": "Next step: your payouts",
+          "description": "Your availability is saved. Set up your Stripe payouts so your earnings can be paid to you."
+        }
+      },
       "approved": {
         "title": "Welcome back, {name}",
         "description": "Review your next session, live opportunities and the essentials that keep your tutoring work ready.",

@@ -173,7 +173,15 @@ export function InterviewRoom({
     }, 4);
   }
 
-  const speak = useCallback(
+  const voice = useRef<HTMLAudioElement | null>(null);
+  const stopVoice = useCallback(() => {
+    voice.current?.pause();
+    voice.current = null;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, []);
+
+  /** The browser's own voice: fallback when the recorded question can't play. */
+  const speakWithBrowser = useCallback(
     (text: string, then: () => void) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
         then();
@@ -183,8 +191,8 @@ export function InterviewRoom({
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = locale === "fr" ? "fr-CA" : "en-CA";
       utterance.rate = 0.95;
-      const voice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(locale === "fr" ? "fr" : "en"));
-      if (voice) utterance.voice = voice;
+      const browserVoice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(locale === "fr" ? "fr" : "en"));
+      if (browserVoice) utterance.voice = browserVoice;
       utterance.onend = then;
       utterance.onerror = then;
       window.speechSynthesis.speak(utterance);
@@ -192,11 +200,27 @@ export function InterviewRoom({
     [locale]
   );
 
+  /** Plays the question in the training capsules' voice (public/interview/questions). */
+  const speak = useCallback(
+    (question: RoomQuestion, then: () => void) => {
+      stopVoice();
+      const audio = new Audio(`/interview/questions/${question.key}-${locale === "fr" ? "fr" : "en"}.mp3`);
+      voice.current = audio;
+      let settled = false;
+      const done = () => { if (!settled) { settled = true; then(); } };
+      const fallback = () => { if (!settled && voice.current === audio) { voice.current = null; speakWithBrowser(question.text, done); } };
+      audio.onended = done;
+      audio.onerror = fallback;
+      audio.play().catch(fallback);
+    },
+    [locale, speakWithBrowser, stopVoice]
+  );
+
   // Each new question: read it aloud, then the preparation countdown.
   useEffect(() => {
     if (phase !== "question" || !current) return;
     let cancelled = false;
-    speak(current.text, () => {
+    speak(current, () => {
       if (cancelled) return;
       setStep("prep");
       startedAt.current = Date.now();
@@ -214,7 +238,7 @@ export function InterviewRoom({
     return () => {
       cancelled = true;
       stopTimer();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      stopVoice();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, current?.key]);
@@ -229,7 +253,7 @@ export function InterviewRoom({
 
   function startAnswer() {
     stopTimer();
-    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopVoice();
     setStep("recording");
     record((blob, seconds) => {
       takeBlob.current = blob;
@@ -350,7 +374,7 @@ export function InterviewRoom({
               <>
                 <Volume2 className="mx-auto size-8 animate-pulse text-blue" aria-hidden="true" />
                 <p className="mt-2 text-sm font-semibold text-navy">{t("question.listening")}</p>
-                <button type="button" className="mt-2 text-sm font-semibold text-blue underline" onClick={() => { window.speechSynthesis?.cancel(); startAnswer(); }}>{t("question.skipToAnswer")}</button>
+                <button type="button" className="mt-2 text-sm font-semibold text-blue underline" onClick={() => { stopVoice(); startAnswer(); }}>{t("question.skipToAnswer")}</button>
               </>
             )}
             {step === "prep" && (
