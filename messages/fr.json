@@ -1825,7 +1825,7 @@
       },
       "reports": {
         "title": "Comptes rendus à remplir ({count})",
-        "description": "Les parents attendent votre compte rendu après chaque séance avec leur enfant. À remplir dans les 24 heures.",
+        "description": "Le compte rendu pour les parents clôture la séance : votre versement part seulement une fois qu'il est soumis. À remplir dans les 24 heures.",
         "cta": "Remplir"
       },
       "workAuthorization": {
@@ -3399,6 +3399,13 @@
       "RESTRICTED": "Action requise",
       "ACTIVE": "Prêt à recevoir des paiements",
       "DISABLED": "Vérification requise par Stripe"
+    },
+    "reportHold": {
+      "label": "En attente du compte rendu",
+      "description": "Ce versement partira dès que vous aurez soumis le compte rendu de la séance pour les parents : c'est lui qui clôture la séance.",
+      "alertTitle": "Versements retenus : compte rendu à remplir ({count})",
+      "alertDescription": "Le compte rendu pour les parents clôture la séance. Tant qu'il n'est pas soumis, le versement de la séance ne part pas. Dès qu'il l'est, le versement part automatiquement.",
+      "cta": "Remplir le compte rendu"
     },
     "completeVerificationCta": "Compléter la vérification Stripe",
     "verificationNeeded": "Stripe a besoin d'informations supplémentaires pour vérifier votre identité avant d'activer vos versements. Cliquez sur « Compléter la vérification Stripe » : vous reprendrez là où vous étiez.",
@@ -6010,7 +6017,7 @@
   "sessionReport": {
     "form": {
       "title": "Compte rendu pour les parents",
-      "description": "Les parents de {name} reçoivent ce compte rendu par courriel. Deux minutes suffisent.",
+      "description": "Ce compte rendu clôture la séance : les parents de {name} le reçoivent par courriel, et votre versement part dès qu'il est soumis. Deux minutes suffisent.",
       "topics": "Notions travaillées",
       "topicsPlaceholder": "Ex. Fractions équivalentes, problèmes écrits",
       "engagement": "Participation de {name}",

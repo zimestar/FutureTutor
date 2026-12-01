@@ -16,6 +16,7 @@ import {
 } from "@/services/payments";
 import { assessPaymentSafetyForTutorTransfer, isPaymentTransferSafe } from "@/services/paymentSafety";
 import { classifyTutorTransferRecovery, flagTutorTransferForManualReview } from "@/services/tutorTransferReconciliation";
+import { isPayoutHeldForSessionReport } from "@/services/sessionReports";
 
 const STUCK_PAYMENT_THRESHOLD_MS = 30 * 60 * 1000; // [YOUR IDEA — INITIAL DEFAULT], §7/§19 of the Phase G plan
 
@@ -114,6 +115,11 @@ export async function createTransferForEarning(earningId: string): Promise<void>
   }
 
   let transfer = await db.tutorTransfer.findUnique({ where: { tutorEarningId: earningId } });
+  // SESSION-REPORT2 — the post-session report closes the session: no new
+  // transfer while it is missing. The earning stays ELIGIBLE and the next
+  // sweep retries, so the payout leaves on its own once the report is in.
+  // An already-started transfer is never interrupted.
+  if (!transfer && (await isPayoutHeldForSessionReport(earning.bookingId))) return;
   if (!transfer) {
     try {
       transfer = await db.tutorTransfer.create({

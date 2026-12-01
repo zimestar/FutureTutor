@@ -183,6 +183,30 @@ async function sendReportEmail(args: {
   await deliver({ to: guardian.email, subject, html, text });
 }
 
+/**
+ * SESSION-REPORT2 — the report closes the session: the tutor's payout for a
+ * session that took place with a parent-linked learner is held until the
+ * report is submitted. No-shows (no session) and sessions that ended before
+ * the feature existed are never held.
+ */
+export async function isPayoutHeldForSessionReport(bookingId: string): Promise<boolean> {
+  const booking = await db.booking.findUnique({
+    where: { id: bookingId },
+    select: { studentProfileId: true, session: { select: { status: true, startedAt: true, completedAt: true, endedAt: true } } },
+  });
+  const session = booking?.session;
+  if (!booking || !session) return false;
+  const tookPlace = session.status === "COMPLETED" || (session.status === "INTERRUPTED" && Boolean(session.startedAt));
+  if (!tookPlace) return false;
+  const endedAt = session.completedAt ?? session.endedAt;
+  if (!endedAt || endedAt < REPORTS_START) return false;
+  const [guardians, report] = await Promise.all([
+    db.parentStudentRelationship.count({ where: { studentProfileId: booking.studentProfileId, status: "ACTIVE" } }),
+    db.sessionReport.count({ where: { bookingId } }),
+  ]);
+  return guardians > 0 && report === 0;
+}
+
 /** Sessions of this tutor that still need a report (most recent first). */
 export async function pendingSessionReports(tutorProfileId: string, now = new Date()) {
   const since = new Date(Math.max(now.getTime() - PENDING_WINDOW_MS, REPORTS_START.getTime()));
@@ -239,8 +263,8 @@ export async function sendSessionReportReminders(now = new Date()) {
       : `Reminder: session report to complete (${due.length})`;
     const lines = due.map((p) => `${p.learnerFirstName} — ${new Intl.DateTimeFormat(fr ? "fr-CA" : "en-CA", { dateStyle: "medium", timeStyle: "short", timeZone: p.timezone }).format(p.startAt)}`);
     const body = fr
-      ? ["Les parents attendent votre compte rendu de séance. Il ne prend que deux minutes : notions travaillées, participation, compréhension, devoirs et un court résumé.", ...lines]
-      : ["Parents are waiting for your session report. It only takes two minutes: topics, engagement, understanding, homework and a short summary.", ...lines];
+      ? ["Les parents attendent votre compte rendu de séance. Il clôture la séance : votre versement part dès qu'il est soumis. Deux minutes suffisent : notions travaillées, participation, compréhension, devoirs et un court résumé.", ...lines]
+      : ["Parents are waiting for your session report. It closes the session: your payout leaves as soon as it is submitted. It takes two minutes: topics, engagement, understanding, homework and a short summary.", ...lines];
     const url = `${site.url}/${locale}/session/${first.bookingId}#session-report`;
     const html = renderEmailShell({
       locale,

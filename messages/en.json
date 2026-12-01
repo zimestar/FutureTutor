@@ -1825,7 +1825,7 @@
       },
       "reports": {
         "title": "Session reports to write ({count})",
-        "description": "Parents expect your report after each session with their child. Please complete it within 24 hours.",
+        "description": "The report for the parents closes the session: your payout only leaves once it is submitted. Please complete it within 24 hours.",
         "cta": "Write it"
       },
       "workAuthorization": {
@@ -3399,6 +3399,13 @@
       "RESTRICTED": "Action needed",
       "ACTIVE": "Ready to receive payouts",
       "DISABLED": "Verification required by Stripe"
+    },
+    "reportHold": {
+      "label": "Waiting for the session report",
+      "description": "This payout leaves as soon as you submit the session report for the parents: the report closes the session.",
+      "alertTitle": "Payouts on hold: session report to write ({count})",
+      "alertDescription": "The report for the parents closes the session. Until it is submitted, the session's payout doesn't leave. Once it is, the payout leaves automatically.",
+      "cta": "Write the report"
     },
     "completeVerificationCta": "Complete Stripe verification",
     "verificationNeeded": "Stripe needs more information to verify your identity before enabling your payouts. Click “Complete Stripe verification”: you'll pick up where you left off.",
@@ -6010,7 +6017,7 @@
   "sessionReport": {
     "form": {
       "title": "Report for the parents",
-      "description": "{name}'s parents receive this report by email. Two minutes are enough.",
+      "description": "This report closes the session: {name}'s parents receive it by email, and your payout leaves as soon as it is submitted. Two minutes are enough.",
       "topics": "Topics covered",
       "topicsPlaceholder": "E.g. Equivalent fractions, word problems",
       "engagement": "{name}'s engagement",

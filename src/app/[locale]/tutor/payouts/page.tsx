@@ -5,12 +5,14 @@ import { db } from "@/lib/db";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { tutorNavItems } from "@/lib/tutorNav";
+import { isPayoutHeldForSessionReport } from "@/services/sessionReports";
 import { startStripeOnboardingAction } from "@/lib/actions/stripeConnect";
 import { syncTutorConnectStatusFromStripe, shouldResyncStripeConnectStatus } from "@/services/stripeConnect";
 import { paymentsUseStripe } from "@/lib/paymentMode";
 import { stripeConnectOnboardingAvailable } from "@/lib/stripeConnectConfig";
 import { formatBookingTime } from "@/lib/utils";
-import { EmptyState } from "@/components/ui/Feedback";
+import { Alert, EmptyState } from "@/components/ui/Feedback";
+import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Surface } from "@/components/ui/Surface";
 import { StripeOnboardingSubmitButton } from "@/components/dashboard/StripeOnboardingSubmitButton";
@@ -106,6 +108,13 @@ export default async function TutorPayoutsPage({
       ])
     : [[], []];
 
+  // SESSION-REPORT2 — earnings whose payout waits for the post-session report.
+  const heldForReport = new Set<string>();
+  for (const earning of earnings) {
+    if ((earning.status === "ELIGIBLE" || earning.status === "PENDING_ELIGIBLE") && (await isPayoutHeldForSessionReport(earning.booking.id))) {
+      heldForReport.add(earning.booking.id);
+    }
+  }
   const status = tutorProfile?.stripeConnectStatus ?? "NOT_STARTED";
   // BETA-LAUNCHFIX1 — server-computed, never trusted from the client. When
   // false, the actionable CTA below is not rendered at all (hiding the
@@ -160,6 +169,13 @@ export default async function TutorPayoutsPage({
         {!paymentsUseStripe() && <p className="mt-3 text-sm text-slate">{t("devModeNotice")}</p>}
       </Surface>
 
+      {heldForReport.size > 0 && (
+        <Alert tone="warning" title={t("reportHold.alertTitle", { count: heldForReport.size })} className="mt-8">
+          <p>{t("reportHold.alertDescription")}</p>
+          <Button href={`/session/${[...heldForReport][0]}#session-report`} size="sm" className="mt-4">{t("reportHold.cta")}</Button>
+        </Alert>
+      )}
+
       <Surface className="mt-8" padding="sm" aria-labelledby="payout-transparency-title">
         <h2 id="payout-transparency-title" className="font-extrabold text-navy">{t("transparency.title")}</h2>
         <ul className="mt-2 flex flex-col gap-1.5 text-sm text-text-secondary">
@@ -203,8 +219,8 @@ export default async function TutorPayoutsPage({
                   sessionDateLabel={formatBookingTime(earning.booking.startAt, earning.booking.timezone, locale)}
                   bookingId={earning.booking.id}
                   viewSessionLabel={t("viewSession")}
-                  reasonLabel={t(`earningPresentation.${transparency.key}.label`)}
-                  reasonDescription={t(`earningPresentation.${transparency.key}.description`)}
+                  reasonLabel={heldForReport.has(earning.booking.id) ? t("reportHold.label") : t(`earningPresentation.${transparency.key}.label`)}
+                  reasonDescription={heldForReport.has(earning.booking.id) ? t("reportHold.description") : t(`earningPresentation.${transparency.key}.description`)}
                   badgeVariant={transparency.badgeVariant}
                   eligibilityDateLabel={
                     transparency.eligibilityDate
