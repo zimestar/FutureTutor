@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { schedulePushDispatch } from "@/lib/notify";
 import { Prisma } from "@/generated/prisma/client";
 import {
   canParticipateInTutoringConversation,
@@ -308,11 +309,15 @@ async function upsertMessageNotification(recipientUserId: string, conversationId
       readAt: null,
       metadata: { path: ["conversationId"], equals: conversationId },
     },
-    select: { id: true },
+    select: { id: true, pushedAt: true },
   });
 
   if (existing) {
-    await db.notification.update({ where: { id: existing.id }, data: { title, body, createdAt: new Date() } });
+    // PUSH1 — a new message in a thread already notified re-pushes at most
+    // every 2 minutes (one phone buzz per burst of messages, not per message).
+    const repush = !existing.pushedAt || Date.now() - existing.pushedAt.getTime() > 2 * 60 * 1000;
+    await db.notification.update({ where: { id: existing.id }, data: { title, body, createdAt: new Date(), ...(repush ? { pushedAt: null } : {}) } });
+    if (repush) schedulePushDispatch();
     return;
   }
 
@@ -326,6 +331,7 @@ async function upsertMessageNotification(recipientUserId: string, conversationId
       metadata: { conversationId },
     },
   });
+  schedulePushDispatch();
 }
 
 async function notifyMessageRecipients(conversationId: string, senderUserId: string): Promise<void> {

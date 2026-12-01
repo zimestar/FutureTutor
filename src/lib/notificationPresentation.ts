@@ -31,6 +31,10 @@ export function resolveNotificationLink(type: string, metadata: unknown): string
   ) {
     return `/session/${meta.bookingId}`;
   }
+  // SESSION-REPORT1 — the parent opens the report on the session page.
+  if (type === "SESSION_REPORT" && typeof meta.bookingId === "string" && meta.bookingId.length > 0) {
+    return `/session/${meta.bookingId}#session-report`;
+  }
   if (type.startsWith("tutor_application.")) return "/tutor/dashboard";
   // TUTOR-PIPELINE1 — admin alerts open the application, or the board for the digest.
   if (type.startsWith("admin_alert.")) {

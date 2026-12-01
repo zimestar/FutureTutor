@@ -21,6 +21,20 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // PUSH1 — the service worker must never be cached, so a fix reaches every
+  // installed device on its next visit.
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
   // UX-404: required for src/app/global-not-found.tsx to be used for
   // genuinely unmatched URLs. Documented (node_modules/next/dist/docs/...
   // /not-found.md) as the correct mechanism specifically for apps whose root

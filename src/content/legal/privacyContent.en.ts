@@ -9,7 +9,7 @@ export const PRIVACY_VERSION = "2026-08-30";
 
 export const privacyContentEn: LegalDocumentContent = {
   effectiveDate: "August 30, 2026",
-  lastUpdated: "August 30, 2026",
+  lastUpdated: "December 1, 2026",
   sections: [
     {
       number: 1,
@@ -396,6 +396,7 @@ export const privacyContentEn: LegalDocumentContent = {
         { type: "p", text: "Camera and microphone access requires permission from the user's device or browser." },
         { type: "p", text: "FutureTutor does not activate device permissions outside the capabilities permitted by the applicable browser or operating system." },
         { type: "p", text: "Users may control their camera and microphone during tutoring sessions subject to Platform functionality." },
+        { type: "p", text: "Push notifications are sent only to devices on which the user has turned them on. For each such device, FutureTutor stores the push address issued by the browser's push service, its encryption keys, the browser type and the chosen language, and deletes them when notifications are turned off or the push service reports the address as no longer valid. Notification content is encrypted before it passes through the push service (for example Apple, Google or Mozilla), which may be located outside Canada." },
       ],
     },
     {

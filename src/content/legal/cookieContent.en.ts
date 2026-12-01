@@ -10,7 +10,7 @@ export const COOKIE_POLICY_VERSION = "2026-11-30";
 
 export const cookieContentEn: LegalDocumentContent = {
   effectiveDate: "August 30, 2026",
-  lastUpdated: "November 30, 2026",
+  lastUpdated: "December 1, 2026",
   sections: [
     {
       number: 1,
@@ -254,6 +254,14 @@ export const cookieContentEn: LegalDocumentContent = {
         {
           type: "p",
           text: "FutureTutor currently does not use a service worker as a general-purpose private-data caching layer.",
+        },
+        {
+          type: "p",
+          text: "If you turn on notifications, FutureTutor registers a small service worker in your browser that is used only to receive and display push notifications and to open the related page when you tap one. It does not cache pages, account data or files.",
+        },
+        {
+          type: "p",
+          text: "To deliver push notifications, FutureTutor stores the push address issued by your browser's push service (for example Apple, Google or Mozilla), the encryption keys that go with it, the browser type and the language you chose. Notification content is encrypted before it passes through that push service, which may be located outside Canada. You can turn notifications off at any time from the Notifications page or in your device or browser settings.",
         },
         {
           type: "p",
@@ -921,6 +929,7 @@ export const cookieContentEn: LegalDocumentContent = {
             ["PostHog (product analytics, click maps and session replay with masked fields)", "Used on eligible public pages only, only where the visitor has consented — see Part V"],
             ["Microsoft Clarity", "Not used"],
             ["Service-worker private-data caching", "Not currently used"],
+            ["Push notifications (service worker used only to display notifications)", "Used only if you turn notifications on"],
           ],
         },
         {

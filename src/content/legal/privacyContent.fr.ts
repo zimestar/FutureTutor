@@ -6,7 +6,7 @@ import type { LegalDocumentContent } from "./types";
 
 export const privacyContentFr: LegalDocumentContent = {
   effectiveDate: "30 août 2026",
-  lastUpdated: "30 août 2026",
+  lastUpdated: "1er décembre 2026",
   sections: [
     {
       number: 1,
@@ -385,6 +385,7 @@ export const privacyContentFr: LegalDocumentContent = {
       heading: "Caméra et microphone",
       blocks: [
         { type: "p", text: "L'accès à la caméra et au microphone requiert une autorisation de l'appareil ou du navigateur de l'utilisateur." },
+        { type: "p", text: "Les notifications push sont envoyées seulement aux appareils sur lesquels l'utilisateur les a activées. Pour chacun de ces appareils, FutureTutor conserve l'adresse push attribuée par le service push du navigateur, ses clés de chiffrement, le type de navigateur et la langue choisie, et les supprime lorsque les notifications sont désactivées ou que le service push indique que l'adresse n'est plus valide. Le contenu des notifications est chiffré avant de transiter par le service push (par exemple Apple, Google ou Mozilla), qui peut être situé à l'extérieur du Canada." },
         { type: "p", text: "FutureTutor n'active pas d'autorisations d'appareil au-delà des capacités permises par le navigateur ou le système d'exploitation applicable." },
         { type: "p", text: "Les utilisateurs peuvent contrôler leur caméra et leur microphone pendant les séances de tutorat, sous réserve des fonctionnalités de la Plateforme." },
       ],

@@ -1480,6 +1480,31 @@
     }
   },
   "pwa": {
+    "push": {
+      "cardTitle": "Notifications sur cet appareil",
+      "state": {
+        "unsupported": "Ce navigateur ne permet pas les notifications. Sur téléphone, ouvrez FutureTutor dans Safari (iPhone) ou Chrome (Android).",
+        "needsInstall": "Sur iPhone, les notifications fonctionnent une fois FutureTutor ajouté à l'écran d'accueil. Ensuite, ouvrez FutureTutor depuis son icône et revenez ici.",
+        "denied": "Les notifications sont bloquées pour FutureTutor. Autorisez-les dans les réglages du téléphone ou du navigateur, puis revenez ici.",
+        "off": "Recevez sur ce téléphone vos réservations, rappels de séance, demandes et messages, même quand FutureTutor est fermé.",
+        "on": "Activées : vous recevez vos réservations, rappels de séance, demandes et messages sur cet appareil."
+      },
+      "enable": "Activer les notifications",
+      "disable": "Désactiver sur cet appareil",
+      "test": "Envoyer une notification test",
+      "enabled": "C'est fait. Une notification test vient de partir.",
+      "disabled": "Notifications désactivées sur cet appareil.",
+      "failed": "Impossible d'activer les notifications. Vérifiez qu'elles sont autorisées pour FutureTutor.",
+      "testSent": "Notification test envoyée.",
+      "testFailed": "La notification test n'est pas partie. Réessayez dans quelques secondes.",
+      "promptTitle": "Ne manquez plus une séance",
+      "promptDescription": "Activez les notifications pour recevoir vos réservations, rappels et messages sur ce téléphone.",
+      "promptInstall": "Ajoutez FutureTutor à votre écran d'accueil pour recevoir les notifications sur votre iPhone :",
+      "iosStep1": "Touchez le bouton Partager dans Safari.",
+      "iosStep2": "Choisissez « Sur l'écran d'accueil », puis Ajouter.",
+      "iosStep3": "Ouvrez FutureTutor depuis la nouvelle icône et activez les notifications.",
+      "later": "Plus tard"
+    },
     "install": {
       "action": "Installer FutureTutor",
       "iosTitle": "Ajouter FutureTutor à l’écran d’accueil",

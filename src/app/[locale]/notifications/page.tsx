@@ -9,6 +9,7 @@ import { getStudentDashboardNavItems } from "@/lib/dashboardNav";
 import { tutorNavItems } from "@/lib/tutorNav";
 import { adminNavItems } from "@/lib/adminNav";
 import { toNotificationDto } from "@/lib/notificationPresentation";
+import { PushNotificationsCard } from "@/components/pwa/PushNotifications";
 
 /**
  * NOTIFICATION-CENTER1 — one page shared by all four authenticated roles
@@ -63,6 +64,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   return (
     <DashboardShell navItems={navItems} userName={user.name ?? ""} userImage={user.image}>
       <PageHeader title={t("pageTitle")} />
+      <PushNotificationsCard />
       <NotificationCenterList
         initialItems={page.map((row) => toNotificationDto(row, locale === "fr" ? "fr" : "en"))}
         initialCursor={hasMore ? page[page.length - 1]!.id : null}

@@ -16,6 +16,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { NotificationBell } from "@/components/dashboard/NotificationBell";
 import { AccountMenu } from "@/components/dashboard/AccountMenu";
 import { MobileTabBar, type MobileTab } from "@/components/app/MobileTabBar";
+import { PushPrompt } from "@/components/pwa/PushNotifications";
 
 export interface DashboardNavItem {
   label: string;
@@ -223,7 +224,7 @@ export function DashboardShell({ navItems, userName, userImage, children }: { na
           </div>
         </header>
 
-        <main id="dashboard-main" className="relative min-h-[calc(100dvh-3.5rem)] bg-[radial-gradient(700px_380px_at_100%_0%,var(--color-sun-50)_0%,transparent_70%),radial-gradient(600px_400px_at_0%_100%,var(--color-blue-50)_0%,transparent_70%)] px-4 py-5 sm:px-(--spacing-page-x) sm:py-(--spacing-page-y) lg:min-h-screen">{children}</main>
+        <main id="dashboard-main" className="relative min-h-[calc(100dvh-3.5rem)] bg-[radial-gradient(700px_380px_at_100%_0%,var(--color-sun-50)_0%,transparent_70%),radial-gradient(600px_400px_at_0%_100%,var(--color-blue-50)_0%,transparent_70%)] px-4 py-5 sm:px-(--spacing-page-x) sm:py-(--spacing-page-y) lg:min-h-screen">{pathname !== "/notifications" && <PushPrompt />}{children}</main>
         <MobileTabBar tabs={tabs} ariaLabel={t("tabBarLabel")} action={{ label: tTabs("more"), icon: Ellipsis, onClick: () => setNavigationOpen(true), expanded: navigationOpen, controls: "dashboard-mobile-navigation" }} />
       </div>
 

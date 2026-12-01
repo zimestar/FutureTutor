@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { sweepDueSessionReminders, dispatchSessionNotificationsAfterCommit } from "@/services/sessionNotifications";
 import { processDueCampaigns } from "@/services/emailCampaigns";
 import { sendSessionReportReminders } from "@/services/sessionReports";
+import { dispatchPendingPushNotifications } from "@/services/webPush";
 
 /**
  * PROD-SESSION-NOTIFICATIONS1 — same shared-secret liveness-sweep pattern
@@ -68,5 +69,11 @@ export async function POST(request: Request) {
     return null;
   });
 
-  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns, sessionReports });
+  // PUSH1 — catch-up sweep for push notifications the post-response dispatch missed.
+  const push = await dispatchPendingPushNotifications().catch((error) => {
+    console.error("[web-push] sweep failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+
+  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns, sessionReports, push });
 }

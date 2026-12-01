@@ -8,7 +8,7 @@ import type { LegalDocumentContent } from "./types";
  * témoins », déjà référencée depuis la Politique de confidentialité). */
 export const cookieContentFr: LegalDocumentContent = {
   effectiveDate: "30 août 2026",
-  lastUpdated: "30 novembre 2026",
+  lastUpdated: "1er décembre 2026",
   sections: [
     {
       number: 1,
@@ -252,6 +252,14 @@ export const cookieContentFr: LegalDocumentContent = {
         {
           type: "p",
           text: "FutureTutor n'utilise pas actuellement de service worker comme couche de mise en cache de données privées à usage général.",
+        },
+        {
+          type: "p",
+          text: "Si vous activez les notifications, FutureTutor enregistre dans votre navigateur un petit service worker qui sert uniquement à recevoir et à afficher les notifications push, et à ouvrir la page concernée lorsque vous en touchez une. Il ne met en cache aucune page, aucune donnée de compte ni aucun fichier.",
+        },
+        {
+          type: "p",
+          text: "Pour livrer les notifications push, FutureTutor conserve l'adresse push attribuée par le service push de votre navigateur (par exemple Apple, Google ou Mozilla), les clés de chiffrement qui l'accompagnent, le type de navigateur et la langue choisie. Le contenu des notifications est chiffré avant de transiter par ce service push, qui peut être situé à l'extérieur du Canada. Vous pouvez désactiver les notifications en tout temps depuis la page Notifications ou dans les réglages de votre appareil ou de votre navigateur.",
         },
         {
           type: "p",
@@ -926,6 +934,7 @@ export const cookieContentFr: LegalDocumentContent = {
             ["PostHog (analytique de produit, cartes de clics et relecture de session avec champs masqués)", "Utilisé uniquement sur les pages publiques admissibles, et seulement lorsque le visiteur y a consenti — voir la Partie V"],
             ["Microsoft Clarity", "Non utilisé"],
             ["Mise en cache de données privées par service worker", "Non utilisée actuellement"],
+            ["Notifications push (service worker servant uniquement à afficher les notifications)", "Utilisées seulement si vous activez les notifications"],
           ],
         },
         {

@@ -28,8 +28,8 @@ describe("Privacy Policy content — FG-LEGAL1B", () => {
   });
 
   it("PRIV-05: has the real Last Updated date", () => {
-    expect(privacyContentEn.lastUpdated).toBe("August 30, 2026");
-    expect(privacyContentFr.lastUpdated).toBe("30 août 2026");
+    expect(privacyContentEn.lastUpdated).toBe("December 1, 2026");
+    expect(privacyContentFr.lastUpdated).toBe("1er décembre 2026");
   });
 
   it("PRIVACY_VERSION matches the Effective Date convention", () => {

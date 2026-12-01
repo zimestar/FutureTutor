@@ -1,5 +1,26 @@
 import "server-only";
+import { after } from "next/server";
 import type { Prisma } from "@/generated/prisma/client";
+
+/**
+ * PUSH1 — push the new notification to the user's devices right after the
+ * response (so after the caller's transaction has committed). Outside a
+ * request scope (scripts, tests) `after` throws: the 15-minute cron sweep
+ * sends it instead. Dispatches claim each notification atomically, so
+ * several scheduled runs never push it twice.
+ */
+export function schedulePushDispatch(): void {
+  try {
+    after(async () => {
+      const { dispatchPendingPushNotifications } = await import("@/services/webPush");
+      await dispatchPendingPushNotifications().catch((error) => {
+        console.error("[web-push] dispatch failed", error instanceof Error ? error.message : String(error));
+      });
+    });
+  } catch {
+    // No request scope: the cron sweep covers it.
+  }
+}
 
 /**
  * Notification (Phase A schema) had zero real writers before Phase F —
@@ -44,6 +65,7 @@ export async function notifyUser(
       ],
       skipDuplicates: true,
     });
+    schedulePushDispatch();
     return;
   }
 
@@ -57,4 +79,5 @@ export async function notifyUser(
       metadata: params.metadata,
     },
   });
+  schedulePushDispatch();
 }

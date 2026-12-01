@@ -30,8 +30,8 @@ describe("Cookie Policy content — FG-LEGAL1C", () => {
   });
 
   it("COOKIE-05: has the real Last Updated date", () => {
-    expect(cookieContentEn.lastUpdated).toBe("November 30, 2026");
-    expect(cookieContentFr.lastUpdated).toBe("30 novembre 2026");
+    expect(cookieContentEn.lastUpdated).toBe("December 1, 2026");
+    expect(cookieContentFr.lastUpdated).toBe("1er décembre 2026");
   });
 
   it("COOKIE_POLICY_VERSION matches the Effective Date convention", () => {
@@ -106,7 +106,7 @@ describe("Cookie Policy content — FG-LEGAL1C", () => {
     expect(table).toBeDefined();
     if (table?.type === "table") {
       expect(table.headers).toEqual(["Technology / Purpose", "Current Position"]);
-      expect(table.rows.length).toBe(15);
+      expect(table.rows.length).toBe(16);
       for (const row of table.rows) {
         expect(row.length).toBe(table.headers.length);
       }
@@ -223,10 +223,16 @@ describe("Cookie Policy page + legal navigation surfaces — FG-LEGAL1C", () => 
 });
 
 describe("Cookie Policy technical inventory regression guards — FG-LEGAL1C", () => {
-  it("COOKIE-20: no service worker files exist", () => {
-    expect(existsSync("public/sw.js")).toBe(false);
+  it("COOKIE-20 / PUSH1: the only service worker is push-only and never caches", () => {
+    // PUSH1 — public/sw.js exists for push notifications only (disclosed in
+    // section 10). It must never intercept requests or use the Cache API.
+    const sw = readFileSync("public/sw.js", "utf8");
+    expect(sw).not.toMatch(/addEventListener\(\s*["']fetch["']/);
+    expect(sw).not.toMatch(/\bcaches\./);
+    expect(sw).not.toContain("importScripts");
     expect(existsSync("public/service-worker.js")).toBe(false);
     expect(existsSync("src/app/sw.ts")).toBe(false);
+    expect(JSON.stringify(cookieContentEn)).toContain("used only to receive and display push notifications");
   });
 
   it("COOKIE-22 / DATA-1: only vendors.ts may ever transmit analytics data, and only behind shouldLoadGtm()'s gate", () => {

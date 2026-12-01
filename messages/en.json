@@ -1480,6 +1480,31 @@
     }
   },
   "pwa": {
+    "push": {
+      "cardTitle": "Notifications on this device",
+      "state": {
+        "unsupported": "This browser doesn't support notifications. On a phone, open FutureTutor in Safari (iPhone) or Chrome (Android).",
+        "needsInstall": "On iPhone, notifications work once FutureTutor is added to the Home Screen. Then open FutureTutor from its icon and come back here.",
+        "denied": "Notifications are blocked for FutureTutor. Allow them in your phone or browser settings, then come back here.",
+        "off": "Get your bookings, session reminders, requests and messages on this phone, even when FutureTutor is closed.",
+        "on": "On: you get your bookings, session reminders, requests and messages on this device."
+      },
+      "enable": "Turn on notifications",
+      "disable": "Turn off on this device",
+      "test": "Send a test notification",
+      "enabled": "Done. A test notification is on its way.",
+      "disabled": "Notifications turned off on this device.",
+      "failed": "Couldn't turn on notifications. Check that they're allowed for FutureTutor.",
+      "testSent": "Test notification sent.",
+      "testFailed": "The test notification didn't go out. Try again in a few seconds.",
+      "promptTitle": "Never miss a session",
+      "promptDescription": "Turn on notifications to get your bookings, reminders and messages on this phone.",
+      "promptInstall": "Add FutureTutor to your Home Screen to get notifications on your iPhone:",
+      "iosStep1": "Tap the Share button in Safari.",
+      "iosStep2": "Choose “Add to Home Screen”, then Add.",
+      "iosStep3": "Open FutureTutor from the new icon and turn on notifications.",
+      "later": "Later"
+    },
     "install": {
       "action": "Install FutureTutor",
       "iosTitle": "Add FutureTutor to your Home Screen",

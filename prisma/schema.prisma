@@ -133,6 +133,7 @@ model User {
   messageReportsFiled             MessageReport[]             @relation("MessageReportReporter")
   messageReportsResolved          MessageReport[]             @relation("MessageReportResolvedBy")
   notifications                   Notification[]
+  pushSubscriptions               PushSubscription[]
   notificationPreference          NotificationPreference?
   auditLogs                       AuditLog[]                  @relation("AuditActor")
   bookingStatusChanges            BookingStatusHistory[]      @relation("BookingStatusChangedBy")
@@ -2229,10 +2230,15 @@ model Notification {
   // zero-impact addition for the rest of the notification surface.
   dedupeKey String?             @unique
   createdAt DateTime            @default(now())
+  // PUSH1 — when the web-push dispatcher claimed this notification (sent or
+  // skipped). Null = not yet considered. Reset by messaging when a thread's
+  // unread notification is refreshed by a new message.
+  pushedAt  DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, readAt])
+  @@index([pushedAt, createdAt])
 }
 
 model NotificationPreference {
@@ -3227,4 +3233,25 @@ model SessionReport {
 model SessionReportReminder {
   bookingId String   @id
   sentAt    DateTime @default(now())
+}
+
+// PUSH1 — one row per browser/device that accepted web push notifications
+// (installed PWA on iOS 16.4+, Android, desktop). Deleted when the push
+// service answers 404/410 (subscription gone) or when the user turns it off.
+model PushSubscription {
+  id            String    @id @default(cuid())
+  userId        String
+  endpoint      String    @unique
+  p256dh        String
+  auth          String
+  userAgent     String?
+  /// "fr" | "en" — the page language when the device subscribed.
+  locale        String    @default("fr")
+  createdAt     DateTime  @default(now())
+  lastSuccessAt DateTime?
+  failureCount  Int       @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

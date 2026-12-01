@@ -10,8 +10,13 @@ const layout = readFileSync("src/app/[locale]/layout.tsx", "utf8");
 const launcher = readFileSync("src/app/[locale]/launch/page.tsx", "utf8");
 
 describe("conservative PWA privacy boundary", () => {
-  it("does not install a service worker or introduce a PWA cache package", () => {
-    expect(existsSync("public/sw.js")).toBe(false);
+  it("installs only a push-only service worker and no PWA cache package", () => {
+    // PUSH1 — public/sw.js handles push notifications only: no fetch
+    // interception, no Cache API, so it can never persist private data.
+    const sw = readFileSync("public/sw.js", "utf8");
+    expect(sw).not.toMatch(/addEventListener\(\s*["']fetch["']/);
+    expect(sw).not.toMatch(/\bcaches\./);
+    expect(sw).not.toContain("importScripts");
     expect(existsSync("public/service-worker.js")).toBe(false);
     expect(existsSync("src/app/sw.ts")).toBe(false);
     expect({ ...packageJson.dependencies, ...packageJson.devDependencies }).not.toHaveProperty("next-pwa");
