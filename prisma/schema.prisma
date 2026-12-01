@@ -116,6 +116,13 @@ model User {
   // emails (no request locale available) use it; null falls back to "en".
   preferredLocale String?
 
+  // CAMPAIGNS1 — express consent (CASL) to newsletters and promotional
+  // emails. Opt-in is never pre-checked; opt-out wins until a new opt-in.
+  // Service emails (account, application, platform notices) do not use it.
+  marketingEmailOptInAt     DateTime?
+  marketingEmailOptInSource String?
+  marketingEmailOptOutAt    DateTime?
+
   accounts                        Account[]
   sessions                        Session[]
   studentProfile                  StudentProfile?
@@ -3066,4 +3073,105 @@ model FamilyReferral {
 
   @@index([referrerUserId, status])
   @@index([status])
+}
+
+// CAMPAIGNS1 — email campaigns written in the admin dashboard (block editor,
+// FR/EN), sent to a targeted audience now or at a scheduled time. SERVICE
+// campaigns go to the whole audience; MARKETING campaigns only to users who
+// opted in and did not opt out (CASL), always with a one-click unsubscribe.
+enum EmailCampaignKind {
+  SERVICE
+  MARKETING
+}
+
+enum EmailCampaignStatus {
+  DRAFT
+  SCHEDULED
+  SENDING
+  SENT
+}
+
+enum EmailCampaignRecipientStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model EmailCampaign {
+  id             String              @id @default(cuid())
+  name           String
+  category       String
+  kind           EmailCampaignKind   @default(SERVICE)
+  status         EmailCampaignStatus @default(DRAFT)
+  /// Audience criteria (see src/lib/campaigns/audience.ts), snapshotted into
+  /// recipients when sending starts.
+  audience       Json
+  /// { fr?: { subject, preheader, blocks }, en?: { ... } } (src/lib/campaigns/content.ts)
+  content        Json
+  scheduledAt    DateTime?
+  startedAt      DateTime?
+  sentAt         DateTime?
+  /// Origin the links in the email point to (recorded when scheduled; the
+  /// cron that sends has no request of its own).
+  baseUrl        String?
+  /// Short lease so two senders (cron tick, "send now") never overlap.
+  lockedUntil    DateTime?
+  recipientCount Int                 @default(0)
+  sentCount      Int                 @default(0)
+  failedCount    Int                 @default(0)
+  createdById    String
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  recipients EmailCampaignRecipient[]
+
+  @@index([status, scheduledAt])
+}
+
+model EmailCampaignRecipient {
+  id                String                       @id @default(cuid())
+  campaignId        String
+  userId            String?
+  email             String
+  locale            String
+  firstName         String?
+  status            EmailCampaignRecipientStatus @default(PENDING)
+  providerMessageId String?
+  error             String?
+  sentAt            DateTime?
+  openedAt          DateTime?
+  clickedAt         DateTime?
+  bouncedAt         DateTime?
+  unsubscribedAt    DateTime?
+  createdAt         DateTime                     @default(now())
+
+  campaign EmailCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, email])
+  @@index([campaignId, status])
+  @@index([providerMessageId])
+}
+
+/// A saved audience ("Tuteurs en formation") reused across campaigns.
+model EmailSegment {
+  id          String   @id @default(cuid())
+  name        String
+  criteria    Json
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// Images uploaded for campaigns (public bucket: emails need public URLs).
+model EmailAsset {
+  id           String   @id @default(cuid())
+  storageKey   String   @unique
+  publicUrl    String
+  fileName     String
+  mimeType     String
+  sizeBytes    Int
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
 }

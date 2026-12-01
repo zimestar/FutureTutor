@@ -151,6 +151,11 @@ export function SignupForm({ initialRole = "STUDENT", referralToken, familyRefer
       </label>
       {state?.fieldErrors?.termsAccepted && <p role="alert" className="text-sm text-error">{state.fieldErrors.termsAccepted}</p>}
 
+      <label className="flex items-start gap-2.5 text-sm text-slate">
+        <input type="checkbox" name="marketingOptIn" value="true" className="mt-0.5 size-4 shrink-0 accent-blue" />
+        <span>{t("marketingOptIn")}</span>
+      </label>
+
       <Button type="submit" size="lg" disabled={pending} className="mt-2">
         {pending ? t("submitting") : t("submit")}
       </Button>

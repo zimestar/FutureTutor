@@ -48,10 +48,12 @@ export interface CreateUserForSignupInput {
   termsAcceptedAt?: Date;
   termsAcceptedVersion?: string;
   termsAcceptedLocale?: string;
+  /** CAMPAIGNS1 — the optional, never pre-checked newsletter box (CASL express consent). */
+  marketingEmailOptIn?: boolean;
 }
 
 export async function createUserForSignup(client: SignupClient, input: CreateUserForSignupInput) {
-  const { firstName, lastName, email, passwordHash, role, dateOfBirth, province, tutorSlug, termsAcceptedAt, termsAcceptedVersion, termsAcceptedLocale } = input;
+  const { firstName, lastName, email, passwordHash, role, dateOfBirth, province, tutorSlug, termsAcceptedAt, termsAcceptedVersion, termsAcceptedLocale, marketingEmailOptIn } = input;
   const name = `${firstName} ${lastName}`;
 
   let profileData;
@@ -103,6 +105,7 @@ export async function createUserForSignup(client: SignupClient, input: CreateUse
       termsAcceptedLocale,
       // TUTOR-PIPELINE1 — the signup language is the first known preference.
       preferredLocale: termsAcceptedLocale,
+      ...(marketingEmailOptIn ? { marketingEmailOptInAt: new Date(), marketingEmailOptInSource: "signup" } : {}),
       ...profileData,
     },
   });

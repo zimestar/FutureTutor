@@ -141,6 +141,7 @@ export async function registerAction(
       termsAcceptedAt: new Date(),
       termsAcceptedVersion: TERMS_VERSION,
       termsAcceptedLocale: locale,
+      marketingEmailOptIn: formData.get("marketingOptIn") === "true",
     });
   } catch (error) {
     logAuthFailure("user-profile-create", error);

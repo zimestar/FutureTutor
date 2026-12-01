@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sweepDueSessionReminders, dispatchSessionNotificationsAfterCommit } from "@/services/sessionNotifications";
+import { processDueCampaigns } from "@/services/emailCampaigns";
 
 /**
  * PROD-SESSION-NOTIFICATIONS1 — same shared-secret liveness-sweep pattern
@@ -53,5 +54,12 @@ export async function POST(request: Request) {
     await dispatchSessionNotificationsAfterCommit(bookingId);
   }
 
-  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length } });
+  // CAMPAIGNS1 — scheduled email campaigns ride on this 15-minute tick. Never
+  // allowed to break the session reminders above.
+  const campaigns = await processDueCampaigns().catch((error) => {
+    console.error("[campaigns] tick failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+
+  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns });
 }

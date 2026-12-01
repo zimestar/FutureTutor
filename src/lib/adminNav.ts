@@ -16,6 +16,8 @@ const items: ReadonlyArray<{ key: string; href: string; group: AdminNavGroup; pe
   { key: "adminAssistant", href: "/admin/assistant", group: "overviewGroup", permission: "ADMIN_DASHBOARD_VIEW", superAdminOnly: true },
   // MARKETING1 — acquisition and conversion (shows revenue, hence the payments permission).
   { key: "marketing", href: "/admin/marketing", group: "overviewGroup", permission: "ADMIN_PAYMENTS_READ" },
+  // CAMPAIGNS1 — email campaigns reach every account: super administrator only.
+  { key: "campaigns", href: "/admin/campaigns", group: "overviewGroup", permission: "ADMIN_DASHBOARD_VIEW", superAdminOnly: true },
   // One entry for tutors: the applications board and the full list are two
   // tabs of the same section (see AdminTutorsTabs).
   { key: "tutors", href: "/admin/tutors/pipeline", group: "peopleGroup", permission: "ADMIN_TUTORS_READ", activePrefix: "/admin/tutors" },

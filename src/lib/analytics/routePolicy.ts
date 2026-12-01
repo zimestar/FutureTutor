@@ -25,7 +25,7 @@ const EXCLUDED_PREFIXES = ["/dashboard", "/tutor", "/messages", "/notifications"
 // Real, unauthenticated, but transactional/utility pages — excluded per
 // Phase 6 ("AUTH UTILITY: minimal or excluded"). Matches SEO-1's own
 // noindex list exactly.
-const AUTH_UTILITY_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/check-email"];
+const AUTH_UTILITY_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/check-email", "/email-preferences"];
 
 function stripLocalePrefix(pathname: string): string {
   const segments = pathname.split("/").filter(Boolean);

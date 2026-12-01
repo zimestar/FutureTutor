@@ -1022,6 +1022,7 @@
       "passwordLabel": "Password",
       "passwordHint": "At least 8 characters.",
       "termsAcceptancePrefix": "I agree to the",
+      "marketingOptIn": "I agree to receive FutureTutor news, tips and offers by email (unsubscribe at any time).",
       "termsAcceptanceLink": "Terms of Service",
       "privacyAcknowledgementPrefix": "and acknowledge the",
       "privacyAcknowledgementLink": "Privacy Policy",
@@ -1515,6 +1516,7 @@
     "nav": {
       "overview": "Overview",
       "adminAssistant": "AI assistant",
+      "campaigns": "Email campaigns",
       "assistant": "Ika · AI assistant",
       "safetyReports": "Safety reports",
       "peopleGroup": "Tutors & families",
@@ -5750,6 +5752,193 @@
       "noTranscript": "No transcript yet.",
       "lookFor": "What a strong answer contains",
       "score": "AI score: {score}/5"
+    }
+  },
+  "emailPreferences": {
+    "title": "My email preferences",
+    "description": "Manage the information emails you receive from FutureTutor.",
+    "intro": "Preferences for {email}.",
+    "newsletterTitle": "FutureTutor newsletter and news",
+    "newsletterDescription": "Tips, platform news and offers, a few times a month at most.",
+    "statusSubscribed": "You are subscribed.",
+    "statusUnsubscribed": "You are not subscribed.",
+    "subscribe": "Subscribe",
+    "unsubscribe": "Unsubscribe",
+    "savedSubscribed": "Done: you will receive our news.",
+    "savedUnsubscribed": "Done: you will no longer receive the newsletter.",
+    "invalidLink": "This link is not valid or has expired. Use the link in the latest email you received.",
+    "serviceNote": "Emails about your account (security, bookings, application) will still be sent."
+  },
+  "adminCampaigns": {
+    "title": "Email campaigns",
+    "description": "Prepare, target and schedule your emails and newsletters. Everyone receives the version in their language.",
+    "categories": {
+      "newsletter": "Newsletter",
+      "tutors": "Tutors",
+      "families": "Families",
+      "announcement": "Announcement",
+      "reminder": "Reminder"
+    },
+    "kinds": {
+      "SERVICE": "Service information",
+      "MARKETING": "Newsletter / promotion"
+    },
+    "kindHelp": {
+      "SERVICE": "Information about the account or application (platform update, step to complete). Sent to the whole selected audience.",
+      "MARKETING": "Newsletter, tips or promotion: only sent to people who agreed to receive our news, with an unsubscribe link (anti-spam law)."
+    },
+    "statuses": {
+      "DRAFT": "Draft",
+      "SCHEDULED": "Scheduled",
+      "SENDING": "Sending",
+      "SENT": "Sent"
+    },
+    "roles": {
+      "TUTOR": "Tutors",
+      "STUDENT": "Students",
+      "PARENT": "Parents"
+    },
+    "stages": {
+      "DRAFT": "Sign-up not finished",
+      "TRAINING": "Training / exam",
+      "INTERVIEW": "Interview",
+      "FINAL_REVIEW": "Final review",
+      "APPROVED": "Approved"
+    },
+    "blocks": {
+      "heading": "Heading",
+      "text": "Text",
+      "image": "Image",
+      "button": "Button",
+      "divider": "Divider"
+    },
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today"
+    },
+    "list": {
+      "new": "New campaign",
+      "title": "All campaigns",
+      "empty": "No campaigns yet. Create the first one!",
+      "name": "Campaign",
+      "category": "Category",
+      "status": "Status",
+      "date": "Date",
+      "recipients": "Recipients",
+      "actions": "Actions",
+      "sentOf": "{sent} / {total} sent",
+      "failed": "{count} failed",
+      "duplicate": "Duplicate “{name}”",
+      "delete": "Delete “{name}”",
+      "copySuffix": "(copy)",
+      "deleteTitle": "Delete this draft?",
+      "deleteDescription": "“{name}” will be permanently deleted.",
+      "deleteConfirm": "Delete"
+    },
+    "editor": {
+      "newTitle": "New campaign",
+      "newDescription": "Choose the audience, build the email from blocks and watch the live preview.",
+      "editDescription": "Edit, test, then schedule or send.",
+      "settingsTitle": "1. The campaign",
+      "name": "Internal name",
+      "namePlaceholder": "E.g. Tutor newsletter – December",
+      "category": "Category",
+      "kind": "Email type",
+      "audienceTitle": "2. The audience",
+      "audienceCount": "{total} recipients ({fr} FR · {en} EN)",
+      "audienceExcluded": "{count} account(s) excluded: test addresses, or outside the allowed list on this environment.",
+      "segments": "Segments:",
+      "deleteSegment": "Delete segment {name}",
+      "roles": "Who",
+      "emptyMeansAll": "Nothing selected = everyone.",
+      "tutorStages": "Tutor stage",
+      "languages": "Language",
+      "provinces": "Province",
+      "signedUpAfter": "Signed up from",
+      "signedUpBefore": "Signed up until",
+      "verifiedOnly": "Confirmed email only",
+      "segmentNamePlaceholder": "Segment name (e.g. Tutors in training)",
+      "saveSegment": "Save as segment",
+      "contentTitle": "3. The content",
+      "languageReady": "ready",
+      "languageHelp": "Fill in French and English. If one language stays empty, everyone receives the other.",
+      "copyFrom": "Start from the {language} version",
+      "subject": "Subject",
+      "subjectPlaceholder": "E.g. '{{prenom}}', your training is waiting",
+      "preheader": "Preview text (shown after the subject in the inbox)",
+      "preheaderPlaceholder": "One sentence that makes people open it",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeBlock": "Remove this block",
+      "headingPlaceholder": "Heading",
+      "textPlaceholder": "Hello '{{prenom}}',\n\nYour message…",
+      "textHelp": "**bold** · [link text](https://…) · '{{prenom}}' = recipient's first name · blank line = new paragraph",
+      "noImage": "No image yet",
+      "upload": "Upload an image",
+      "uploading": "Uploading…",
+      "library": "Image library",
+      "altPlaceholder": "Image description (accessibility)",
+      "imageLinkPlaceholder": "Link when the image is clicked (optional, https://…)",
+      "buttonLabelPlaceholder": "Button text",
+      "addBlock": "Add:",
+      "sendTitle": "4. Test and send",
+      "scheduledFor": "Scheduled for {date} (Alberta time)",
+      "saveDraft": "Save draft",
+      "sendTest": "Send me a test",
+      "scheduleAt": "Schedule for (Alberta time)",
+      "scheduleHelp": "Sent at most 15 minutes after the chosen time.",
+      "schedule": "Schedule",
+      "reschedule": "Change the date",
+      "sendNow": "Send now",
+      "unschedule": "Unschedule"
+    },
+    "preview": {
+      "title": "Preview",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "noSubject": "(subject)",
+      "noPreheader": "(preview text)"
+    },
+    "confirmNow": {
+      "title": "Send now?",
+      "description": "The campaign goes out right away to {count} recipient(s). This cannot be undone.",
+      "confirm": "Yes, send",
+      "cancel": "Cancel"
+    },
+    "report": {
+      "recipients": "Recipients",
+      "sent": "Sent",
+      "failed": "Failed",
+      "unsubscribed": "Unsubscribes",
+      "sentAt": "Sent on {date}",
+      "startedAt": "Sending started on {date}",
+      "statsLater": "Opens and clicks arrive in step 2.",
+      "failures": "{count} failed delivery(ies)"
+    },
+    "notices": {
+      "saved": "Draft saved.",
+      "testSent": "Test sent to {to} ({languages}).",
+      "scheduled": "Campaign scheduled for {count} recipient(s).",
+      "unscheduled": "The campaign is back to draft.",
+      "segmentSaved": "Segment saved."
+    },
+    "errors": {
+      "forbidden": "Reserved to the super administrator.",
+      "invalidInput": "Some fields are not valid (links and images must start with https://).",
+      "invalidDate": "Pick a valid date and time.",
+      "notEditable": "This campaign can no longer be edited.",
+      "notReady": "Add at least a subject and one content block.",
+      "emptyAudience": "No recipient matches this audience.",
+      "pastDate": "The chosen date has already passed.",
+      "notScheduled": "This campaign is not scheduled.",
+      "emailDisabled": "Email delivery is not configured on this environment.",
+      "empty": "Empty file.",
+      "tooLarge": "Image too large (5 MB max).",
+      "unsupported": "Unsupported format (JPG, PNG, GIF or WebP).",
+      "storage": "Image storage is not responding. Try again.",
+      "notFound": "Campaign not found.",
+      "unexpected": "An unexpected error occurred."
     }
   }
 }

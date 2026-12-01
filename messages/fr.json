@@ -1022,6 +1022,7 @@
       "passwordLabel": "Mot de passe",
       "passwordHint": "Au moins 8 caractères.",
       "termsAcceptancePrefix": "J'accepte les",
+      "marketingOptIn": "J'accepte de recevoir les nouvelles, conseils et offres de FutureTutor par courriel (désabonnement possible en tout temps).",
       "termsAcceptanceLink": "Conditions d'utilisation",
       "privacyAcknowledgementPrefix": "et je reconnais la",
       "privacyAcknowledgementLink": "Politique de confidentialité",
@@ -1515,6 +1516,7 @@
     "nav": {
       "overview": "Aperçu",
       "adminAssistant": "Assistant IA",
+      "campaigns": "Campagnes courriel",
       "assistant": "Ika · Assistant IA",
       "safetyReports": "Signalements de sécurité",
       "peopleGroup": "Tuteurs et familles",
@@ -5750,6 +5752,193 @@
       "noTranscript": "Pas encore de transcription.",
       "lookFor": "Ce qu'une bonne réponse contient",
       "score": "Note IA : {score}/5"
+    }
+  },
+  "emailPreferences": {
+    "title": "Mes préférences de courriel",
+    "description": "Gérez les courriels d'information que vous recevez de FutureTutor.",
+    "intro": "Préférences pour l'adresse {email}.",
+    "newsletterTitle": "Infolettre et nouveautés FutureTutor",
+    "newsletterDescription": "Conseils, nouveautés de la plateforme et offres, quelques fois par mois au maximum.",
+    "statusSubscribed": "Vous êtes abonné(e).",
+    "statusUnsubscribed": "Vous n'êtes pas abonné(e).",
+    "subscribe": "M'abonner",
+    "unsubscribe": "Me désabonner",
+    "savedSubscribed": "C'est noté : vous recevrez nos nouvelles.",
+    "savedUnsubscribed": "C'est noté : vous ne recevrez plus l'infolettre.",
+    "invalidLink": "Ce lien n'est pas valide ou a expiré. Utilisez le lien du dernier courriel reçu.",
+    "serviceNote": "Les courriels liés à votre compte (sécurité, réservations, candidature) continuent d'être envoyés."
+  },
+  "adminCampaigns": {
+    "title": "Campagnes courriel",
+    "description": "Préparez, ciblez et programmez vos courriels et infolettres. Chaque personne reçoit la version dans sa langue.",
+    "categories": {
+      "newsletter": "Infolettre",
+      "tutors": "Tuteurs",
+      "families": "Familles",
+      "announcement": "Annonce",
+      "reminder": "Relance"
+    },
+    "kinds": {
+      "SERVICE": "Information de service",
+      "MARKETING": "Infolettre / promotion"
+    },
+    "kindHelp": {
+      "SERVICE": "Information liée au compte ou à la candidature (mise à jour de la plateforme, étape à compléter). Envoyée à toute l'audience choisie.",
+      "MARKETING": "Infolettre, conseils ou promotion : envoyée seulement aux personnes qui ont accepté de recevoir nos nouvelles, avec un lien de désabonnement (loi anti-pourriel)."
+    },
+    "statuses": {
+      "DRAFT": "Brouillon",
+      "SCHEDULED": "Programmée",
+      "SENDING": "Envoi en cours",
+      "SENT": "Envoyée"
+    },
+    "roles": {
+      "TUTOR": "Tuteurs",
+      "STUDENT": "Élèves",
+      "PARENT": "Parents"
+    },
+    "stages": {
+      "DRAFT": "Inscription non terminée",
+      "TRAINING": "En formation / examen",
+      "INTERVIEW": "Entrevue",
+      "FINAL_REVIEW": "Revue finale",
+      "APPROVED": "Approuvés"
+    },
+    "blocks": {
+      "heading": "Titre",
+      "text": "Texte",
+      "image": "Image",
+      "button": "Bouton",
+      "divider": "Séparateur"
+    },
+    "calendar": {
+      "previous": "Mois précédent",
+      "next": "Mois suivant",
+      "today": "Aujourd'hui"
+    },
+    "list": {
+      "new": "Nouvelle campagne",
+      "title": "Toutes les campagnes",
+      "empty": "Aucune campagne pour l'instant. Créez la première !",
+      "name": "Campagne",
+      "category": "Catégorie",
+      "status": "Statut",
+      "date": "Date",
+      "recipients": "Destinataires",
+      "actions": "Actions",
+      "sentOf": "{sent} / {total} envoyés",
+      "failed": "{count} échecs",
+      "duplicate": "Dupliquer « {name} »",
+      "delete": "Supprimer « {name} »",
+      "copySuffix": "(copie)",
+      "deleteTitle": "Supprimer ce brouillon ?",
+      "deleteDescription": "« {name} » sera supprimé définitivement.",
+      "deleteConfirm": "Supprimer"
+    },
+    "editor": {
+      "newTitle": "Nouvelle campagne",
+      "newDescription": "Choisissez l'audience, composez le courriel en blocs et regardez l'aperçu en direct.",
+      "editDescription": "Modifiez, testez, puis programmez ou envoyez.",
+      "settingsTitle": "1. La campagne",
+      "name": "Nom interne",
+      "namePlaceholder": "Ex. Infolettre tuteurs – décembre",
+      "category": "Catégorie",
+      "kind": "Type d'envoi",
+      "audienceTitle": "2. L'audience",
+      "audienceCount": "{total} destinataires ({fr} FR · {en} EN)",
+      "audienceExcluded": "{count} compte(s) exclu(s) : adresses de test, ou hors de la liste autorisée sur cet environnement.",
+      "segments": "Segments :",
+      "deleteSegment": "Supprimer le segment {name}",
+      "roles": "Qui",
+      "emptyMeansAll": "Rien de coché = tout le monde.",
+      "tutorStages": "Étape des tuteurs",
+      "languages": "Langue",
+      "provinces": "Province",
+      "signedUpAfter": "Inscrits depuis le",
+      "signedUpBefore": "Inscrits jusqu'au",
+      "verifiedOnly": "Courriel confirmé seulement",
+      "segmentNamePlaceholder": "Nom du segment (ex. Tuteurs en formation)",
+      "saveSegment": "Enregistrer comme segment",
+      "contentTitle": "3. Le contenu",
+      "languageReady": "prête",
+      "languageHelp": "Remplissez le français et l'anglais. Si une langue reste vide, tout le monde reçoit l'autre.",
+      "copyFrom": "Partir de la version {language}",
+      "subject": "Objet",
+      "subjectPlaceholder": "Ex. '{{prenom}}', votre formation vous attend",
+      "preheader": "Texte d'aperçu (affiché après l'objet dans la boîte de réception)",
+      "preheaderPlaceholder": "Une phrase qui donne envie d'ouvrir",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "removeBlock": "Retirer ce bloc",
+      "headingPlaceholder": "Titre",
+      "textPlaceholder": "Bonjour '{{prenom}}',\n\nVotre message…",
+      "textHelp": "**gras** · [texte du lien](https://…) · '{{prenom}}' = prénom du destinataire · ligne vide = nouveau paragraphe",
+      "noImage": "Aucune image pour l'instant",
+      "upload": "Téléverser une image",
+      "uploading": "Téléversement…",
+      "library": "Bibliothèque d'images",
+      "altPlaceholder": "Description de l'image (accessibilité)",
+      "imageLinkPlaceholder": "Lien au clic sur l'image (optionnel, https://…)",
+      "buttonLabelPlaceholder": "Texte du bouton",
+      "addBlock": "Ajouter :",
+      "sendTitle": "4. Tester et envoyer",
+      "scheduledFor": "Programmée le {date} (heure de l'Alberta)",
+      "saveDraft": "Enregistrer le brouillon",
+      "sendTest": "M'envoyer un test",
+      "scheduleAt": "Programmer pour le (heure de l'Alberta)",
+      "scheduleHelp": "Envoyée au plus tard 15 minutes après l'heure choisie.",
+      "schedule": "Programmer",
+      "reschedule": "Modifier la date",
+      "sendNow": "Envoyer maintenant",
+      "unschedule": "Déprogrammer"
+    },
+    "preview": {
+      "title": "Aperçu",
+      "desktop": "Ordinateur",
+      "mobile": "Mobile",
+      "noSubject": "(objet)",
+      "noPreheader": "(texte d'aperçu)"
+    },
+    "confirmNow": {
+      "title": "Envoyer maintenant ?",
+      "description": "La campagne part tout de suite vers {count} destinataire(s). Ce n'est pas réversible.",
+      "confirm": "Oui, envoyer",
+      "cancel": "Annuler"
+    },
+    "report": {
+      "recipients": "Destinataires",
+      "sent": "Envoyés",
+      "failed": "Échecs",
+      "unsubscribed": "Désabonnements",
+      "sentAt": "Envoyée le {date}",
+      "startedAt": "Envoi commencé le {date}",
+      "statsLater": "Les ouvertures et les clics arrivent à l'étape 2.",
+      "failures": "{count} envoi(s) en échec"
+    },
+    "notices": {
+      "saved": "Brouillon enregistré.",
+      "testSent": "Test envoyé à {to} ({languages}).",
+      "scheduled": "Campagne programmée pour {count} destinataire(s).",
+      "unscheduled": "La campagne est revenue en brouillon.",
+      "segmentSaved": "Segment enregistré."
+    },
+    "errors": {
+      "forbidden": "Réservé au super administrateur.",
+      "invalidInput": "Certains champs ne sont pas valides (les liens et images doivent commencer par https://).",
+      "invalidDate": "Choisissez une date et une heure valides.",
+      "notEditable": "Cette campagne ne peut plus être modifiée.",
+      "notReady": "Ajoutez au moins un objet et un bloc de contenu.",
+      "emptyAudience": "Aucun destinataire ne correspond à cette audience.",
+      "pastDate": "La date choisie est déjà passée.",
+      "notScheduled": "Cette campagne n'est pas programmée.",
+      "emailDisabled": "L'envoi de courriels n'est pas configuré sur cet environnement.",
+      "empty": "Fichier vide.",
+      "tooLarge": "Image trop lourde (5 Mo maximum).",
+      "unsupported": "Format non pris en charge (JPG, PNG, GIF ou WebP).",
+      "storage": "Le stockage des images ne répond pas. Réessayez.",
+      "notFound": "Campagne introuvable.",
+      "unexpected": "Une erreur inattendue est survenue."
     }
   }
 }
