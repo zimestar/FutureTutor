@@ -15,6 +15,19 @@ import { getResendClient } from "./resendClient";
 export class ResendWebhookSecretMissingError extends Error {}
 export class ResendWebhookSignatureInvalidError extends Error {}
 
+/**
+ * Resend delivers webhooks through Svix, which signs with `svix-id` /
+ * `svix-timestamp` / `svix-signature`; the Standard Webhooks names
+ * (`webhook-*`) carry the same values. Either set is accepted.
+ */
+export function readWebhookSignatureHeaders(headers: Headers): { id: string | null; timestamp: string | null; signature: string | null } {
+  return {
+    id: headers.get("webhook-id") ?? headers.get("svix-id"),
+    timestamp: headers.get("webhook-timestamp") ?? headers.get("svix-timestamp"),
+    signature: headers.get("webhook-signature") ?? headers.get("svix-signature"),
+  };
+}
+
 export function isResendWebhookSecretConfigured(): boolean {
   return Boolean(process.env.RESEND_WEBHOOK_SECRET);
 }
@@ -34,9 +47,7 @@ export function verifyResendWebhookSignature(params: { rawBody: string; headers:
     throw new ResendWebhookSecretMissingError("RESEND_WEBHOOK_SECRET is not configured");
   }
 
-  const id = params.headers.get("webhook-id");
-  const timestamp = params.headers.get("webhook-timestamp");
-  const signature = params.headers.get("webhook-signature");
+  const { id, timestamp, signature } = readWebhookSignatureHeaders(params.headers);
   if (!id || !timestamp || !signature) {
     throw new ResendWebhookSignatureInvalidError("Missing required webhook signature headers");
   }

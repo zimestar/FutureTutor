@@ -5,6 +5,7 @@ import {
   isResendWebhookSecretConfigured,
   ResendWebhookSecretMissingError,
   ResendWebhookSignatureInvalidError,
+  readWebhookSignatureHeaders,
 } from "@/lib/email/resendWebhookSignature";
 import { processResendWebhookEvent } from "@/lib/lifecycle/reminders/emailEventCorrelation";
 import { recordCampaignEmailEvent } from "@/services/campaignEmailEvents";
@@ -33,9 +34,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "RESEND_WEBHOOK_SECRET is not configured" }, { status: 500 });
   }
 
-  const webhookId = request.headers.get("webhook-id");
-  const webhookTimestamp = request.headers.get("webhook-timestamp");
-  const webhookSignature = request.headers.get("webhook-signature");
+  const { id: webhookId, timestamp: webhookTimestamp, signature: webhookSignature } = readWebhookSignatureHeaders(request.headers);
   if (!webhookId || !webhookTimestamp || !webhookSignature) {
     return NextResponse.json({ error: "Invalid webhook request" }, { status: 400 });
   }
