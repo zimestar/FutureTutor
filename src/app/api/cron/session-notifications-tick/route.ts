@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { sweepDueSessionReminders, dispatchSessionNotificationsAfterCommit } from "@/services/sessionNotifications";
 import { processDueCampaigns } from "@/services/emailCampaigns";
+import { sendSessionReportReminders } from "@/services/sessionReports";
 
 /**
  * PROD-SESSION-NOTIFICATIONS1 — same shared-secret liveness-sweep pattern
@@ -61,5 +62,11 @@ export async function POST(request: Request) {
     return null;
   });
 
-  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns });
+  // SESSION-REPORT1 — one reminder per late post-session report.
+  const sessionReports = await sendSessionReportReminders().catch((error) => {
+    console.error("[session-report] reminders failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+
+  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns, sessionReports });
 }

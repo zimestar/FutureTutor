@@ -1823,6 +1823,11 @@
           }
         }
       },
+      "reports": {
+        "title": "Comptes rendus à remplir ({count})",
+        "description": "Les parents attendent votre compte rendu après chaque séance avec leur enfant. À remplir dans les 24 heures.",
+        "cta": "Remplir"
+      },
       "workAuthorization": {
         "descriptionApproved": "Nous devons confirmer que chaque tuteur de la plateforme a le droit de travailler au Canada, y compris les tuteurs déjà approuvés. Indiquez votre situation et déposez une preuve dès maintenant pour continuer à recevoir des réservations sans interruption.",
         "later": "Plus tard",
@@ -4167,6 +4172,10 @@
     }
   },
   "sessionExperience": {
+    "report": {
+      "pendingTitle": "Compte rendu à venir",
+      "pendingDescription": "Le tuteur rédige le compte rendu de la séance de {name}. Vous le recevrez aussi par courriel."
+    },
     "eyebrow": "Séance de tutorat",
     "subtitle": "Séance avec {name}",
     "viewSession": "Voir la séance",
@@ -5996,6 +6005,63 @@
       "storage": "Le stockage des images ne répond pas. Réessayez.",
       "notFound": "Campagne introuvable.",
       "unexpected": "Une erreur inattendue est survenue."
+    }
+  },
+  "sessionReport": {
+    "form": {
+      "title": "Compte rendu pour les parents",
+      "description": "Les parents de {name} reçoivent ce compte rendu par courriel. Deux minutes suffisent.",
+      "topics": "Notions travaillées",
+      "topicsPlaceholder": "Ex. Fractions équivalentes, problèmes écrits",
+      "engagement": "Participation de {name}",
+      "understanding": "Compréhension",
+      "homeworkQuestion": "Avez-vous donné des devoirs ou exercices ?",
+      "yes": "Oui",
+      "no": "Non",
+      "homeworkPlaceholder": "Lesquels ? Ex. Exercices 4 à 8, page 32",
+      "summary": "Résumé de la séance pour les parents",
+      "summaryPlaceholder": "Ce que {name} a fait, ses réussites, ce qui reste à travailler…",
+      "nextSteps": "Prochaine étape suggérée (optionnel)",
+      "nextStepsPlaceholder": "Ex. Revoir les fractions avant le prochain contrôle",
+      "submit": "Envoyer le compte rendu",
+      "sending": "Envoi…",
+      "privacy": "Visible seulement par les parents de l'élève et l'équipe FutureTutor.",
+      "sent": "Compte rendu envoyé aux parents de {name}. Merci !"
+    },
+    "engagementScale": {
+      "1": "Très peu",
+      "2": "Peu",
+      "3": "Correcte",
+      "4": "Bonne",
+      "5": "Excellente"
+    },
+    "understandingScale": {
+      "MASTERED": "Notions acquises",
+      "PROGRESSING": "En progrès",
+      "NEEDS_REVIEW": "À revoir"
+    },
+    "view": {
+      "title": "Compte rendu de la séance",
+      "by": "Rédigé par {name} le {date}",
+      "topics": "Notions travaillées",
+      "engagement": "Participation",
+      "understanding": "Compréhension",
+      "homework": "Devoirs",
+      "noHomework": "Aucun",
+      "nextSteps": "Prochaine étape",
+      "summary": "Résumé"
+    },
+    "errors": {
+      "notTutor": "Seul le tuteur de cette séance peut rédiger le compte rendu.",
+      "notRequired": "Aucun compte rendu n'est demandé pour cette séance.",
+      "notEnded": "Le compte rendu se remplit une fois la séance terminée.",
+      "alreadySubmitted": "Le compte rendu de cette séance a déjà été envoyé.",
+      "summaryTooShort": "Le résumé doit faire au moins 20 caractères.",
+      "topicsRequired": "Indiquez les notions travaillées.",
+      "homeworkRequired": "Précisez les devoirs donnés.",
+      "invalidInput": "Vérifiez les réponses du formulaire.",
+      "notFound": "Séance introuvable.",
+      "unexpected": "Une erreur est survenue. Réessayez."
     }
   }
 }

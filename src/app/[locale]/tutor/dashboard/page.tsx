@@ -9,6 +9,8 @@ import { TutorApplicationTimeline } from "@/components/dashboard/TutorApplicatio
 import { TutorAgreementBanner } from "@/components/dashboard/TutorAgreementBanner";
 import { TutorSetupGuide } from "@/components/dashboard/TutorSetupGuide";
 import { WorkAuthorizationPrompt } from "@/components/dashboard/WorkAuthorizationPrompt";
+import { pendingSessionReports } from "@/services/sessionReports";
+import { ClipboardCheck } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
@@ -199,6 +201,8 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
       )
     : null;
 
+  const pendingReports = tutorProfile ? await pendingSessionReports(tutorProfile.id) : [];
+
   return (
     <DashboardShell navItems={tutorNavItems(tNav, status)} userName={user.name ?? ""} userImage={userImage}>
       <DashboardHero
@@ -235,6 +239,28 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
         payoutsNeedVerification={tutorProfile?.stripeConnectStatus === "RESTRICTED" || tutorProfile?.stripeConnectStatus === "DISABLED"}
         allowPopup={!workAuthorizationMissing}
       />
+
+      {/* SESSION-REPORT1 — reports owed to parents after recent sessions. */}
+      {pendingReports.length > 0 && (
+        <Surface className="mt-6 border-2 border-coral/40" aria-labelledby="pending-reports-title">
+          <h2 id="pending-reports-title" className="flex items-center gap-2 text-lg font-extrabold text-navy">
+            <ClipboardCheck className="size-5 text-coral" aria-hidden="true" />
+            {t("reports.title", { count: pendingReports.length })}
+          </h2>
+          <p className="mt-1 text-sm leading-6 text-text-secondary">{t("reports.description")}</p>
+          <ul className="mt-4 divide-y divide-neutral-100">
+            {pendingReports.map((r) => (
+              <li key={r.bookingId} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <span className="text-sm text-navy">
+                  <span className="font-bold">{r.learnerFirstName}</span> · {tSubjects(r.subjectSlug)} ·{" "}
+                  {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: r.timezone }).format(r.startAt)}
+                </span>
+                <Button href={`/session/${r.bookingId}#session-report`} size="sm">{t("reports.cta")}</Button>
+              </li>
+            ))}
+          </ul>
+        </Surface>
+      )}
 
       <div className="reveal-stagger mt-8 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
         <Surface className="border-blue-100 bg-blue-50 xl:row-span-2" aria-labelledby="next-booking-title">

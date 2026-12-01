@@ -1823,6 +1823,11 @@
           }
         }
       },
+      "reports": {
+        "title": "Session reports to write ({count})",
+        "description": "Parents expect your report after each session with their child. Please complete it within 24 hours.",
+        "cta": "Write it"
+      },
       "workAuthorization": {
         "descriptionApproved": "We need to confirm that every tutor on the platform has the right to work in Canada, including tutors already approved. State your situation and upload proof now to keep receiving bookings without interruption.",
         "later": "Later",
@@ -4167,6 +4172,10 @@
     }
   },
   "sessionExperience": {
+    "report": {
+      "pendingTitle": "Report on its way",
+      "pendingDescription": "The tutor is writing the report for {name}'s session. You'll also receive it by email."
+    },
     "eyebrow": "Tutoring session",
     "subtitle": "Session with {name}",
     "viewSession": "View session",
@@ -5996,6 +6005,63 @@
       "storage": "Image storage is not responding. Try again.",
       "notFound": "Campaign not found.",
       "unexpected": "An unexpected error occurred."
+    }
+  },
+  "sessionReport": {
+    "form": {
+      "title": "Report for the parents",
+      "description": "{name}'s parents receive this report by email. Two minutes are enough.",
+      "topics": "Topics covered",
+      "topicsPlaceholder": "E.g. Equivalent fractions, word problems",
+      "engagement": "{name}'s engagement",
+      "understanding": "Understanding",
+      "homeworkQuestion": "Did you give homework or exercises?",
+      "yes": "Yes",
+      "no": "No",
+      "homeworkPlaceholder": "Which ones? E.g. Exercises 4 to 8, page 32",
+      "summary": "Session summary for the parents",
+      "summaryPlaceholder": "What {name} did, their successes, what still needs work…",
+      "nextSteps": "Suggested next step (optional)",
+      "nextStepsPlaceholder": "E.g. Review fractions before the next test",
+      "submit": "Send the report",
+      "sending": "Sending…",
+      "privacy": "Visible only to the learner's parents and the FutureTutor team.",
+      "sent": "Report sent to {name}'s parents. Thank you!"
+    },
+    "engagementScale": {
+      "1": "Very low",
+      "2": "Low",
+      "3": "Fair",
+      "4": "Good",
+      "5": "Excellent"
+    },
+    "understandingScale": {
+      "MASTERED": "Understood well",
+      "PROGRESSING": "Making progress",
+      "NEEDS_REVIEW": "Needs review"
+    },
+    "view": {
+      "title": "Session report",
+      "by": "Written by {name} on {date}",
+      "topics": "Topics covered",
+      "engagement": "Engagement",
+      "understanding": "Understanding",
+      "homework": "Homework",
+      "noHomework": "None",
+      "nextSteps": "Next step",
+      "summary": "Summary"
+    },
+    "errors": {
+      "notTutor": "Only this session's tutor can write the report.",
+      "notRequired": "No report is needed for this session.",
+      "notEnded": "The report is written once the session has ended.",
+      "alreadySubmitted": "The report for this session was already sent.",
+      "summaryTooShort": "The summary needs at least 20 characters.",
+      "topicsRequired": "Enter the topics covered.",
+      "homeworkRequired": "Specify the homework given.",
+      "invalidInput": "Check the form answers.",
+      "notFound": "Session not found.",
+      "unexpected": "Something went wrong. Try again."
     }
   }
 }

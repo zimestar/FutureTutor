@@ -3191,3 +3191,40 @@ model EmailAsset {
 
   @@index([createdAt])
 }
+
+// SESSION-REPORT1 — after a session with a learner linked to a parent
+// account, the tutor writes a short report for the parent(s): what was
+// covered, engagement, understanding, homework, a free summary and the next
+// step. One report per booking; parents get it by email and on the session
+// page. Learners without an active guardian relationship need none.
+enum SessionReportUnderstanding {
+  MASTERED
+  PROGRESSING
+  NEEDS_REVIEW
+}
+
+model SessionReport {
+  id                  String                     @id @default(cuid())
+  bookingId           String                     @unique
+  tutorProfileId      String
+  studentProfileId    String
+  topics              String
+  /// 1 (not engaged) to 5 (very engaged).
+  engagement          Int
+  understanding       SessionReportUnderstanding
+  /// Null when no homework was given.
+  homework            String?                    @db.Text
+  summary             String                     @db.Text
+  nextSteps           String?                    @db.Text
+  submittedAt         DateTime                   @default(now())
+  guardiansNotifiedAt DateTime?
+
+  @@index([tutorProfileId, submittedAt])
+  @@index([studentProfileId, submittedAt])
+}
+
+/// One reminder email per booking when the report is late.
+model SessionReportReminder {
+  bookingId String   @id
+  sentAt    DateTime @default(now())
+}

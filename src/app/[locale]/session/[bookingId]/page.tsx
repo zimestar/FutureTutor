@@ -7,6 +7,9 @@ import { SessionCheckInPanel } from "@/components/session/SessionCheckInPanel";
 import { SessionGraceCountdown } from "@/components/session/SessionGraceCountdown";
 import { SessionCompletionBoundary } from "@/components/session/SessionCompletionBoundary";
 import { SessionInterruptionPanel } from "@/components/session/SessionInterruptionPanel";
+import { SessionReportForm } from "@/components/session/SessionReportForm";
+import { SessionReportView } from "@/components/session/SessionReportView";
+import { sessionReportState } from "@/services/sessionReports";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
@@ -103,6 +106,15 @@ export default async function SessionPage({ params }: { params: Promise<{ locale
     closesAt: new Date(context.scheduledEndAt.getTime() + VIDEO_ACCESS_GRACE_MS_AFTER_END),
   });
 
+  // SESSION-REPORT1 — the tutor's report for the parent(s) of a linked learner.
+  const reportState = await sessionReportState(context.bookingId);
+  const reportTutorName = reportState?.report
+    ? (await db.booking.findUnique({ where: { id: context.bookingId }, select: { tutorProfile: { select: { user: { select: { name: true } } } } } }))?.tutorProfile.user.name ?? ""
+    : "";
+  const showReportForm = context.viewerRole === "TUTOR_OWNER" && reportState?.required && reportState.ended && !reportState.report;
+  const showReport = Boolean(reportState?.report) && (context.viewerRole === "TUTOR_OWNER" || context.viewerRole === "GUARDIAN");
+  const showReportPending = context.viewerRole === "GUARDIAN" && reportState?.required && reportState.ended && !reportState.report;
+
   return (
     <DashboardShell navItems={navItems} userName={session.user.name ?? ""}>
       <PageHeader
@@ -114,6 +126,13 @@ export default async function SessionPage({ params }: { params: Promise<{ locale
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
         <div className="space-y-6">
+          {showReportForm && <SessionReportForm bookingId={context.bookingId} learnerFirstName={context.representedLearner.firstName} />}
+          {showReport && reportState?.report && <SessionReportView locale={locale} report={reportState.report} tutorName={reportTutorName} />}
+          {showReportPending && (
+            <Alert tone="pending" title={t("report.pendingTitle")}>
+              <p>{t("report.pendingDescription", { name: context.representedLearner.firstName })}</p>
+            </Alert>
+          )}
           {context.mode === "ONLINE" && !terminalSession && (
             <Surface aria-labelledby="video-classroom-title">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

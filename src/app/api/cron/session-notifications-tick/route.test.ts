@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
 
 // CAMPAIGNS1 — scheduled email campaigns ride on this tick.
 vi.mock("@/services/emailCampaigns", () => ({ processDueCampaigns: mocks.processDueCampaigns }));
+vi.mock("@/services/sessionReports", () => ({ sendSessionReportReminders: vi.fn().mockResolvedValue({ reminded: 0 }) }));
 
 vi.mock("@/services/sessionNotifications", () => ({
   sweepDueSessionReminders: mocks.sweepDueSessionReminders,
@@ -74,7 +75,7 @@ describe("POST /api/cron/session-notifications-tick", () => {
     expect(mocks.dispatchSessionNotificationsAfterCommit).toHaveBeenCalledWith("booking-1");
     expect(mocks.dispatchSessionNotificationsAfterCommit).toHaveBeenCalledWith("booking-2");
     const body = await response.json();
-    expect(body).toEqual({ ok: true, reminders: { bookingsTouched: 2 }, campaigns: { campaigns: 0, sent: 0, failed: 0 } });
+    expect(body).toEqual({ ok: true, reminders: { bookingsTouched: 2 }, campaigns: { campaigns: 0, sent: 0, failed: 0 }, sessionReports: { reminded: 0 } });
     expect(mocks.processDueCampaigns).toHaveBeenCalledTimes(1);
   });
 
