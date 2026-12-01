@@ -65,6 +65,8 @@ function fakeTx() {
   return {
     tutorProfile: {
       findUniqueOrThrow: mocks.tutorProfileFindUniqueOrThrow,
+      // WORKAUTH1 — hasApprovedWorkAuthorization reads the declared status.
+      findUnique: mocks.tutorProfileFindUniqueOrThrow,
       update: mocks.tutorProfileUpdate,
     },
     tutorSubject: { count: mocks.tutorSubjectCount },
@@ -140,6 +142,7 @@ describe("item 1/2 — meaningful Admin/Super Admin transitions create notificat
       headline: "h",
       bio: "b",
       tutorAgreementAcceptedAt: new Date(),
+      workAuthorizationStatus: "CITIZEN",
     });
     mocks.tutorSubjectCount.mockResolvedValue(1);
     mocks.tutorLevelCount.mockResolvedValue(1);
@@ -475,7 +478,7 @@ it("item 15 — sendToFinalReview fires FINAL_REVIEW_STARTED", async () => {
 });
 
 it("item 16 — approveTutor fires APPLICATION_APPROVED, still calls calculateInitialTutorScore, and still dispatches", async () => {
-  mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({ ...TUTOR, applicationStatus: "FINAL_REVIEW" });
+  mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({ ...TUTOR, applicationStatus: "FINAL_REVIEW", workAuthorizationStatus: "CITIZEN" });
   mocks.tutorDocumentCount.mockResolvedValue(1);
   mocks.tutorInterviewFindFirst.mockResolvedValue({
     id: "interview-1",

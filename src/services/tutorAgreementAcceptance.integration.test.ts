@@ -170,7 +170,19 @@ describe("FG-LEGAL2 — submitApplication requires Tutor Agreement acceptance", 
     const { user, tutor } = await createDraftTutor();
     await db.tutorProfile.update({
       where: { id: tutor.id },
-      data: { tutorAgreementAcceptedAt: new Date(), tutorAgreementAcceptedVersion: "2026-08-30", tutorAgreementAcceptedLocale: "fr" },
+      data: { tutorAgreementAcceptedAt: new Date(), tutorAgreementAcceptedVersion: "2026-08-30", tutorAgreementAcceptedLocale: "fr", workAuthorizationStatus: "CITIZEN" },
+    });
+    // WORKAUTH1 — submission also requires proof of the right to work in Canada.
+    await db.tutorDocument.create({
+      data: {
+        tutorProfileId: tutor.id,
+        type: "WORK_AUTHORIZATION",
+        storageKey: `${user.id}/${randomUUID()}.pdf`,
+        originalFileName: "passport.pdf",
+        mimeType: "application/pdf",
+        sizeBytes: 1024,
+        status: "UPLOADED",
+      },
     });
     // TUTOR-PIPELINE1 — submission also requires proof of education.
     await db.tutorDocument.create({

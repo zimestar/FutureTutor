@@ -16,18 +16,22 @@ import { submitTutorApplicationAction } from "@/lib/actions/tutorProfile";
 export function TutorApplicationSubmitPanel({
   profileComplete,
   hasEducationDocument,
+  hasWorkAuthorization,
 }: {
   profileComplete: boolean;
   hasEducationDocument: boolean;
+  /** WORKAUTH1 — declared right to work in Canada + proof uploaded. */
+  hasWorkAuthorization: boolean;
 }) {
   const t = useTranslations("tutorProfileForm");
   const locale = useLocale();
   const [state, formAction, pending] = useActionState(submitTutorApplicationAction, undefined);
-  const ready = profileComplete && hasEducationDocument;
+  const ready = profileComplete && hasEducationDocument && hasWorkAuthorization;
 
   const checks = [
     { done: profileComplete, label: t("submitPanel.checkProfile"), href: "#profile-identity-title" },
     { done: hasEducationDocument, label: t("submitPanel.checkDocument"), href: "#profile-documents-title" },
+    { done: hasWorkAuthorization, label: t("submitPanel.checkWorkAuthorization"), href: "#work-authorization-title" },
   ];
 
   return (

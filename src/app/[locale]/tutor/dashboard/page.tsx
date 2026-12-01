@@ -49,6 +49,7 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
       applicationStatus: true,
       tutorAgreementAcceptedAt: true,
       stripeConnectStatus: true,
+      workAuthorizationStatus: true,
       user: { select: { image: true } },
     },
   });
@@ -64,6 +65,14 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
           db.tutorExamAttempt.count({ where: { tutorProfileId: tutorProfile.id, passed: true } }),
         ])
       : [0, 0];
+    // WORKAUTH1 — candidates past the sign-up step who still owe the right-to-work answer or proof.
+    const workAuthorizationProofs = tutorProfile
+      ? await db.tutorDocument.count({
+          where: { tutorProfileId: tutorProfile.id, type: "WORK_AUTHORIZATION", status: { in: ["UPLOADED", "PENDING_REVIEW", "APPROVED"] } },
+        })
+      : 0;
+    const workAuthorizationMissing =
+      status !== "DRAFT" && (!tutorProfile?.workAuthorizationStatus || tutorProfile.workAuthorizationStatus === "NOT_AUTHORIZED" || workAuthorizationProofs === 0);
     const experience = getTutorExperience(status, { interviewDone: completedInterviews > 0, examPassed: passedExamAttempts > 0 });
     const stateKey = `experience.states.${experience.copyKey}` as const;
 
@@ -96,6 +105,14 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)]">
           <div className="space-y-6">
+            {workAuthorizationMissing && (
+              <Alert tone="warning" title={t("workAuthorization.title")}>
+                <p>{t("workAuthorization.description")}</p>
+                <Button href="/tutor/documents#work-authorization-title" size="sm" className="mt-4">
+                  {t("workAuthorization.cta")}
+                </Button>
+              </Alert>
+            )}
             <Alert tone={experience.tone} title={t(`${stateKey}.actionTitle`)}>
               <p>{t(`${stateKey}.actionDescription`)}</p>
               {experience.nextActionHref && (

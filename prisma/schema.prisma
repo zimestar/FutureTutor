@@ -507,11 +507,11 @@ enum TutorTier {
 }
 
 model TutorProfile {
-  id                            String                 @id @default(cuid())
-  userId                        String                 @unique
-  slug                          String                 @unique
+  id                            String                   @id @default(cuid())
+  userId                        String                   @unique
+  slug                          String                   @unique
   headline                      String?
-  bio                           String?                @db.Text
+  bio                           String?                  @db.Text
   yearsExperience               Int?
   /// @deprecated Kept only for Phase C booking-flow compatibility. FutureTutor's
   /// business model does not let tutors set the customer price — a dedicated
@@ -519,31 +519,31 @@ model TutorProfile {
   /// phase immediately after Tutor Validation Depth. Do not build new features
   /// that treat this as a quality/tier signal or a permanent tutor capability.
   hourlyRateCents               Int?
-  currency                      String                 @default("CAD")
-  applicationStatus             TutorApplicationStatus @default(DRAFT)
+  currency                      String                   @default("CAD")
+  applicationStatus             TutorApplicationStatus   @default(DRAFT)
   /// null = not yet approved under either process; 1 = approved under the old
   /// simplified process (historical, not retroactively changed); 2 = approved
   /// under the full Tutor Validation Depth pipeline.
   validationVersion             Int?
   // Phase E — simple explicit payout tier, see TutorTier enum comment.
-  payoutTier                    TutorTier              @default(NEW)
+  payoutTier                    TutorTier                @default(NEW)
   learningMode                  TutoringMode?
   city                          String?
   province                      String?
   travelRadiusKm                Int?
   latitude                      Float?
   longitude                     Float?
-  ratingAverage                 Float                  @default(0)
-  reviewCount                   Int                    @default(0)
+  ratingAverage                 Float                    @default(0)
+  reviewCount                   Int                      @default(0)
   stripeConnectAccountId        String?
-  stripeConnectStatus           StripeConnectStatus    @default(NOT_STARTED)
+  stripeConnectStatus           StripeConnectStatus      @default(NOT_STARTED)
   /// PROD-CONNECT-RETRYFIX1 — participates in the Connect account-creation
   /// idempotency key (`connect-account:${tutorProfileId}:${epoch}`).
   /// Advances only after a confirmed pre-creation Stripe rejection
   /// (StripeInvalidRequestError from accounts.create — proven nothing was
   /// created); never on network/5xx/ambiguous outcomes, and never once
   /// stripeConnectAccountId is set. See ensureConnectAccount.
-  stripeConnectAttemptEpoch     Int                    @default(0)
+  stripeConnectAttemptEpoch     Int                      @default(0)
   /// FG-LEGAL2 — Tutor Independent Service Provider Agreement acceptance
   /// record. Mirrors User.termsAcceptedAt/Version/Locale's shape (see
   /// migration 20260828213506_add_terms_acceptance_record) but lives here
@@ -553,8 +553,10 @@ model TutorProfile {
   tutorAgreementAcceptedAt      DateTime?
   tutorAgreementAcceptedVersion String?
   tutorAgreementAcceptedLocale  String?
-  createdAt                     DateTime               @default(now())
-  updatedAt                     DateTime               @updatedAt
+  workAuthorizationStatus       WorkAuthorizationStatus?
+  workAuthorizationDeclaredAt   DateTime?
+  createdAt                     DateTime                 @default(now())
+  updatedAt                     DateTime                 @updatedAt
 
   user                     User                           @relation(fields: [userId], references: [id], onDelete: Cascade)
   subjects                 TutorSubject[]
@@ -740,7 +742,21 @@ enum TutorDocumentType {
   DEGREE
   CERTIFICATE
   ENROLLMENT_PROOF
+  /// WORKAUTH1 — proof of the right to work in Canada (passport / citizenship
+  /// certificate, PR card, study or work permit).
+  WORK_AUTHORIZATION
   OTHER
+}
+
+/// WORKAUTH1 — what the tutor declares about their right to work in Canada.
+/// NOT_AUTHORIZED blocks submission; any other value needs a matching
+/// WORK_AUTHORIZATION document (uploaded to submit, approved to be approved).
+enum WorkAuthorizationStatus {
+  CITIZEN
+  PERMANENT_RESIDENT
+  STUDY_PERMIT
+  WORK_PERMIT
+  NOT_AUTHORIZED
 }
 
 enum TutorDocumentStatus {

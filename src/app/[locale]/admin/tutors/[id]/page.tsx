@@ -15,6 +15,7 @@ import {
   interviewIsFullyScored,
   allRequiredTrainingComplete,
   hasPassedExam,
+  hasApprovedWorkAuthorization,
 } from "@/services/tutorApplicationWorkflow";
 import {
   startDocumentReviewAction,
@@ -73,13 +74,22 @@ export default async function AdminTutorDetailPage({
   });
   if (!tutor) notFound();
 
-  const [docsGateOk, interviewGateOk, trainingGateOk, examGateOk, trainingModules] = await Promise.all([
+  const [docsGateOk, interviewGateOk, trainingGateOk, examGateOk, trainingModules, workGateOk] = await Promise.all([
     hasApprovedEducationDocument(db, tutor.id),
     interviewIsFullyScored(db, tutor.id),
     allRequiredTrainingComplete(db, tutor.id),
     hasPassedExam(db, tutor.id),
     db.trainingModule.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
+    hasApprovedWorkAuthorization(db, tutor.id),
   ]);
+  // WORKAUTH1 — declared right to work in Canada and the state of its proof.
+  const tWork = await getTranslations({ locale, namespace: "tutorDocuments.workAuthorization" });
+  const workProofs = tutor.documents.filter((d) => d.type === "WORK_AUTHORIZATION");
+  const workProofState = workProofs.some((d) => d.status === "APPROVED")
+    ? "approved"
+    : workProofs.some((d) => d.status === "UPLOADED" || d.status === "PENDING_REVIEW")
+      ? "pending"
+      : "missing";
 
   const status = tutor.applicationStatus;
   const approvedDocuments = tutor.documents.filter((d) => d.status === "APPROVED");
@@ -112,6 +122,12 @@ export default async function AdminTutorDetailPage({
               lang: tutor.tutorAgreementAcceptedLocale ?? "?",
             })
           : t("tutorAgreementNotAccepted")}
+      </p>
+      <p className={`mt-1 text-xs font-semibold ${workGateOk ? "text-success" : "text-error"}`}>
+        {t("workAuthorization.line", {
+          status: tutor.workAuthorizationStatus ? tWork(`options.${tutor.workAuthorizationStatus}`) : t("workAuthorization.notDeclared"),
+          proof: t(`workAuthorization.proof.${workProofState}`),
+        })}
       </p>
 
       <TutorPayoutTierSelect
@@ -170,7 +186,7 @@ export default async function AdminTutorDetailPage({
         )}
         {status === "FINAL_REVIEW" && (
           <form action={approveTutorAction.bind(null, tutor.id)}>
-            <Button type="submit" size="sm" disabled={!docsGateOk || !interviewGateOk || !trainingGateOk || !examGateOk}>
+            <Button type="submit" size="sm" disabled={!docsGateOk || !interviewGateOk || !trainingGateOk || !examGateOk || !workGateOk}>
               {t("approveTutor")}
             </Button>
           </form>

@@ -7,7 +7,7 @@ import { Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { uploadDocumentAction } from "@/lib/actions/tutorDocuments";
 
-const DOCUMENT_TYPES = ["TRANSCRIPT", "DIPLOMA", "DEGREE", "CERTIFICATE", "ENROLLMENT_PROOF", "OTHER"] as const;
+const DOCUMENT_TYPES = ["TRANSCRIPT", "DIPLOMA", "DEGREE", "WORK_AUTHORIZATION", "CERTIFICATE", "ENROLLMENT_PROOF", "OTHER"] as const;
 const ACCEPTED_MIME_TYPES = "application/pdf,image/jpeg,image/png";
 
 function formatFileSize(bytes: number): string {

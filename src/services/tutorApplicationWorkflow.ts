@@ -47,6 +47,14 @@ export class IllegalTransitionError extends Error {}
 export class TransitionGateError extends Error {}
 /** TUTOR-PIPELINE1 — submission refused: no transcript, diploma or degree provided. */
 export class MissingEducationDocumentError extends TransitionGateError {}
+/** WORKAUTH1 — no declared right to work in Canada, or no proof uploaded. */
+export class MissingWorkAuthorizationError extends TransitionGateError {}
+
+/** WORKAUTH1 — declarations that allow working in Canada (with proof). */
+export const WORK_AUTHORIZED_STATUSES = ["CITIZEN", "PERMANENT_RESIDENT", "STUDY_PERMIT", "WORK_PERMIT"] as const;
+export function isWorkAuthorizedStatus(status: string | null | undefined): boolean {
+  return (WORK_AUTHORIZED_STATUSES as readonly string[]).includes(status ?? "");
+}
 
 export const REQUIRED_EDUCATION_DOCUMENT_TYPES: TutorDocumentType[] = ["TRANSCRIPT", "DIPLOMA", "DEGREE"];
 const INTERVIEW_CRITERIA: TutorInterviewCriterion[] = [
@@ -79,6 +87,7 @@ const DOCUMENT_TYPE_IN_APP_LABELS: Record<TutorDocumentType, string> = {
   DEGREE: "degree",
   CERTIFICATE: "certificate",
   ENROLLMENT_PROOF: "proof of enrollment",
+  WORK_AUTHORIZATION: "proof of the right to work in Canada",
   OTHER: "document",
 };
 
@@ -126,6 +135,15 @@ export async function hasApprovedEducationDocument(tx: Prisma.TransactionClient,
     where: { tutorProfileId, status: "APPROVED", type: { in: REQUIRED_EDUCATION_DOCUMENT_TYPES } },
   });
   return count > 0;
+}
+
+/** WORKAUTH1 — an approved proof of the right to work in Canada. */
+export async function hasApprovedWorkAuthorization(tx: Prisma.TransactionClient, tutorProfileId: string) {
+  const [tutor, count] = await Promise.all([
+    tx.tutorProfile.findUnique({ where: { id: tutorProfileId }, select: { workAuthorizationStatus: true } }),
+    tx.tutorDocument.count({ where: { tutorProfileId, status: "APPROVED", type: "WORK_AUTHORIZATION" } }),
+  ]);
+  return isWorkAuthorizedStatus(tutor?.workAuthorizationStatus) && count > 0;
 }
 
 export async function interviewIsFullyScored(tx: Prisma.TransactionClient, tutorProfileId: string) {
@@ -189,6 +207,16 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
     });
     if (educationDocumentCount === 0) {
       throw new MissingEducationDocumentError("At least one transcript, diploma or degree must be uploaded before submitting");
+    }
+    // WORKAUTH1 — only people allowed to work in Canada can apply, with proof.
+    if (!isWorkAuthorizedStatus(tutor.workAuthorizationStatus)) {
+      throw new MissingWorkAuthorizationError("The right to work in Canada must be declared before submitting");
+    }
+    const workAuthorizationCount = await tx.tutorDocument.count({
+      where: { tutorProfileId, type: "WORK_AUTHORIZATION", status: { in: SUBMITTABLE_DOCUMENT_STATUSES } },
+    });
+    if (workAuthorizationCount === 0) {
+      throw new MissingWorkAuthorizationError("Proof of the right to work in Canada must be uploaded before submitting");
     }
 
     // TUTOR-AUTO1 — a submitted application goes straight into training: the
@@ -511,19 +539,21 @@ export async function approveTutor(tutorProfileId: string, actorUserId: string) 
 
     // Defense in depth: re-check every prior gate from scratch, regardless
     // of how the tutor reached FINAL_REVIEW.
-    const [docsOk, interviewOk, trainingOk, examOk] = await Promise.all([
+    const [docsOk, interviewOk, trainingOk, examOk, workOk] = await Promise.all([
       hasApprovedEducationDocument(tx, tutorProfileId),
       interviewIsFullyScored(tx, tutorProfileId),
       allRequiredTrainingComplete(tx, tutorProfileId),
       hasPassedExam(tx, tutorProfileId),
+      hasApprovedWorkAuthorization(tx, tutorProfileId),
     ]);
-    if (!docsOk || !interviewOk || !trainingOk || !examOk) {
+    if (!docsOk || !interviewOk || !trainingOk || !examOk || !workOk) {
       throw new TransitionGateError(
         `Cannot approve — unmet requirement(s): ${[
           !docsOk && "documents",
           !interviewOk && "interview",
           !trainingOk && "training",
           !examOk && "exam",
+          !workOk && "right to work in Canada",
         ]
           .filter(Boolean)
           .join(", ")}`

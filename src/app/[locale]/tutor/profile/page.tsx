@@ -68,6 +68,11 @@ export default async function TutorProfilePage({
       tutorProfile.province &&
       tutorProfile.learningMode,
   );
+  // WORKAUTH1 — declared right to work in Canada and a proof uploaded.
+  const hasWorkAuthorization =
+    tutorProfile.workAuthorizationStatus !== null &&
+    tutorProfile.workAuthorizationStatus !== "NOT_AUTHORIZED" &&
+    documents.some((d) => d.type === "WORK_AUTHORIZATION" && SUBMITTABLE_DOCUMENT_STATUSES.includes(d.status));
   const hasEducationDocument = documents.some(
     (d) => REQUIRED_EDUCATION_DOCUMENT_TYPES.includes(d.type) && SUBMITTABLE_DOCUMENT_STATUSES.includes(d.status),
   );
@@ -135,7 +140,7 @@ export default async function TutorProfilePage({
       <section className="mt-6 max-w-4xl" aria-labelledby="profile-documents-title">
         <h2 id="profile-documents-title" className="text-lg font-extrabold text-text-primary">{t("sections.documents.title")}</h2>
         <p className="mt-1 text-sm leading-6 text-text-secondary">{t("sections.documents.description")}</p>
-        <TutorDocumentsSection documents={documents} t={tDocuments} />
+        <TutorDocumentsSection documents={documents} t={tDocuments} workAuthorizationStatus={tutorProfile.workAuthorizationStatus} />
       </section>
 
       {isDraft && (
@@ -143,7 +148,7 @@ export default async function TutorProfilePage({
           <h2 id="profile-submit-title" className="text-lg font-extrabold text-text-primary">{t("submitPanel.title")}</h2>
           <p className="mt-1 text-sm leading-6 text-text-secondary">{t("submitPanel.description")}</p>
           <div className="mt-6">
-            <TutorApplicationSubmitPanel profileComplete={profileComplete} hasEducationDocument={hasEducationDocument} />
+            <TutorApplicationSubmitPanel profileComplete={profileComplete} hasEducationDocument={hasEducationDocument} hasWorkAuthorization={hasWorkAuthorization} />
           </div>
         </Surface>
       )}

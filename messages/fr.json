@@ -872,6 +872,7 @@
       "description": "Dernière étape de cette page. Dès la soumission, votre formation s'ouvre.",
       "checkProfile": "Profil enregistré : titre, présentation, matières, niveaux, langues, expérience, ville et province",
       "checkDocument": "Au moins un relevé de notes, un diplôme ou un grade déposé dans Documents justificatifs",
+      "checkWorkAuthorization": "Droit de travailler au Canada déclaré, avec une preuve déposée",
       "goThere": "Compléter",
       "done": "fait",
       "todo": "à faire",
@@ -886,7 +887,8 @@
       "alreadySubmitted": "Votre profil a déjà été soumis et ne peut plus être modifié ici.",
       "tutorAgreementRequired": "Vous devez lire et accepter l'Entente de prestataire de services indépendant pour les tuteurs avant de soumettre.",
       "profileIncomplete": "Votre profil est incomplet. Enregistrez tous les champs du profil, puis soumettez de nouveau.",
-      "educationDocumentRequired": "Déposez au moins un relevé de notes, un diplôme ou un grade dans Documents avant de soumettre votre candidature."
+      "educationDocumentRequired": "Déposez au moins un relevé de notes, un diplôme ou un grade dans Documents avant de soumettre votre candidature.",
+      "workAuthorizationRequired": "Indiquez que vous avez le droit de travailler au Canada et déposez-en la preuve (section « Droit de travailler au Canada ») avant de soumettre votre candidature."
     }
   },
   "becomeATutorPage": {
@@ -1820,6 +1822,11 @@
             "whatNext": "Surveillez les communications de FutureTutor au sujet de votre entrevue. Aucune date ni heure n'est affichée ici."
           }
         }
+      },
+      "workAuthorization": {
+        "title": "Action requise : droit de travailler au Canada",
+        "description": "Nous devons maintenant confirmer que chaque tuteur a le droit de travailler au Canada. Indiquez votre situation et déposez une preuve (passeport ou certificat de citoyenneté, carte de résident permanent, permis d'études ou de travail). Votre approbation finale en dépend.",
+        "cta": "Compléter maintenant"
       },
       "setup": {
         "title": "Préparez vos premières séances",
@@ -2910,6 +2917,15 @@
     "tutorDetail": {
       "validationVersion": "Validation v{version}",
       "tutorAgreementAccepted": "Entente des tuteurs acceptée : v{version} le {date} ({lang})",
+      "workAuthorization": {
+        "line": "Droit de travailler au Canada : {status} — preuve {proof} (requis pour approuver)",
+        "notDeclared": "non déclaré",
+        "proof": {
+          "approved": "approuvée",
+          "pending": "à vérifier dans les documents",
+          "missing": "non déposée"
+        }
+      },
       "tutorAgreementNotAccepted": "Entente des tuteurs non encore acceptée — exclu des nouvelles répartitions Jumelage rapide et des nouvelles réservations directes.",
       "payoutTierLabel": "Palier de rémunération",
       "payoutTiers": {
@@ -3479,6 +3495,34 @@
     }
   },
   "tutorDocuments": {
+    "workAuthorization": {
+      "title": "Droit de travailler au Canada",
+      "description": "Pour offrir des séances sur FutureTutor, vous devez avoir le droit de travailler au Canada. Votre réponse et votre preuve restent confidentielles : seule notre équipe de vérification les consulte.",
+      "question": "Avez-vous le droit de travailler au Canada ?",
+      "choose": "Choisissez une réponse",
+      "options": {
+        "CITIZEN": "Oui — citoyen(ne) canadien(ne)",
+        "PERMANENT_RESIDENT": "Oui — résident(e) permanent(e)",
+        "STUDY_PERMIT": "Oui — titulaire d'un permis d'études qui autorise le travail",
+        "WORK_PERMIT": "Oui — titulaire d'un permis de travail",
+        "NOT_AUTHORIZED": "Non, je n'ai pas le droit de travailler au Canada"
+      },
+      "save": "Enregistrer ma réponse",
+      "saved": "Réponse enregistrée.",
+      "notAuthorized": "Sans le droit de travailler au Canada, nous ne pouvons malheureusement pas accepter votre candidature. Si votre situation change, mettez à jour votre réponse.",
+      "proofTitle": "Preuve à déposer",
+      "proofGeneric": "Passeport canadien ou certificat de citoyenneté, carte de résident permanent, ou permis d'études ou de travail valide.",
+      "proofFor": {
+        "CITIZEN": "Passeport canadien, certificat de citoyenneté ou acte de naissance canadien.",
+        "PERMANENT_RESIDENT": "Carte de résident permanent (recto verso) ou confirmation de résidence permanente.",
+        "STUDY_PERMIT": "Permis d'études valide dont les conditions autorisent le travail hors campus.",
+        "WORK_PERMIT": "Permis de travail valide (ouvert ou permettant ce type d'activité)."
+      },
+      "proofMissing": "Preuve pas encore déposée",
+      "proofUploaded": "Preuve déposée — en attente de vérification",
+      "proofApproved": "Preuve vérifiée par notre équipe",
+      "howToUpload": "Déposez-la ci-dessous en choisissant le type « Preuve du droit de travailler au Canada »."
+    },
     "draftSubmitHint": "Une fois votre relevé de notes, diplôme ou grade déposé, soumettez votre candidature depuis votre profil.",
     "draftSubmitLink": "Aller à la soumission",
     "title": "Documents",
@@ -3507,6 +3551,7 @@
       "DEGREE": "Grade",
       "CERTIFICATE": "Certificat",
       "ENROLLMENT_PROOF": "Preuve d'inscription",
+      "WORK_AUTHORIZATION": "Preuve du droit de travailler au Canada",
       "OTHER": "Autre"
     },
     "fileLabel": "Fichier",

@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { requireAdminPermission } from "@/services/adminPermissions";
 import { db } from "@/lib/db";
+import { writeAuditLog } from "@/lib/audit";
 import {
   storage,
   validateDocumentFile,
@@ -42,6 +43,7 @@ const VALID_DOCUMENT_TYPES: TutorDocumentType[] = [
   "DEGREE",
   "CERTIFICATE",
   "ENROLLMENT_PROOF",
+  "WORK_AUTHORIZATION",
   "OTHER",
 ];
 
@@ -257,4 +259,31 @@ export async function requestDocumentReplacementAction(documentId: string, formD
   if (!reason) return;
   await requestDocumentReplacement(documentId, admin.id, reason);
   revalidatePath(`/admin/tutors/${document.tutorProfileId}`);
+}
+
+/** WORKAUTH1 — the tutor's answer to "Do you have the right to work in Canada?". */
+export type WorkAuthorizationState = { success?: boolean; error?: string } | undefined;
+const WORK_AUTHORIZATION_VALUES = ["CITIZEN", "PERMANENT_RESIDENT", "STUDY_PERMIT", "WORK_PERMIT", "NOT_AUTHORIZED"] as const;
+
+export async function saveWorkAuthorizationAction(_prev: WorkAuthorizationState, formData: FormData): Promise<WorkAuthorizationState> {
+  const t = await getTranslations("tutorDocuments.errors");
+  const tutorProfile = await requireTutorProfile();
+  if (!tutorProfile) return { error: t("notATutor") };
+  const value = formData.get("workAuthorizationStatus");
+  if (typeof value !== "string" || !(WORK_AUTHORIZATION_VALUES as readonly string[]).includes(value)) {
+    return { error: t("invalidInput") };
+  }
+  await db.tutorProfile.update({
+    where: { id: tutorProfile.id },
+    data: { workAuthorizationStatus: value as (typeof WORK_AUTHORIZATION_VALUES)[number], workAuthorizationDeclaredAt: new Date() },
+  });
+  await writeAuditLog({
+    actorUserId: tutorProfile.userId,
+    action: "tutor.workAuthorization.declared",
+    entityType: "TutorProfile",
+    entityId: tutorProfile.id,
+    metadata: { status: value },
+  });
+  revalidatePath("/[locale]/tutor", "layout");
+  return { success: true };
 }

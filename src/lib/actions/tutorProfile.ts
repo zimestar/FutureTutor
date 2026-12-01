@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { tutorProfileSchema, type TutorProfileInput } from "@/schemas/tutorProfile";
 import { redirect } from "@/i18n/navigation";
-import { submitApplication, MissingEducationDocumentError, TransitionGateError } from "@/services/tutorApplicationWorkflow";
+import { submitApplication, MissingEducationDocumentError, MissingWorkAuthorizationError, TransitionGateError } from "@/services/tutorApplicationWorkflow";
 import { TUTOR_AGREEMENT_VERSION } from "@/content/legal/tutorAgreementContent.en";
 
 export type TutorProfileActionState = { error?: string; success?: boolean } | undefined;
@@ -114,6 +114,7 @@ export async function submitTutorApplicationAction(
     await submitApplication(tutorProfile.id, tutorProfile.userId);
   } catch (error) {
     if (error instanceof MissingEducationDocumentError) return { error: t("educationDocumentRequired") };
+    if (error instanceof MissingWorkAuthorizationError) return { error: t("workAuthorizationRequired") };
     if (error instanceof TransitionGateError) return { error: t("profileIncomplete") };
     return { error: t("invalidInput") };
   }

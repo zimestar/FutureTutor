@@ -48,7 +48,7 @@ export default async function TutorDocumentsPage({
           </Link>
         </p>
       )}
-      <TutorDocumentsSection documents={documents} t={t} />
+      <TutorDocumentsSection documents={documents} t={t} workAuthorizationStatus={tutorProfile.workAuthorizationStatus} />
     </DashboardShell>
   );
 }

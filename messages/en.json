@@ -872,6 +872,7 @@
       "description": "Last step on this page. Once submitted, your training opens right away.",
       "checkProfile": "Profile saved: headline, introduction, subjects, levels, languages, experience, city and province",
       "checkDocument": "At least one transcript, diploma or degree uploaded in Supporting documents",
+      "checkWorkAuthorization": "Right to work in Canada declared, with proof uploaded",
       "goThere": "Complete",
       "done": "done",
       "todo": "to do",
@@ -886,7 +887,8 @@
       "alreadySubmitted": "Your profile has already been submitted and can no longer be edited here.",
       "tutorAgreementRequired": "You must read and accept the Tutor Independent Service Provider Agreement before submitting.",
       "profileIncomplete": "Your profile is incomplete. Save every field of the profile, then submit again.",
-      "educationDocumentRequired": "Upload at least one transcript, diploma or degree in Documents before submitting your application."
+      "educationDocumentRequired": "Upload at least one transcript, diploma or degree in Documents before submitting your application.",
+      "workAuthorizationRequired": "State that you have the right to work in Canada and upload proof (“Right to work in Canada” section) before submitting your application."
     }
   },
   "becomeATutorPage": {
@@ -1820,6 +1822,11 @@
             "whatNext": "Watch for FutureTutor's messages about your interview. No date or time is shown here."
           }
         }
+      },
+      "workAuthorization": {
+        "title": "Action required: right to work in Canada",
+        "description": "We now need to confirm that every tutor has the right to work in Canada. State your situation and upload proof (passport or citizenship certificate, permanent resident card, study or work permit). Your final approval depends on it.",
+        "cta": "Complete now"
       },
       "setup": {
         "title": "Get ready for your first sessions",
@@ -2910,6 +2917,15 @@
     "tutorDetail": {
       "validationVersion": "Validation v{version}",
       "tutorAgreementAccepted": "Tutor Agreement accepted: v{version} on {date} ({lang})",
+      "workAuthorization": {
+        "line": "Right to work in Canada: {status} — proof {proof} (required to approve)",
+        "notDeclared": "not declared",
+        "proof": {
+          "approved": "approved",
+          "pending": "to review in documents",
+          "missing": "not uploaded"
+        }
+      },
       "tutorAgreementNotAccepted": "Tutor Agreement not yet accepted — excluded from new Quick Match dispatch and new direct bookings.",
       "payoutTierLabel": "Payout tier",
       "payoutTiers": {
@@ -3479,6 +3495,34 @@
     }
   },
   "tutorDocuments": {
+    "workAuthorization": {
+      "title": "Right to work in Canada",
+      "description": "To offer sessions on FutureTutor, you must have the right to work in Canada. Your answer and your proof stay confidential: only our verification team sees them.",
+      "question": "Do you have the right to work in Canada?",
+      "choose": "Choose an answer",
+      "options": {
+        "CITIZEN": "Yes — Canadian citizen",
+        "PERMANENT_RESIDENT": "Yes — permanent resident",
+        "STUDY_PERMIT": "Yes — study permit that allows work",
+        "WORK_PERMIT": "Yes — work permit holder",
+        "NOT_AUTHORIZED": "No, I don't have the right to work in Canada"
+      },
+      "save": "Save my answer",
+      "saved": "Answer saved.",
+      "notAuthorized": "Without the right to work in Canada, we unfortunately cannot accept your application. If your situation changes, update your answer.",
+      "proofTitle": "Proof to upload",
+      "proofGeneric": "Canadian passport or citizenship certificate, permanent resident card, or a valid study or work permit.",
+      "proofFor": {
+        "CITIZEN": "Canadian passport, citizenship certificate or Canadian birth certificate.",
+        "PERMANENT_RESIDENT": "Permanent resident card (front and back) or confirmation of permanent residence.",
+        "STUDY_PERMIT": "Valid study permit whose conditions allow off-campus work.",
+        "WORK_PERMIT": "Valid work permit (open, or allowing this kind of work)."
+      },
+      "proofMissing": "Proof not uploaded yet",
+      "proofUploaded": "Proof uploaded — awaiting verification",
+      "proofApproved": "Proof verified by our team",
+      "howToUpload": "Upload it below, choosing the type “Proof of the right to work in Canada”."
+    },
     "draftSubmitHint": "Once your transcript, diploma or degree is uploaded, submit your application from your profile.",
     "draftSubmitLink": "Go to submission",
     "title": "Documents",
@@ -3507,6 +3551,7 @@
       "DEGREE": "Degree",
       "CERTIFICATE": "Certificate",
       "ENROLLMENT_PROOF": "Proof of Enrollment",
+      "WORK_AUTHORIZATION": "Proof of the right to work in Canada",
       "OTHER": "Other"
     },
     "fileLabel": "File",

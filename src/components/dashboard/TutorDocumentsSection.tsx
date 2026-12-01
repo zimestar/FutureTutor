@@ -4,6 +4,7 @@ import { Alert, EmptyState } from "@/components/ui/Feedback";
 import { Surface } from "@/components/ui/Surface";
 import { TutorDocumentUploadForm } from "@/components/dashboard/TutorDocumentUploadForm";
 import { TutorDocumentRowActions } from "@/components/dashboard/TutorDocumentRowActions";
+import { TutorWorkAuthorizationCard, type WorkAuthorizationValue } from "@/components/dashboard/TutorWorkAuthorizationCard";
 
 const statusVariant = { UPLOADED: "outline", PENDING_REVIEW: "outline", APPROVED: "mint", REJECTED: "outline", REPLACEMENT_REQUIRED: "outline" } as const;
 
@@ -25,12 +26,21 @@ export interface TutorDocumentSummary {
 export function TutorDocumentsSection({
   documents,
   t,
+  workAuthorizationStatus,
 }: {
   documents: TutorDocumentSummary[];
   t: (key: string, values?: Record<string, string | number | Date>) => string;
+  /** WORKAUTH1 — the tutor's declared right to work in Canada. */
+  workAuthorizationStatus: WorkAuthorizationValue | null;
 }) {
+  const proofs = documents.filter((doc) => doc.type === "WORK_AUTHORIZATION");
   return (
     <>
+      <TutorWorkAuthorizationCard
+        status={workAuthorizationStatus}
+        proofUploaded={proofs.some((doc) => doc.status === "UPLOADED" || doc.status === "PENDING_REVIEW" || doc.status === "APPROVED")}
+        proofApproved={proofs.some((doc) => doc.status === "APPROVED")}
+      />
       <Surface className="mt-6 max-w-4xl" padding="lg" aria-labelledby="document-upload-title">
         <h2 id="document-upload-title" className="text-lg font-extrabold text-text-primary">{t("uploadTitle")}</h2>
         <p className="mt-1 text-sm leading-6 text-text-secondary">{t("uploadDescription")}</p>
