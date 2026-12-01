@@ -42,7 +42,8 @@ export function isResendWebhookSecretConfigured(): boolean {
  * three required values itself.
  */
 export function verifyResendWebhookSignature(params: { rawBody: string; headers: Headers }): WebhookEventPayload {
-  const secret = process.env.RESEND_WEBHOOK_SECRET;
+  // Trimmed: a secret pasted with a trailing space or newline would never match.
+  const secret = process.env.RESEND_WEBHOOK_SECRET?.trim().replace(/^["']|["']$/g, "");
   if (!secret) {
     throw new ResendWebhookSecretMissingError("RESEND_WEBHOOK_SECRET is not configured");
   }

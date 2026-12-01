@@ -59,6 +59,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Webhook receiver is not configured" }, { status: 500 });
     }
     if (error instanceof ResendWebhookSignatureInvalidError) {
+      // The reason never contains the secret (e.g. "No matching signature found").
+      console.warn("[resend-webhook] signature rejected:", error.message.slice(0, 160));
       return NextResponse.json({ error: "Invalid webhook request" }, { status: 400 });
     }
     throw error;
