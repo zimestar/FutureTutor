@@ -229,7 +229,7 @@ export function renderSubject(version: CampaignVersion, firstName: string | null
 
 // --- Footer copy ------------------------------------------------------------
 
-export const SENDER_ADDRESS = "FutureTutor · Edmonton (Alberta) T6E 0C8 · Canada";
+export const SENDER_ADDRESS = "FutureTutor · 8830 62 Avenue NW, Edmonton (Alberta) T6E 0C8 · Canada";
 
 export function campaignFooter(kind: "SERVICE" | "MARKETING", locale: CampaignLocale, manageUrl: string): CampaignFooter {
   const fr = locale === "fr";
