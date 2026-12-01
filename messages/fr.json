@@ -5828,6 +5828,7 @@
       "recipients": "Destinataires",
       "actions": "Actions",
       "sentOf": "{sent} / {total} envoyés",
+      "rates": "Ouverture {open} % · clics {click} %",
       "failed": "{count} échecs",
       "duplicate": "Dupliquer « {name} »",
       "delete": "Supprimer « {name} »",
@@ -5914,6 +5915,10 @@
       "sentAt": "Envoyée le {date}",
       "startedAt": "Envoi commencé le {date}",
       "statsLater": "Les ouvertures et les clics arrivent à l'étape 2.",
+      "opened": "Ouverts",
+      "clicked": "Clics",
+      "bounced": "Rebonds",
+      "statsNote": "Les ouvertures sont approximatives : certaines boîtes courriel bloquent les images. Les chiffres se mettent à jour au fil des minutes.",
       "failures": "{count} envoi(s) en échec"
     },
     "notices": {

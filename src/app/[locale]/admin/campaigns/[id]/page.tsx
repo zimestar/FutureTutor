@@ -11,6 +11,7 @@ import { adminNavItems } from "@/lib/adminNav";
 import { campaignFooter, emptyVersion, renderCampaignHtml, versionFor } from "@/lib/campaigns/content";
 import { CAMPAIGN_TIME_ZONE, utcToAlbertaLocal } from "@/lib/campaigns/time";
 import { campaignAudienceOf, campaignContentOf } from "@/services/emailCampaigns";
+import { campaignStats } from "@/services/campaignEmailEvents";
 import { CampaignEditor } from "@/components/admin/campaigns/CampaignEditor";
 import { loadEditorSupport } from "../editorData";
 
@@ -62,21 +63,26 @@ export default async function CampaignPage({ params }: { params: Promise<{ local
   // SENDING / SENT — read-only report.
   const intl = locale === "fr" ? "fr-CA" : "en-CA";
   const dateTime = new Intl.DateTimeFormat(intl, { dateStyle: "long", timeStyle: "short", timeZone: CAMPAIGN_TIME_ZONE });
-  const [byLocale, failures, unsubscribed] = await Promise.all([
+  const [byLocale, failures, statsMap] = await Promise.all([
     db.emailCampaignRecipient.groupBy({ by: ["locale"], where: { campaignId: id }, _count: { _all: true } }),
     db.emailCampaignRecipient.findMany({ where: { campaignId: id, status: "FAILED" }, select: { email: true, error: true }, take: 50 }),
-    db.emailCampaignRecipient.count({ where: { campaignId: id, unsubscribedAt: { not: null } } }),
+    campaignStats([id]),
   ]);
+  const st = statsMap.get(id)!;
   const previews = (["fr", "en"] as const).flatMap((l) => {
     const chosen = versionFor(content, l);
     if (!chosen || chosen.locale !== l) return [];
     return [{ locale: l, subject: chosen.version.subject, html: renderCampaignHtml({ locale: l, version: chosen.version, firstName, footer: campaignFooter(campaign.kind, l, "https://futuretutor.ca") }) }];
   });
+  const rate = (value: number | null) => (value === null ? "" : ` (${value} %)`);
   const stats = [
-    { label: t("report.recipients"), value: campaign.recipientCount },
-    { label: t("report.sent"), value: campaign.sentCount },
-    { label: t("report.failed"), value: campaign.failedCount },
-    { label: t("report.unsubscribed"), value: unsubscribed },
+    { label: t("report.recipients"), value: String(st.recipients) },
+    { label: t("report.sent"), value: String(st.sent) },
+    { label: t("report.opened"), value: `${st.opened}${rate(st.openRate)}` },
+    { label: t("report.clicked"), value: `${st.clicked}${rate(st.clickRate)}` },
+    { label: t("report.bounced"), value: String(st.bounced) },
+    { label: t("report.failed"), value: String(st.failed) },
+    { label: t("report.unsubscribed"), value: String(st.unsubscribed) },
   ];
 
   return (
@@ -93,7 +99,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ local
                 : null}
           </p>
         </div>
-        <dl className="mt-5 grid gap-3 sm:grid-cols-4">
+        <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {stats.map((s) => (
             <div key={s.label} className="rounded-xl bg-off-white p-4">
               <dt className="text-xs font-bold uppercase tracking-wide text-text-muted">{s.label}</dt>
@@ -104,7 +110,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ local
         <p className="mt-3 text-sm text-text-secondary">
           {byLocale.map((row) => `${row.locale.toUpperCase()} : ${row._count._all}`).join(" · ")}
         </p>
-        <p className="mt-2 text-xs text-text-muted">{t("report.statsLater")}</p>
+        <p className="mt-2 text-xs text-text-muted">{t("report.statsNote")}</p>
         {failures.length > 0 && (
           <details className="mt-4 text-sm">
             <summary className="cursor-pointer font-semibold text-error">{t("report.failures", { count: failures.length })}</summary>

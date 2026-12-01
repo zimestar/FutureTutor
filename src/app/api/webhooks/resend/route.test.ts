@@ -18,6 +18,7 @@ vi.mock("@/lib/lifecycle/reminders/emailEventCorrelation", () => ({
   processResendWebhookEvent: mocks.processResendWebhookEvent,
 }));
 vi.mock("@/lib/db", () => ({ db: {} }));
+vi.mock("@/services/campaignEmailEvents", () => ({ recordCampaignEmailEvent: vi.fn().mockResolvedValue(false) }));
 
 function sign(payload: string, secret: string, id = randomUUID()) {
   const wh = new Webhook(secret);

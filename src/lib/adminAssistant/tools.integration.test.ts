@@ -20,6 +20,10 @@ const sampleInput: Record<string, unknown> = {
   get_revenue_summary: { from: "2026-01-01", to: "2026-12-31" },
   get_marketing_overview: { days: 30 },
   list_admins: {},
+  list_campaigns: {},
+  get_campaign: { campaignId: "does-not-exist" },
+  count_campaign_audience: { audience: { roles: ["TUTOR"] }, kind: "SERVICE" },
+  list_campaign_images: {},
 };
 
 describe("ADMIN-AI1 — admin assistant tools", () => {

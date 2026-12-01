@@ -5828,6 +5828,7 @@
       "recipients": "Recipients",
       "actions": "Actions",
       "sentOf": "{sent} / {total} sent",
+      "rates": "Opened {open}% · clicked {click}%",
       "failed": "{count} failed",
       "duplicate": "Duplicate “{name}”",
       "delete": "Delete “{name}”",
@@ -5914,6 +5915,10 @@
       "sentAt": "Sent on {date}",
       "startedAt": "Sending started on {date}",
       "statsLater": "Opens and clicks arrive in step 2.",
+      "opened": "Opened",
+      "clicked": "Clicked",
+      "bounced": "Bounced",
+      "statsNote": "Opens are approximate: some mail apps block images. Figures update over the following minutes.",
       "failures": "{count} failed delivery(ies)"
     },
     "notices": {

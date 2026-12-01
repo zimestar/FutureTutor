@@ -8,6 +8,7 @@ import { getMarketingOverview } from "@/services/marketingMetrics";
 import { getGoogleMarketing } from "@/services/googleMarketing";
 import { getPostHogMarketing } from "@/services/posthogMarketing";
 import { getBingMarketing } from "@/services/bingMarketing";
+import { CAMPAIGN_TOOLS } from "./campaignAi";
 
 /**
  * ADMIN-AI1 — the tools Claude may call from the admin dashboard.
@@ -493,6 +494,8 @@ export const ADMIN_TOOLS = [
       };
     },
   }),
+  // CAMPAIGNS2 — email campaigns (drafts and schedules are confirmed by the admin).
+  ...CAMPAIGN_TOOLS,
 ];
 
 ADMIN_TOOLS.push(

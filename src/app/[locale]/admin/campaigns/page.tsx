@@ -12,6 +12,7 @@ import { albertaDay, CAMPAIGN_TIME_ZONE } from "@/lib/campaigns/time";
 import { categoryStyle } from "@/lib/campaigns/categoryStyle";
 import { CampaignRowActions } from "@/components/admin/campaigns/CampaignRowActions";
 import { cn } from "@/lib/utils";
+import { campaignStats } from "@/services/campaignEmailEvents";
 
 /** CAMPAIGNS1 — email campaigns: monthly calendar and the full list (super administrator only). */
 export default async function AdminCampaignsPage({
@@ -49,6 +50,7 @@ export default async function AdminCampaignsPage({
     take: 200,
     select: { id: true, name: true, category: true, kind: true, status: true, scheduledAt: true, sentAt: true, recipientCount: true, sentCount: true, failedCount: true, updatedAt: true },
   });
+  const stats = await campaignStats(campaigns.filter((c) => c.status === "SENT" || c.status === "SENDING").map((c) => c.id));
   const dated = campaigns
     .map((c) => ({ ...c, when: c.sentAt ?? c.scheduledAt }))
     .filter((c): c is typeof c & { when: Date } => c.when !== null);
@@ -158,6 +160,9 @@ export default async function AdminCampaignsPage({
                       <td className="px-4 py-3 text-text-secondary">
                         {c.status === "SENT" || c.status === "SENDING" ? t("list.sentOf", { sent: c.sentCount, total: c.recipientCount }) : "—"}
                         {c.failedCount > 0 && <span className="ml-1 text-error">({t("list.failed", { count: c.failedCount })})</span>}
+                        {stats.get(c.id)?.openRate != null && (
+                          <p className="text-xs text-text-muted">{t("list.rates", { open: stats.get(c.id)!.openRate!, click: stats.get(c.id)!.clickRate ?? 0 })}</p>
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         <CampaignRowActions id={c.id} name={c.name} canDelete={c.status === "DRAFT"} />

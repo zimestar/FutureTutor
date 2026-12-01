@@ -24,6 +24,7 @@ import { sendAdminInvitationEmail } from "@/lib/email/adminInvitationEmail";
 import { renderEmailShell } from "@/lib/email/emailShell";
 import { resolveSendAdminAlertEmail } from "@/lib/email/sendAdminAlertEmail";
 import { resolveBookingEmailBaseUrl } from "@/lib/email/resolveBookingEmailBaseUrl";
+import { CAMPAIGN_ACTIONS } from "./campaignAi";
 
 /**
  * ADMIN-AI2 — actions the admin assistant may PREPARE. Nothing here runs when
@@ -421,6 +422,8 @@ export const ADMIN_ACTIONS = [
       return input.change === "suspend" ? L(locale, "Administrateur suspendu.", "Administrator suspended.") : L(locale, "Administrateur réactivé.", "Administrator reactivated.");
     },
   }),
+  // CAMPAIGNS2 — email campaigns (drafts and schedules are confirmed by the admin).
+  ...CAMPAIGN_ACTIONS,
 ];
 
 export function findAdminAction(name: string): AdminAction | undefined {

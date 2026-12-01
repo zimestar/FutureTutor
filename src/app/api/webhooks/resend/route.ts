@@ -7,6 +7,7 @@ import {
   ResendWebhookSignatureInvalidError,
 } from "@/lib/email/resendWebhookSignature";
 import { processResendWebhookEvent } from "@/lib/lifecycle/reminders/emailEventCorrelation";
+import { recordCampaignEmailEvent } from "@/services/campaignEmailEvents";
 
 /**
  * LIFECYCLE-1C — Resend webhook receiver. Mirrors the established shape of
@@ -63,6 +64,12 @@ export async function POST(request: Request) {
     }
     throw error;
   }
+
+  // CAMPAIGNS2 — opens / clicks / bounces of campaign emails. Never blocks the
+  // lifecycle-reminder processing below.
+  await recordCampaignEmailEvent(payload).catch((error) => {
+    console.error("Resend webhook campaign event failed", error instanceof Error ? error.message : String(error));
+  });
 
   try {
     const result = await processResendWebhookEvent(db, webhookId, payload);
