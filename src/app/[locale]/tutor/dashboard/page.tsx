@@ -8,6 +8,7 @@ import { TutorApprovalJourney } from "@/components/dashboard/TutorApprovalJourne
 import { TutorApplicationTimeline } from "@/components/dashboard/TutorApplicationTimeline";
 import { TutorAgreementBanner } from "@/components/dashboard/TutorAgreementBanner";
 import { TutorSetupGuide } from "@/components/dashboard/TutorSetupGuide";
+import { WorkAuthorizationPrompt } from "@/components/dashboard/WorkAuthorizationPrompt";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
@@ -56,6 +57,17 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
   const status = tutorProfile?.applicationStatus ?? "DRAFT";
   const userImage = tutorProfile?.user.image;
 
+  // WORKAUTH1 — anyone past the sign-up step (approved tutors included) who
+  // still owes the right-to-work answer or its proof gets a priority prompt.
+  const workAuthorizationProofs = tutorProfile
+    ? await db.tutorDocument.count({
+        where: { tutorProfileId: tutorProfile.id, type: "WORK_AUTHORIZATION", status: { in: ["UPLOADED", "PENDING_REVIEW", "APPROVED"] } },
+      })
+    : 0;
+  const workAuthorizationMissing =
+    status !== "DRAFT" &&
+    (!tutorProfile?.workAuthorizationStatus || tutorProfile.workAuthorizationStatus === "NOT_AUTHORIZED" || workAuthorizationProofs === 0);
+
   if (status !== "APPROVED") {
     // TUTOR-AUTO1 — the journey is built from what the candidate has actually
     // done, so the older admin-driven order is still described correctly.
@@ -65,14 +77,6 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
           db.tutorExamAttempt.count({ where: { tutorProfileId: tutorProfile.id, passed: true } }),
         ])
       : [0, 0];
-    // WORKAUTH1 — candidates past the sign-up step who still owe the right-to-work answer or proof.
-    const workAuthorizationProofs = tutorProfile
-      ? await db.tutorDocument.count({
-          where: { tutorProfileId: tutorProfile.id, type: "WORK_AUTHORIZATION", status: { in: ["UPLOADED", "PENDING_REVIEW", "APPROVED"] } },
-        })
-      : 0;
-    const workAuthorizationMissing =
-      status !== "DRAFT" && (!tutorProfile?.workAuthorizationStatus || tutorProfile.workAuthorizationStatus === "NOT_AUTHORIZED" || workAuthorizationProofs === 0);
     const experience = getTutorExperience(status, { interviewDone: completedInterviews > 0, examPassed: passedExamAttempts > 0 });
     const stateKey = `experience.states.${experience.copyKey}` as const;
 
@@ -102,17 +106,10 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
           description={t(`${stateKey}.description`)}
           status={<Badge variant={statusBadgeVariant(status)}>{t(`applicationStatus.${status}`)}</Badge>}
         />
+        {workAuthorizationMissing && <WorkAuthorizationPrompt approved={false} />}
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)]">
           <div className="space-y-6">
-            {workAuthorizationMissing && (
-              <Alert tone="warning" title={t("workAuthorization.title")}>
-                <p>{t("workAuthorization.description")}</p>
-                <Button href="/tutor/documents#work-authorization-title" size="sm" className="mt-4">
-                  {t("workAuthorization.cta")}
-                </Button>
-              </Alert>
-            )}
             <Alert tone={experience.tone} title={t(`${stateKey}.actionTitle`)}>
               <p>{t(`${stateKey}.actionDescription`)}</p>
               {experience.nextActionHref && (
@@ -223,6 +220,8 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
         }
       />
 
+      {workAuthorizationMissing && <WorkAuthorizationPrompt approved />}
+
       {!tutorProfile?.tutorAgreementAcceptedAt && (
         <div className="mt-6">
           <TutorAgreementBanner />
@@ -233,6 +232,8 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
       <TutorSetupGuide
         availabilityDone={availabilityDays > 0}
         payoutsDone={tutorProfile?.stripeConnectStatus === "ACTIVE" || tutorProfile?.stripeConnectStatus === "PENDING"}
+        payoutsNeedVerification={tutorProfile?.stripeConnectStatus === "RESTRICTED" || tutorProfile?.stripeConnectStatus === "DISABLED"}
+        allowPopup={!workAuthorizationMissing}
       />
 
       <div className="reveal-stagger mt-8 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">

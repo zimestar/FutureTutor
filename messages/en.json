@@ -1824,6 +1824,9 @@
         }
       },
       "workAuthorization": {
+        "descriptionApproved": "We need to confirm that every tutor on the platform has the right to work in Canada, including tutors already approved. State your situation and upload proof now to keep receiving bookings without interruption.",
+        "later": "Later",
+        "proofs": "Accepted proof: Canadian passport or citizenship certificate, permanent resident card, study permit that allows work, or work permit.",
         "title": "Action required: right to work in Canada",
         "description": "We now need to confirm that every tutor has the right to work in Canada. State your situation and upload proof (passport or citizenship certificate, permanent resident card, study or work permit). Your final approval depends on it.",
         "cta": "Complete now"
@@ -1841,6 +1844,8 @@
             "cta": "Set my availability"
           },
           "payouts": {
+            "verificationDescription": "Stripe needs one more piece of information to verify your identity (for example an ID or a selfie). Your payouts are activated as soon as it's done.",
+            "verificationCta": "Complete Stripe verification",
             "title": "Set up your payouts",
             "description": "Connect your Stripe account so your earnings can be paid out to you after each session.",
             "cta": "Set up my payouts"
@@ -3388,8 +3393,10 @@
       "PENDING": "Setup in progress",
       "RESTRICTED": "Action needed",
       "ACTIVE": "Ready to receive payouts",
-      "DISABLED": "Disabled"
+      "DISABLED": "Verification required by Stripe"
     },
+    "completeVerificationCta": "Complete Stripe verification",
+    "verificationNeeded": "Stripe needs more information to verify your identity before enabling your payouts. Click “Complete Stripe verification”: you'll pick up where you left off.",
     "setUpPayoutsCta": "Set up payouts",
     "continueSetupCta": "Continue setup",
     "onboardingPending": "Opening Stripe…",

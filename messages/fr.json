@@ -1824,6 +1824,9 @@
         }
       },
       "workAuthorization": {
+        "descriptionApproved": "Nous devons confirmer que chaque tuteur de la plateforme a le droit de travailler au Canada, y compris les tuteurs déjà approuvés. Indiquez votre situation et déposez une preuve dès maintenant pour continuer à recevoir des réservations sans interruption.",
+        "later": "Plus tard",
+        "proofs": "Preuves acceptées : passeport canadien ou certificat de citoyenneté, carte de résident permanent, permis d'études qui autorise le travail, ou permis de travail.",
         "title": "Action requise : droit de travailler au Canada",
         "description": "Nous devons maintenant confirmer que chaque tuteur a le droit de travailler au Canada. Indiquez votre situation et déposez une preuve (passeport ou certificat de citoyenneté, carte de résident permanent, permis d'études ou de travail). Votre approbation finale en dépend.",
         "cta": "Compléter maintenant"
@@ -1841,6 +1844,8 @@
             "cta": "Indiquer mes disponibilités"
           },
           "payouts": {
+            "verificationDescription": "Stripe a besoin d'une information de plus pour vérifier votre identité (par exemple une pièce d'identité ou un égoportrait). Vos versements seront activés dès que ce sera fait.",
+            "verificationCta": "Compléter la vérification Stripe",
             "title": "Configurer vos paiements",
             "description": "Connectez votre compte Stripe pour recevoir vos revenus après chaque séance.",
             "cta": "Configurer mes paiements"
@@ -3388,8 +3393,10 @@
       "PENDING": "Configuration en cours",
       "RESTRICTED": "Action requise",
       "ACTIVE": "Prêt à recevoir des paiements",
-      "DISABLED": "Désactivé"
+      "DISABLED": "Vérification requise par Stripe"
     },
+    "completeVerificationCta": "Compléter la vérification Stripe",
+    "verificationNeeded": "Stripe a besoin d'informations supplémentaires pour vérifier votre identité avant d'activer vos versements. Cliquez sur « Compléter la vérification Stripe » : vous reprendrez là où vous étiez.",
     "setUpPayoutsCta": "Configurer les paiements",
     "continueSetupCta": "Continuer la configuration",
     "onboardingPending": "Ouverture de Stripe…",

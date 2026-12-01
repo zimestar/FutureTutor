@@ -113,7 +113,11 @@ export default async function TutorPayoutsPage({
   // boundary is startStripeOnboardingAction's + ensureConnectAccount's own
   // checks, which hold even if this render were somehow bypassed).
   const connectAvailable = stripeConnectOnboardingAvailable();
-  const setupNotStarted = status !== "ACTIVE" && status !== "DISABLED";
+  // A DISABLED account here is almost always Stripe asking for more identity
+  // information (requirements.past_due): the onboarding link lets the tutor
+  // finish it, so the button stays until payouts are active.
+  const setupNotStarted = status !== "ACTIVE";
+  const needsVerification = status === "RESTRICTED" || status === "DISABLED";
   const eligibilityDateFormatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
 
   return (
@@ -138,7 +142,7 @@ export default async function TutorPayoutsPage({
             <form action={startStripeOnboardingAction}>
               <input type="hidden" name="locale" value={locale} />
               <StripeOnboardingSubmitButton
-                label={status === "NOT_STARTED" ? t("setUpPayoutsCta") : t("continueSetupCta")}
+                label={status === "NOT_STARTED" ? t("setUpPayoutsCta") : needsVerification ? t("completeVerificationCta") : t("continueSetupCta")}
                 pendingLabel={t("onboardingPending")}
               />
             </form>
@@ -148,6 +152,9 @@ export default async function TutorPayoutsPage({
           <p className="mt-3 text-sm text-slate" data-testid="connect-unavailable-notice">
             {t("connectUnavailableNotice")}
           </p>
+        )}
+        {needsVerification && (
+          <p className="mt-3 rounded-xl bg-error-light p-3 text-sm font-semibold text-error">{t("verificationNeeded")}</p>
         )}
         {onboarding === "error" && <p className="mt-3 text-sm font-semibold text-error">{t("onboardingError")}</p>}
         {!paymentsUseStripe() && <p className="mt-3 text-sm text-slate">{t("devModeNotice")}</p>}

@@ -16,14 +16,26 @@ export type TutorSetupStep = "availability" | "payouts";
  * A welcome pop-up opens once per browser session while setup is unfinished,
  * and a checklist stays on the dashboard until both steps are done.
  */
-export function TutorSetupGuide({ availabilityDone, payoutsDone }: { availabilityDone: boolean; payoutsDone: boolean }) {
+export function TutorSetupGuide({
+  availabilityDone,
+  payoutsDone,
+  payoutsNeedVerification = false,
+  allowPopup = true,
+}: {
+  availabilityDone: boolean;
+  payoutsDone: boolean;
+  /** Stripe asked for more information (identity check) after submission. */
+  payoutsNeedVerification?: boolean;
+  /** False while a higher-priority prompt (right to work) is shown. */
+  allowPopup?: boolean;
+}) {
   const t = useTranslations("dashboard.tutor.setup");
   const next: TutorSetupStep | null = !availabilityDone ? "availability" : !payoutsDone ? "payouts" : null;
   const [open, setOpen] = useState(false);
   const storageKey = `ft-tutor-setup-seen-${next}`;
 
   useEffect(() => {
-    if (!next) return;
+    if (!next || !allowPopup) return;
     let seen = false;
     try {
       seen = sessionStorage.getItem(storageKey) === "1";
@@ -31,7 +43,7 @@ export function TutorSetupGuide({ availabilityDone, payoutsDone }: { availabilit
     // Shown once per session and per remaining step, after mount (no SSR mismatch).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!seen) setOpen(true);
-  }, [next, storageKey]);
+  }, [next, storageKey, allowPopup]);
 
   if (!next) return null;
 
@@ -67,9 +79,13 @@ export function TutorSetupGuide({ availabilityDone, payoutsDone }: { availabilit
                     <p className="font-bold text-text-primary">{t(`steps.${step.key}.title`)}</p>
                   </div>
                 </div>
-                <p className="mt-3 text-sm leading-6 text-text-secondary">{step.done ? t("done") : t(`steps.${step.key}.description`)}</p>
+                <p className="mt-3 text-sm leading-6 text-text-secondary">
+                  {step.done ? t("done") : step.key === "payouts" && payoutsNeedVerification ? t("steps.payouts.verificationDescription") : t(`steps.${step.key}.description`)}
+                </p>
                 {current && (
-                  <Button href={step.href} size="sm" className="mt-4">{t(`steps.${step.key}.cta`)}</Button>
+                  <Button href={step.href} size="sm" className="mt-4">
+                    {step.key === "payouts" && payoutsNeedVerification ? t("steps.payouts.verificationCta") : t(`steps.${step.key}.cta`)}
+                  </Button>
                 )}
               </li>
             );
