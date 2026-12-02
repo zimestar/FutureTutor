@@ -2,6 +2,8 @@ import { Composition } from "remotion";
 import { Capsule, calculateCapsuleMetadata } from "./capsule/Capsule";
 import { Ad, calculateAdMetadata } from "./ads/Ad";
 import { StyleFrames } from "./ads2/StyleFrames";
+import { OneLineFilm } from "./ads3/Films";
+import { calculateOneLineMetadata } from "./ads3/engine";
 
 /** TUTOR-CAPSULE2 — one composition per training module and language: Capsule-<slug>-<locale>. */
 const SLUGS = ["welcome", "platform", "safety", "pedagogy", "online", "families", "policies"];
@@ -25,6 +27,22 @@ export function Root() {
         ))
       )}
       <Composition id="Ads2-StyleFrames" component={StyleFrames} durationInFrames={4} fps={30} width={1920} height={1080} />
+      {/* ADS3 — "One Line" films: Ad3-<parents3|tutors3>-en-<16x9|9x16>. */}
+      {(["parents3", "tutors3"] as const).flatMap((ad) =>
+        ([["16x9", 1920, 1080], ["9x16", 1080, 1920]] as const).map(([ratio, width, height]) => (
+          <Composition
+            key={`ad3-${ad}-${ratio}`}
+            id={`Ad3-${ad}-en-${ratio}`}
+            component={OneLineFilm}
+            defaultProps={{ ad, locale: "en" as const, manifest: null }}
+            calculateMetadata={calculateOneLineMetadata}
+            durationInFrames={300}
+            fps={30}
+            width={width}
+            height={height}
+          />
+        ))
+      )}
       {/* ADS1 — promotional videos: Ad-<tutors|parents>-<locale>. */}
       {(["tutors", "parents", "tutors2", "parents2"] as const).flatMap((ad) =>
         (["fr"] as const).map((locale) => (

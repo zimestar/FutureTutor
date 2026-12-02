@@ -4,7 +4,7 @@
  * the Remotion compositions (src/ads). Every claim mirrors copy already
  * published on futuretutor.ca (tutorLanding / homePremium messages).
  */
-export type AdId = "tutors" | "parents" | "tutors2" | "parents2";
+export type AdId = "tutors" | "parents" | "tutors2" | "parents2" | "tutors3" | "parents3";
 export type AdLocale = "fr" | "en";
 
 export interface AdScene {
@@ -17,6 +17,10 @@ export interface AdDefinition {
   voice: Record<AdLocale, { name: string; voiceId: string }>;
   musicPrompt: string;
   scenes: AdScene[];
+  /** Optional overrides (ADS3): TTS model, voice settings and pacing. */
+  model?: string;
+  voiceSettings?: Record<string, number | boolean>;
+  pacing?: { intro: number; lead: number; tail: number; outroHold: number; fps: number };
 }
 
 /** Voice settings validated on the casting samples (2026-12-01). */
@@ -114,6 +118,57 @@ ADS.parents2 = {
   ],
 };
 
+/** ADS3 — "One Line" films, English first (Edmonton launch). Owner-validated 2026-12-02: concept, voices Jenna & Erik, 16:9 + 9:16. */
+const JENNA = { name: "Jenna - Warm, Relatable and Articulate (CA)", voiceId: "TgnhEILA8UwUqIMi20rp" };
+const ERIK = { name: "Erik - Natural Easygoing Millenial (CA)", voiceId: "Fz7HYdHHCP1EF1FLn46C" };
+const en = (line: string): Record<AdLocale, string> => ({ fr: "", en: line });
+const ADS3_COMMON = {
+  model: "eleven_v4",
+  voiceSettings: { stability: 0.5, similarity_boost: 0.8, style: 0.2, use_speaker_boost: true },
+  pacing: { intro: 0.6, lead: 0.25, tail: 0.6, outroHold: 3.2, fps: 30 },
+};
+ADS.parents3 = {
+  id: "parents3",
+  voice: { fr: AUDREY, en: JENNA },
+  ...ADS3_COMMON,
+  musicPrompt:
+    "Warm, intimate, premium piano-led instrumental for a heartfelt brand film. Felt piano motif, soft strings, subtle warm pulse, " +
+    "gentle hand percussion entering after fifteen seconds, 96 BPM, tender and hopeful at first, opening up to an uplifting, confident ending. " +
+    "No vocals, leaves space for a voice-over, clean ending.",
+  scenes: [
+    { id: "wall", line: en("Every kid hits a wall. A chapter that won't click. A night of homework that turns into a fight.") },
+    { id: "turn", line: en("Sometimes, all it takes is the right person.") },
+    { id: "connect", line: en("FutureTutor connects your child with a vetted tutor, live and online.") },
+    { id: "trust", line: en("Every tutor is checked: credentials, training, an exam, and an interview.") },
+    { id: "price", line: en("You see the price before you book. No subscription.") },
+    { id: "classroom", line: en("Sessions happen right in the browser, with a shared whiteboard. Nothing to install.") },
+    { id: "report", line: en("After every session, you get a short report: what they worked on, and what comes next.") },
+    { id: "growth", line: en("Confidence is built one session at a time.") },
+    { id: "cta", line: en("FutureTutor. The right person changes everything.") },
+  ],
+};
+ADS.tutors3 = {
+  id: "tutors3",
+  voice: { fr: LEO, en: ERIK },
+  ...ADS3_COMMON,
+  musicPrompt:
+    "Modern, minimal, premium electronic instrumental for a tech brand film. Clean plucked synth motif, warm sub bass, airy pads, " +
+    "a crisp minimal beat entering after eight seconds, 104 BPM, focused, confident and optimistic, building gradually to a bright uplifting finale. " +
+    "No vocals, leaves space for a voice-over, clean ending.",
+  scenes: [
+    { id: "hook", line: en("You've spent years learning what most people find hard.") },
+    { id: "turn", line: en("What if it could earn you money, and change someone else's year?") },
+    { id: "reveal", line: en("FutureTutor is where students across Canada find their tutor.") },
+    { id: "schedule", line: en("You pick your hours. Between classes, evenings, weekends. No minimum.") },
+    { id: "request", line: en("Requests land on your phone. One tap, and it's booked.") },
+    { id: "classroom", line: en("You teach in our virtual classroom, whiteboard built in. Nothing to install.") },
+    { id: "earnings", line: en("Earn twenty-two to thirty-nine dollars an hour, and your rate grows with experience.") },
+    { id: "payout", line: en("You're paid automatically after every session.") },
+    { id: "support", line: en("Free training, and a team behind you from day one.") },
+    { id: "cta", line: en("FutureTutor. Teach what you know.") },
+  ],
+};
+
 /** Shared sound effects (ElevenLabs sound generation), generated once. */
 export const AD_SFX: Record<string, { prompt: string; seconds: number }> = {
   whoosh: { prompt: "Fast clean cinematic whoosh transition, airy and modern, for motion graphics", seconds: 0.9 },
@@ -126,4 +181,7 @@ export const AD_SFX: Record<string, { prompt: string; seconds: number }> = {
   impact: { prompt: "Deep soft cinematic impact boom with a shimmering sparkle tail, logo reveal", seconds: 2.4 },
   tick: { prompt: "Soft digital counter ticking up quickly, numbers rolling in an app, clean", seconds: 1.4 },
   shimmer: { prompt: "Light magical shimmer sparkle, short and clean", seconds: 1.0 },
+  draw: { prompt: "Soft felt-tip pen gliding smoothly on paper, drawing one long clean line, gentle and quiet", seconds: 1.6 },
+  scribble: { prompt: "Pencil scribbling quickly and messily on paper, frustrated scribble, short", seconds: 1.4 },
+  air: { prompt: "Very soft airy cinematic camera move whoosh, subtle and elegant", seconds: 1.2 },
 };

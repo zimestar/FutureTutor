@@ -83,9 +83,9 @@ async function main() {
     } else {
       const response = await elevenlabs(`/v1/text-to-speech/${ad.voice[locale].voiceId}/with-timestamps?output_format=mp3_44100_192`, {
         text,
-        model_id: AD_MODEL_ID,
+        model_id: ad.model ?? AD_MODEL_ID,
         language_code: locale,
-        voice_settings: AD_VOICE_SETTINGS,
+        voice_settings: ad.voiceSettings ?? AD_VOICE_SETTINGS,
         previous_text: ad.scenes[i - 1]?.line[locale],
         next_text: ad.scenes[i + 1]?.line[locale],
       });
@@ -98,7 +98,8 @@ async function main() {
     }
     manifest.scenes.push({ id: scene.id, line: text, audio: `ads/${ad.id}/${locale}/${n}.mp3`, duration: timings[n].duration, words: timings[n].words });
   }
-  const total = AD_PACING.intro + manifest.scenes.reduce((sum, s) => sum + AD_PACING.lead + s.duration + AD_PACING.tail, 0) + AD_PACING.outroHold;
+  const pacing = ad.pacing ?? AD_PACING;
+  const total = pacing.intro + manifest.scenes.reduce((sum, s) => sum + pacing.lead + s.duration + pacing.tail, 0) + pacing.outroHold;
   console.log(`total ≈ ${total.toFixed(1)} s`);
 
   // --- music ----------------------------------------------------------------
