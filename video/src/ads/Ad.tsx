@@ -11,6 +11,7 @@ import { Backdrop, C, SceneContext, Watermark, type SceneCtx } from "./kit";
 import { PARENT_SCENES } from "./scenes-parents";
 import { TUTOR_SCENES } from "./scenes-tutors";
 import type { Cue, SceneDef } from "./types";
+import { BarSweep, SCENES_V2 } from "../ads2/scenes";
 
 interface Word { text: string; start: number; end: number }
 interface ManifestScene { id: string; line: string; audio: string; duration: number; words: Word[] }
@@ -21,7 +22,7 @@ export type AdProps = { ad: AdId; locale: AdLocale; manifest: Manifest | null };
 const FPS = AD_PACING.fps;
 const OVERLAP = 10;
 const SFX_VOLUME: Record<Cue["sfx"], number> = { whoosh: 0.32, swoosh: 0.28, pop: 0.38, click: 0.6, notify: 0.5, success: 0.45, riser: 0.45, impact: 0.55, tick: 0.3, shimmer: 0.35 };
-const SCENES: Record<AdId, Record<string, SceneDef>> = { tutors: TUTOR_SCENES, parents: PARENT_SCENES };
+const SCENES: Partial<Record<AdId, Record<string, SceneDef>>> = { tutors: TUTOR_SCENES, parents: PARENT_SCENES, ...SCENES_V2 };
 
 interface Placed { scene: ManifestScene; def: SceneDef; start: number; len: number; ctx: SceneCtx; voFrames: number }
 
@@ -37,7 +38,7 @@ function layout(manifest: Manifest) {
     cursor += len;
     const dur = len + (last ? 0 : OVERLAP);
     const ctx: SceneCtx = { dur, vo: lead, words: scene.words.map((w) => ({ text: w.text, frame: lead + Math.round(w.start * FPS) })) };
-    const def = SCENES[manifest.ad][scene.id];
+    const def = SCENES[manifest.ad]?.[scene.id];
     if (!def) throw new Error(`No visual for scene ${manifest.ad}/${scene.id}`);
     return { scene, def, start, len, ctx, voFrames };
   });
@@ -81,6 +82,13 @@ export function Ad({ manifest }: AdProps) {
           </SceneContext.Provider>
         </Sequence>
       ))}
+      {manifest.ad.endsWith("2")
+        ? placed.slice(1).map((p) => (
+            <Sequence key={`sweep-${p.scene.id}`} from={p.start - 8} durationInFrames={20} name="transition">
+              <BarSweep light={manifest.ad === "parents2"} />
+            </Sequence>
+          ))
+        : null}
       {placed.map((p) => (
         <Sequence key={`vo-${p.scene.id}`} from={p.start + p.ctx.vo} name={`voix ${p.scene.id}`}>
           <Audio src={staticFile(p.scene.audio)} />

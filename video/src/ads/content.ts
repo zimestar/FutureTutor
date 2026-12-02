@@ -4,7 +4,7 @@
  * the Remotion compositions (src/ads). Every claim mirrors copy already
  * published on futuretutor.ca (tutorLanding / homePremium messages).
  */
-export type AdId = "tutors" | "parents";
+export type AdId = "tutors" | "parents" | "tutors2" | "parents2";
 export type AdLocale = "fr" | "en";
 
 export interface AdScene {
@@ -31,7 +31,10 @@ const AUDREY = { name: "Audrey - Energetic Commercial", voiceId: "McVZB9hVxVSk3E
 const ERIC = { name: "Eric - Smooth, Trustworthy", voiceId: "cjVigY5qzO86Huf0OWal" };
 const BELLA = { name: "Bella - Professional, Bright, Warm", voiceId: "hpp4J3VqNfWAUOO0d1Us" };
 
-export const ADS: Record<AdId, AdDefinition> = {
+export const ADS = {} as Record<AdId, AdDefinition>;
+Object.assign(ADS, {
+  // v2 entries are assigned below
+
   tutors: {
     id: "tutors",
     voice: { fr: LEO, en: ERIC },
@@ -70,6 +73,45 @@ export const ADS: Record<AdId, AdDefinition> = {
       { id: "cta", line: { fr: "FutureTutor. La bonne personne change tout. Trouvez votre tuteur sur futuretutor point C.A.", en: "FutureTutor. The right person changes everything. Find your tutor at futuretutor dot C.A." } },
     ],
   },
+});
+
+const EN_TODO = "";
+const v2 = (fr: string): Record<AdLocale, string> => ({ fr, en: EN_TODO });
+
+/** ADS2 — 100 % vector films (owner-validated scripts, 2026-12-02; tutoiement for tutors). */
+ADS.tutors2 = {
+  id: "tutors2",
+  voice: { fr: LEO, en: ERIC },
+  musicPrompt:
+    "Cinematic modern electronic track for a premium tech brand film. Deep pulsing bass, crisp minimal drums, shimmering arpeggiated synths, " +
+    "122 BPM, confident and inspiring, dark and elegant. Clear build with a strong drop around the middle and a bright uplifting final hit. " +
+    "Instrumental only, leaves space for a voice-over, clean ending.",
+  scenes: [
+    { id: "hook", line: v2("Tu maîtrises une matière? Elle a de la valeur.") },
+    { id: "reveal", line: v2("Avec FutureTutor, enseigne en ligne à des élèves partout au Canada.") },
+    { id: "schedule", line: v2("Tes horaires. Ton rythme. Aucun minimum.") },
+    { id: "request", line: v2("Les demandes arrivent sur ton téléphone. Un toucher, c'est réservé.") },
+    { id: "earnings", line: v2("De 22 à 39 dollars de l'heure, et ça monte avec ton expérience.") },
+    { id: "payout", line: v2("Payé automatiquement, après chaque séance.") },
+    { id: "cta", line: v2("FutureTutor. Enseigne ce que tu aimes.") },
+  ],
+};
+ADS.parents2 = {
+  id: "parents2",
+  voice: { fr: AUDREY, en: BELLA },
+  musicPrompt:
+    "Bright, warm, uplifting modern pop for a premium family brand film. Plucked acoustic guitar, airy piano, soft synth pads, claps and finger snaps, " +
+    "112 BPM, optimistic, reassuring and joyful, light and elegant. Gentle start, opens up quickly, confident happy ending. " +
+    "Instrumental only, leaves space for a voice-over, clean ending.",
+  scenes: [
+    { id: "hook", line: v2("Les devoirs, c'est la bataille?") },
+    { id: "reveal", line: v2("FutureTutor trouve la bonne personne pour votre enfant.") },
+    { id: "trust", line: v2("Des tuteurs vérifiés : diplômes, formation, examen, entrevue.") },
+    { id: "price", line: v2("Le prix affiché avant de payer. Sans abonnement.") },
+    { id: "classroom", line: v2("Des séances en ligne, avec tableau blanc. Rien à installer.") },
+    { id: "report", line: v2("Et après chaque séance, vous recevez un compte rendu.") },
+    { id: "cta", line: v2("FutureTutor. La bonne personne change tout.") },
+  ],
 };
 
 /** Shared sound effects (ElevenLabs sound generation), generated once. */

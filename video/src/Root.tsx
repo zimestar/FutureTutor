@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Capsule, calculateCapsuleMetadata } from "./capsule/Capsule";
 import { Ad, calculateAdMetadata } from "./ads/Ad";
+import { StyleFrames } from "./ads2/StyleFrames";
 
 /** TUTOR-CAPSULE2 — one composition per training module and language: Capsule-<slug>-<locale>. */
 const SLUGS = ["welcome", "platform", "safety", "pedagogy", "online", "families", "policies"];
@@ -23,8 +24,9 @@ export function Root() {
           />
         ))
       )}
+      <Composition id="Ads2-StyleFrames" component={StyleFrames} durationInFrames={4} fps={30} width={1920} height={1080} />
       {/* ADS1 — promotional videos: Ad-<tutors|parents>-<locale>. */}
-      {(["tutors", "parents"] as const).flatMap((ad) =>
+      {(["tutors", "parents", "tutors2", "parents2"] as const).flatMap((ad) =>
         (["fr"] as const).map((locale) => (
           <Composition
             key={`ad-${ad}-${locale}`}
