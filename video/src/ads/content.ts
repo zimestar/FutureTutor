@@ -121,7 +121,7 @@ ADS.parents2 = {
 /** ADS3 — "One Line" films, English first (Edmonton launch). Owner-validated 2026-12-02: concept, voices Jenna & Erik, 16:9 + 9:16. */
 const JENNA = { name: "Jenna - Warm, Relatable and Articulate (CA)", voiceId: "TgnhEILA8UwUqIMi20rp" };
 const ERIK = { name: "Erik - Natural Easygoing Millenial (CA)", voiceId: "Fz7HYdHHCP1EF1FLn46C" };
-const en = (line: string): Record<AdLocale, string> => ({ fr: "", en: line });
+const bi = (fr: string, en: string): Record<AdLocale, string> => ({ fr, en });
 const ADS3_COMMON = {
   model: "eleven_v4",
   voiceSettings: { stability: 0.5, similarity_boost: 0.8, style: 0.2, use_speaker_boost: true },
@@ -129,43 +129,43 @@ const ADS3_COMMON = {
 };
 ADS.parents3 = {
   id: "parents3",
-  voice: { fr: AUDREY, en: JENNA },
+  voice: { fr: JENNA, en: JENNA }, // FR voice validated by owner 2026-12-02
   ...ADS3_COMMON,
   musicPrompt:
     "Warm, intimate, premium piano-led instrumental for a heartfelt brand film. Felt piano motif, soft strings, subtle warm pulse, " +
     "gentle hand percussion entering after fifteen seconds, 96 BPM, tender and hopeful at first, opening up to an uplifting, confident ending. " +
     "No vocals, leaves space for a voice-over, clean ending.",
   scenes: [
-    { id: "wall", line: en("Every kid hits a wall. A chapter that won't click. A night of homework that turns into a fight.") },
-    { id: "turn", line: en("Sometimes, all it takes is the right person.") },
-    { id: "connect", line: en("FutureTutor connects your child with a vetted tutor, live and online.") },
-    { id: "trust", line: en("Every tutor is checked: credentials, training, an exam, and an interview.") },
-    { id: "price", line: en("You see the price before you book. No subscription.") },
-    { id: "classroom", line: en("Sessions happen right in the browser, with a shared whiteboard. Nothing to install.") },
-    { id: "report", line: en("After every session, you get a short report: what they worked on, and what comes next.") },
-    { id: "growth", line: en("Confidence is built one session at a time.") },
-    { id: "cta", line: en("FutureTutor. The right person changes everything.") },
+    { id: "wall", line: bi("Chaque enfant finit par frapper un mur. Un chapitre qui ne passe pas. Des devoirs qui tournent à la bataille.", "Every kid hits a wall. A chapter that won't click. A night of homework that turns into a fight.") },
+    { id: "turn", line: bi("Parfois, il suffit de la bonne personne.", "Sometimes, all it takes is the right person.") },
+    { id: "connect", line: bi("Future Tutor met votre enfant en contact avec un tuteur vérifié, en direct et en ligne.", "FutureTutor connects your child with a vetted tutor, live and online.") },
+    { id: "trust", line: bi("Chaque tuteur est vérifié : diplômes, formation, examen et entrevue.", "Every tutor is checked: credentials, training, an exam, and an interview.") },
+    { id: "price", line: bi("Vous voyez le prix avant de réserver. Sans abonnement.", "You see the price before you book. No subscription.") },
+    { id: "classroom", line: bi("Les séances se déroulent directement dans le navigateur, avec un tableau blanc partagé. Rien à installer.", "Sessions happen right in the browser, with a shared whiteboard. Nothing to install.") },
+    { id: "report", line: bi("Après chaque séance, vous recevez un court compte rendu : ce qui a été travaillé, et la suite.", "After every session, you get a short report: what they worked on, and what comes next.") },
+    { id: "growth", line: bi("La confiance se construit, une séance à la fois.", "Confidence is built one session at a time.") },
+    { id: "cta", line: bi("Future Tutor. La bonne personne change tout.", "FutureTutor. The right person changes everything.") },
   ],
 };
 ADS.tutors3 = {
   id: "tutors3",
-  voice: { fr: LEO, en: ERIK },
+  voice: { fr: ERIK, en: ERIK }, // FR voice validated by owner 2026-12-02
   ...ADS3_COMMON,
   musicPrompt:
     "Modern, minimal, premium electronic instrumental for a tech brand film. Clean plucked synth motif, warm sub bass, airy pads, " +
     "a crisp minimal beat entering after eight seconds, 104 BPM, focused, confident and optimistic, building gradually to a bright uplifting finale. " +
     "No vocals, leaves space for a voice-over, clean ending.",
   scenes: [
-    { id: "hook", line: en("You've spent years learning what most people find hard.") },
-    { id: "turn", line: en("What if it could earn you money, and change someone else's year?") },
-    { id: "reveal", line: en("FutureTutor is where students across Canada find their tutor.") },
-    { id: "schedule", line: en("You pick your hours. Between classes, evenings, weekends. No minimum.") },
-    { id: "request", line: en("Requests land on your phone. One tap, and it's booked.") },
-    { id: "classroom", line: en("You teach in our virtual classroom, whiteboard built in. Nothing to install.") },
-    { id: "earnings", line: en("Earn twenty-two to thirty-nine dollars an hour, and your rate grows with experience.") },
-    { id: "payout", line: en("You're paid automatically after every session.") },
-    { id: "support", line: en("Free training, and a team behind you from day one.") },
-    { id: "cta", line: en("FutureTutor. Teach what you know.") },
+    { id: "hook", line: bi("Tu as passé des années à apprendre ce que beaucoup trouvent difficile.", "You've spent years learning what most people find hard.") },
+    { id: "turn", line: bi("Et si ça pouvait te rapporter de l'argent, et changer l'année de quelqu'un d'autre?", "What if it could earn you money, and change someone else's year?") },
+    { id: "reveal", line: bi("Future Tutor, c'est là que les élèves de partout au Canada trouvent leur tuteur.", "FutureTutor is where students across Canada find their tutor.") },
+    { id: "schedule", line: bi("Tu choisis tes heures. Entre deux cours, le soir, la fin de semaine. Aucun minimum.", "You pick your hours. Between classes, evenings, weekends. No minimum.") },
+    { id: "request", line: bi("Les demandes arrivent sur ton téléphone. Un toucher, et c'est réservé.", "Requests land on your phone. One tap, and it's booked.") },
+    { id: "classroom", line: bi("Tu enseignes dans notre classe virtuelle, tableau blanc intégré. Rien à installer.", "You teach in our virtual classroom, whiteboard built in. Nothing to install.") },
+    { id: "earnings", line: bi("De vingt-deux à trente-neuf dollars de l'heure, et ton tarif augmente avec l'expérience.", "Earn twenty-two to thirty-nine dollars an hour, and your rate grows with experience.") },
+    { id: "payout", line: bi("Tu es payé automatiquement après chaque séance.", "You're paid automatically after every session.") },
+    { id: "support", line: bi("Formation gratuite, et une équipe derrière toi dès le premier jour.", "Free training, and a team behind you from day one.") },
+    { id: "cta", line: bi("Future Tutor. Enseigne ce que tu sais.", "FutureTutor. Teach what you know.") },
   ],
 };
 

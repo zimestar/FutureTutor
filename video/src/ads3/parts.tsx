@@ -90,7 +90,7 @@ export function ConnectOverlay({ f, t, draw, a, b, mid }: {
 export const BROWSER = { w: 820, h: 500 };
 export const browserPath = () => cardPath(BROWSER.w, BROWSER.h, 28, 160, 160);
 
-export function ClassroomOverlay({ f, t, draw, writeAt, formula, chipAt, chip }: { f: number; t: Theme; draw: number; writeAt: number; formula: string; chipAt: number; chip: string }) {
+export function ClassroomOverlay({ f, t, draw, writeAt, formula, chipAt, chip, board }: { f: number; t: Theme; draw: number; writeAt: number; formula: string; chipAt: number; chip: string; board: string }) {
   const p = interpolate(draw, [0.55, 0.85], [0, 1], clamp);
   const write = interpolate(f, [writeAt, writeAt + 34], [0, 1], clamp);
   const tile = (i: number) => (
@@ -110,7 +110,7 @@ export function ClassroomOverlay({ f, t, draw, writeAt, formula, chipAt, chip }:
         </div>
         <div style={{ display: "flex", gap: 22, padding: 26 }}>
           <div style={{ flex: 1, height: 370, borderRadius: 18, background: t.dark ? "rgba(255,255,255,0.03)" : "#FBFAF7", border: `1px dashed ${t.surfaceBorder}`, position: "relative" }}>
-            <div style={{ position: "absolute", left: 30, top: 18, fontFamily: BODY, fontWeight: 600, fontSize: 20, color: t.mute, letterSpacing: "0.08em", textTransform: "uppercase" }}>Whiteboard</div>
+            <div style={{ position: "absolute", left: 30, top: 18, fontFamily: BODY, fontWeight: 600, fontSize: 20, color: t.mute, letterSpacing: "0.08em", textTransform: "uppercase" }}>{board}</div>
             <div style={{ position: "absolute", left: 40, top: 110, fontFamily: HAND, fontWeight: 700, fontSize: 96, color: t.line, whiteSpace: "nowrap",
               clipPath: `inset(-20% ${(1 - write) * 100}% -20% 0)` }}>{formula}</div>
           </div>

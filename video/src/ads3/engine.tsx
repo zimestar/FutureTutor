@@ -67,7 +67,7 @@ export interface Station {
   drawFrames?: number;
   /** Frames the tail takes to pull the previous drawing away. */
   tailFrames?: number;
-  text?: { lines: string[]; accent?: number[]; small?: string; logo?: boolean };
+  text?: { lines: string[]; accent?: number[]; small?: string; logo?: boolean; /** landscape headline size override for long lines */ size?: number };
   /** Centred finale: no text column, the station sits in the middle of the screen. */
   centered?: boolean;
   Overlay?: React.FC<OverlayProps>;
@@ -94,12 +94,21 @@ function timeline(manifest: Manifest) {
     const voFrames = Math.ceil(scene.duration * fps);
     const last = i === manifest.scenes.length - 1;
     const len = lead + voFrames + tail + (last ? Math.round(p.outroHold * fps) : 0);
-    const words = scene.words.map((w) => ({ text: w.text.toLowerCase().replace(/[^a-z0-9$'-]/g, ""), frame: lead + Math.round(w.start * fps) }));
+    // Lower-case, keep letters (accents included); "l'année" also matches "année".
+    const words = scene.words.map((w) => {
+      const text = w.text.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}$'-]/gu, "");
+      return { text, bare: text.slice(text.lastIndexOf("'") + 1), frame: lead + Math.round(w.start * fps) };
+    });
     const ctx: StationCtx = {
       len,
       vo: lead,
       voEnd: lead + voFrames,
-      w: (match, nth = 0) => words.filter((x) => x.text.startsWith(match.toLowerCase()))[nth]?.frame ?? lead,
+      w: (match, nth = 0) => {
+        const m = match.toLowerCase();
+        const hit = words.filter((x) => x.text.startsWith(m) || x.bare.startsWith(m))[nth];
+        if (!hit) console.warn(`ads3: word "${match}" not found in "${scene.line}"`);
+        return hit?.frame ?? lead;
+      },
     };
     const slot = { start: cursor, len, ctx, scene };
     cursor += len;
@@ -234,7 +243,7 @@ export function tightPunct(line: string) {
 
 function TextBlock({ s, c, f, t, exit, layout }: { s: Station; c: StationCtx; f: number; t: Theme; exit: number; layout: Layout }) {
   if (!s.text) return null;
-  const size = layout.vertical ? 88 : 84;
+  const size = layout.vertical ? 88 : (s.text.size ?? 84);
   const enter = c.vo - 4;
   const lines = s.text.lines;
   const box: React.CSSProperties = layout.vertical
