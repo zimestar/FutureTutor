@@ -6107,5 +6107,22 @@
       "notFound": "Séance introuvable.",
       "unexpected": "Une erreur est survenue. Réessayez."
     }
+  },
+  "promoVideo": {
+    "home": {
+      "eyebrow": "FutureTutor en 55 secondes",
+      "title": "La bonne personne change tout.",
+      "description": "Comment nous trouvons un tuteur vérifié pour votre enfant, de la demande au compte rendu de séance.",
+      "play": "Lancer la vidéo",
+      "videoTitle": "FutureTutor pour les parents : la bonne personne change tout"
+    },
+    "tutors": {
+      "eyebrow": "Enseigner sur FutureTutor en 54 secondes",
+      "title": "Enseignez ce que vous savez.",
+      "description": "Vos horaires, les demandes sur votre téléphone, une classe virtuelle et un paiement automatique après chaque séance.",
+      "play": "Lancer la vidéo",
+      "videoTitle": "Enseigner sur FutureTutor : enseignez ce que vous savez"
+    },
+    "languageNote": "Vidéo en anglais. La version française arrive bientôt."
   }
 }

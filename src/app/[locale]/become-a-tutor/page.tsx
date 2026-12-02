@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/Button";
 import { TrackedCtaButton } from "@/components/marketing/TrackedCtaButton";
 import { TrackPageView } from "@/components/marketing/TrackPageView";
 import { TutorEarningsSimulator } from "@/components/marketing/TutorEarningsSimulator";
+import { PromoVideoSection } from "@/components/marketing/PromoVideoSection";
 import { DotCluster, DotGrid, HalfCircles, Ring, Sparkle, Squiggle } from "@/components/marketing/Decor";
 import { publicPageMetadata } from "@/lib/publicMetadata";
 import { loadTutorPayoutGrid, TIER_ORDER } from "@/lib/tutorEarnings";
@@ -150,6 +151,9 @@ export default async function BecomeATutorPage({ params, searchParams }: { param
           </ul>
         </Container>
       </section>
+
+      {/* ADS3 — the tutors' promotional film. */}
+      <PromoVideoSection film="tutors" locale={locale} className="bg-white" />
 
       {/* Earnings simulator — same family as the home pricing block (sky field, white card, navy panel). */}
       {grid && (

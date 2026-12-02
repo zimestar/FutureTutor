@@ -9,6 +9,7 @@ import { Footer } from "@/components/marketing/Footer";
 import { HomeHowItWorks, HomeParents, HomePricing, HomeResources, HomeSafety } from "@/components/marketing/HomeSections";
 import { HomeClassroom, HomeFounders, HomePlatform, HomeRoles, HomeVoices } from "@/components/marketing/HomeShowcase";
 import { PublicTabBar } from "@/components/app/PublicTabBar";
+import { PromoVideoSection } from "@/components/marketing/PromoVideoSection";
 import { Section } from "@/components/ui/Section";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/content/site";
@@ -76,6 +77,7 @@ export default async function Home({
       <main id="main" className="flex-1">
         <TrackPageView event="futuretutor_page_view" properties={{ locale: locale as Locale, page_type: "homepage" }} />
         <Hero />
+        <PromoVideoSection film="home" locale={locale} className="bg-white" />
         <HomeFounders locale={locale} />
         <HomePlatform locale={locale} />
         <SubjectGrid />

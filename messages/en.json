@@ -6107,5 +6107,22 @@
       "notFound": "Session not found.",
       "unexpected": "Something went wrong. Try again."
     }
+  },
+  "promoVideo": {
+    "home": {
+      "eyebrow": "FutureTutor in 55 seconds",
+      "title": "The right person changes everything.",
+      "description": "How we connect your child with a vetted tutor, from the first request to the session report.",
+      "play": "Play the video",
+      "videoTitle": "FutureTutor for parents: the right person changes everything"
+    },
+    "tutors": {
+      "eyebrow": "Teaching on FutureTutor in 54 seconds",
+      "title": "Teach what you know.",
+      "description": "Your hours, requests on your phone, a virtual classroom and automatic payouts after every session.",
+      "play": "Play the video",
+      "videoTitle": "Teaching on FutureTutor: teach what you know"
+    },
+    "languageNote": ""
   }
 }
