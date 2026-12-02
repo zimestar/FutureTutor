@@ -5,8 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { tutorProfileSchema, type TutorProfileInput } from "@/schemas/tutorProfile";
+import { parseStrictCalendarDate } from "@/schemas/auth";
+import { isOfAgeOfMajority } from "@/lib/studentAgePolicy";
 import { redirect } from "@/i18n/navigation";
-import { submitApplication, MissingEducationDocumentError, MissingWorkAuthorizationError, TransitionGateError } from "@/services/tutorApplicationWorkflow";
+import { submitApplication, MissingEducationDocumentError, MissingWorkAuthorizationError, TransitionGateError, TutorAgeRequirementError } from "@/services/tutorApplicationWorkflow";
 import { TUTOR_AGREEMENT_VERSION } from "@/content/legal/tutorAgreementContent.en";
 
 export type TutorProfileActionState = { error?: string; success?: boolean } | undefined;
@@ -34,6 +36,7 @@ async function applyTutorProfileFields(tutorProfileId: string, data: TutorProfil
         yearsExperience: data.yearsExperience,
         city: data.city,
         province: data.province,
+        dateOfBirth: new Date(`${data.dateOfBirth}T00:00:00.000Z`),
         learningMode: data.learningMode,
       },
     }),
@@ -72,9 +75,14 @@ export async function updateTutorProfileAction(
     yearsExperience: formData.get("yearsExperience"),
     city: formData.get("city"),
     province: formData.get("province"),
+    dateOfBirth: formData.get("dateOfBirth"),
     learningMode: formData.get("learningMode"),
   });
   if (!parsed.success) return { error: t("invalidInput") };
+  // TUTOR-AGE1 — a real past date, and the age of majority of the province.
+  const dob = parseStrictCalendarDate(parsed.data.dateOfBirth);
+  if (!dob || dob.getTime() > Date.now()) return { error: t("dateOfBirthInvalid") };
+  if (!isOfAgeOfMajority(dob, parsed.data.province)) return { error: t("underage") };
 
   await applyTutorProfileFields(tutorProfile.id, parsed.data);
 
@@ -115,6 +123,7 @@ export async function submitTutorApplicationAction(
   } catch (error) {
     if (error instanceof MissingEducationDocumentError) return { error: t("educationDocumentRequired") };
     if (error instanceof MissingWorkAuthorizationError) return { error: t("workAuthorizationRequired") };
+    if (error instanceof TutorAgeRequirementError) return { error: t("ageRequirement") };
     if (error instanceof TransitionGateError) return { error: t("profileIncomplete") };
     return { error: t("invalidInput") };
   }

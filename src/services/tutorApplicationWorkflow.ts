@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { isOfAgeOfMajority } from "@/lib/studentAgePolicy";
 import { writeAuditLog } from "@/lib/audit";
 import { calculateInitialTutorScore } from "@/services/tutorScoring";
 import { emitTutorApplicationEvent, dispatchTutorApplicationNotifications } from "@/services/tutorApplicationNotifications";
@@ -49,6 +50,13 @@ export class TransitionGateError extends Error {}
 export class MissingEducationDocumentError extends TransitionGateError {}
 /** WORKAUTH1 — no declared right to work in Canada, or no proof uploaded. */
 export class MissingWorkAuthorizationError extends TransitionGateError {}
+/** TUTOR-AGE1 — no date of birth, or not of age of majority in the province. */
+export class TutorAgeRequirementError extends TransitionGateError {}
+
+/** TUTOR-AGE1 — tutors must have reached the age of majority of their province. */
+export function tutorMeetsAgeRequirement(tutor: { dateOfBirth: Date | null; province: string | null }, asOf: Date = new Date()): boolean {
+  return tutor.dateOfBirth !== null && isOfAgeOfMajority(tutor.dateOfBirth, tutor.province, asOf);
+}
 
 /** WORKAUTH1 — declarations that allow working in Canada (with proof). */
 export const WORK_AUTHORIZED_STATUSES = ["CITIZEN", "PERMANENT_RESIDENT", "STUDY_PERMIT", "WORK_PERMIT"] as const;
@@ -217,6 +225,10 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
     });
     if (workAuthorizationCount === 0) {
       throw new MissingWorkAuthorizationError("Proof of the right to work in Canada must be uploaded before submitting");
+    }
+    // TUTOR-AGE1 — only adults (age of majority of the province) can tutor.
+    if (!tutorMeetsAgeRequirement(tutor)) {
+      throw new TutorAgeRequirementError("The tutor must have reached the age of majority in their province");
     }
 
     // TUTOR-AUTO1 — a submitted application goes straight into training: the
@@ -539,6 +551,8 @@ export async function approveTutor(tutorProfileId: string, actorUserId: string) 
 
     // Defense in depth: re-check every prior gate from scratch, regardless
     // of how the tutor reached FINAL_REVIEW.
+    const ageTutor = await tx.tutorProfile.findUniqueOrThrow({ where: { id: tutorProfileId }, select: { dateOfBirth: true, province: true } });
+    const ageOk = tutorMeetsAgeRequirement(ageTutor);
     const [docsOk, interviewOk, trainingOk, examOk, workOk] = await Promise.all([
       hasApprovedEducationDocument(tx, tutorProfileId),
       interviewIsFullyScored(tx, tutorProfileId),
@@ -546,7 +560,7 @@ export async function approveTutor(tutorProfileId: string, actorUserId: string) 
       hasPassedExam(tx, tutorProfileId),
       hasApprovedWorkAuthorization(tx, tutorProfileId),
     ]);
-    if (!docsOk || !interviewOk || !trainingOk || !examOk || !workOk) {
+    if (!docsOk || !interviewOk || !trainingOk || !examOk || !workOk || !ageOk) {
       throw new TransitionGateError(
         `Cannot approve — unmet requirement(s): ${[
           !docsOk && "documents",
@@ -554,6 +568,7 @@ export async function approveTutor(tutorProfileId: string, actorUserId: string) 
           !trainingOk && "training",
           !examOk && "exam",
           !workOk && "right to work in Canada",
+          !ageOk && "age of majority",
         ]
           .filter(Boolean)
           .join(", ")}`

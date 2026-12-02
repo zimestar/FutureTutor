@@ -67,7 +67,8 @@ export const registerSchema = z
     ),
   })
   .superRefine((data, ctx) => {
-    if (data.role !== "STUDENT") return;
+    // TUTOR-AGE1 — tutors give them too (age of majority to be a tutor).
+    if (data.role === "PARENT") return;
     if (!data.dateOfBirth) {
       ctx.addIssue({ code: "custom", path: ["dateOfBirth"], message: "required" });
     } else {

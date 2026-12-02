@@ -94,7 +94,7 @@ export function SignupForm({ initialRole = "STUDENT", referralToken, familyRefer
         {state?.fieldErrors?.email && <p role="alert" className="mt-1 text-sm text-error">{state.fieldErrors.email}</p>}
       </div>
 
-      {role === "STUDENT" && (
+      {(role === "STUDENT" || role === "TUTOR") && (
         <div>
           <label htmlFor="dateOfBirth" className="mb-1.5 block text-sm font-semibold text-navy">
             {t("dateOfBirthLabel")}
@@ -104,7 +104,7 @@ export function SignupForm({ initialRole = "STUDENT", referralToken, familyRefer
         </div>
       )}
 
-      {role === "STUDENT" && (
+      {(role === "STUDENT" || role === "TUTOR") && (
         <div>
           <label htmlFor="province" className="mb-1.5 block text-sm font-semibold text-navy">
             {t("provinceLabel")}
@@ -115,7 +115,7 @@ export function SignupForm({ initialRole = "STUDENT", referralToken, familyRefer
               <option key={province} value={province}>{tProvinces(province)}</option>
             ))}
           </Select>
-          <p className="mt-1.5 text-xs text-slate">{t("provinceHint")}</p>
+          <p className="mt-1.5 text-xs text-slate">{t(role === "TUTOR" ? "tutorAgeHint" : "provinceHint")}</p>
           {state?.fieldErrors?.province && <p role="alert" className="mt-1 text-sm text-error">{state.fieldErrors.province}</p>}
         </div>
       )}

@@ -91,7 +91,8 @@ export async function createUserForSignup(client: SignupClient, input: CreateUse
     if (!tutorSlug) {
       throw new Error("createUserForSignup: tutorSlug is required for role TUTOR");
     }
-    profileData = { tutorProfile: { create: { slug: tutorSlug } } };
+    // TUTOR-AGE1 — date of birth and province checked by registerAction.
+    profileData = { tutorProfile: { create: { slug: tutorSlug, dateOfBirth, province } } };
   }
 
   return client.user.create({

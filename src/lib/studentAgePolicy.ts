@@ -1,4 +1,4 @@
-import { CANADIAN_PROVINCES_AND_TERRITORIES, type CanadianProvinceCode } from "@/lib/canadianProvinces";
+import { CANADIAN_PROVINCES_AND_TERRITORIES, isCanadianProvinceCode, type CanadianProvinceCode } from "@/lib/canadianProvinces";
 
 /**
  * BETA-AGE1 — province/territory-aware age-of-majority policy for
@@ -83,3 +83,14 @@ export function isEligibleForSelfManagedSignup(
 
 export { CANADIAN_PROVINCES_AND_TERRITORIES };
 export type { CanadianProvinceCode };
+
+/**
+ * TUTOR-AGE1 — has this person reached the age of majority where they live?
+ * Used for tutors (they sign an independent-contractor agreement and receive
+ * payouts). An unknown or legacy free-text province gets the strictest
+ * threshold (19), never the lenient one.
+ */
+export function isOfAgeOfMajority(dateOfBirth: Date, province: string | null | undefined, asOf: Date = new Date()): boolean {
+  const threshold = province && isCanadianProvinceCode(province) ? ageOfMajorityForProvince(province) : 19;
+  return calculateAgeAsOf(dateOfBirth, asOf) >= threshold;
+}

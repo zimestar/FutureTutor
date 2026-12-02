@@ -807,6 +807,8 @@
     "backToTutorSearch": "Back to Find a Tutor"
   },
   "tutorProfileForm": {
+    "dateOfBirthLabel": "Date of birth",
+    "dateOfBirthHint": "Tutors must have reached the age of majority in their province (18 in Alberta). Visible only to the FutureTutor team.",
     "title": "Your tutor profile",
     "subtitle": "This is what students will see once your application is approved.",
     "editableStatus": "Editable",
@@ -882,6 +884,9 @@
     "tutorAgreementPrefix": "I have read and agree to the",
     "tutorAgreementLink": "Tutor Independent Service Provider Agreement",
     "errors": {
+      "underage": "To tutor on FutureTutor, you need to have reached the age of majority in your province (18 in Alberta). Come back once you have!",
+      "dateOfBirthInvalid": "Enter a valid date of birth.",
+      "ageRequirement": "Add your date of birth to your profile. Tutors must have reached the age of majority in their province (18 in Alberta).",
       "notATutor": "Only tutor accounts can edit a tutor profile.",
       "invalidInput": "Please check your information — some fields are missing or too short.",
       "alreadySubmitted": "Your profile has already been submitted and can no longer be edited here.",
@@ -1004,6 +1009,7 @@
       "signupLink": "Sign up"
     },
     "signup": {
+      "tutorAgeHint": "Tutors must have reached the age of majority in their province (18 in Alberta).",
       "title": "Create your account",
       "subtitle": "Join FutureTutor as a student, a parent/guardian, or a tutor.",
       "roleLabel": "I am a...",
@@ -1096,6 +1102,7 @@
       "requestAnother": "Request a new activation email"
     },
     "errors": {
+      "tutorUnderage": "To become a tutor on FutureTutor, you need to have reached the age of majority in your province or territory (18 in Alberta). Thank you for your interest: come back once you have, we'd love to receive your application!",
       "invalidInput": "Please check your information and try again.",
       "emailTaken": "An account with this email already exists.",
       "invalidCredentials": "Incorrect email or password.",
@@ -2950,6 +2957,11 @@
       "viewApplication": "View application"
     },
     "tutorDetail": {
+      "age": {
+        "ok": "Age: {age} ({province}) — of age",
+        "under": "Age: {age} ({province}) — under the age of majority",
+        "missing": "Date of birth not provided — required to approve"
+      },
       "validationVersion": "Validation v{version}",
       "tutorAgreementAccepted": "Tutor Agreement accepted: v{version} on {date} ({lang})",
       "workAuthorization": {

@@ -119,9 +119,12 @@ import {
   recordExamAttempt,
   recordTutorDocumentUploaded,
   MissingEducationDocumentError,
+  TutorAgeRequirementError,
+  tutorMeetsAgeRequirement,
 } from "./tutorApplicationWorkflow";
 
-const TUTOR = { id: "tutor-1", userId: "user-1" };
+// TUTOR-AGE1 — an adult tutor in Alberta, so the age gate passes.
+const TUTOR = { id: "tutor-1", userId: "user-1", dateOfBirth: new Date("1995-05-05T00:00:00.000Z"), province: "AB" };
 // TUTOR-PIPELINE1 — admin alerts freeze the candidate's display name.
 const TUTOR_USER = { user: { name: "Ada Tutor", email: "ada@example.test" } };
 
@@ -131,6 +134,45 @@ beforeEach(() => {
   mocks.calculateInitialTutorScore.mockResolvedValue(undefined);
   mocks.auditLogFindFirstOrThrow.mockResolvedValue({ id: "audit-row-1" });
   mocks.dispatchAdminAlertsAfterCommit.mockResolvedValue(undefined);
+});
+
+describe("TUTOR-AGE1 — tutors must have reached the age of majority of their province", () => {
+  const draft = (extra: Record<string, unknown>) => ({
+    ...TUTOR,
+    ...TUTOR_USER,
+    applicationStatus: "DRAFT",
+    headline: "h",
+    bio: "b",
+    tutorAgreementAcceptedAt: new Date(),
+    workAuthorizationStatus: "CITIZEN",
+    ...extra,
+  });
+  beforeEach(() => {
+    mocks.tutorSubjectCount.mockResolvedValue(1);
+    mocks.tutorLevelCount.mockResolvedValue(1);
+    mocks.tutorDocumentCount.mockResolvedValue(1);
+  });
+
+  it("refuses to submit without a date of birth", async () => {
+    mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue(draft({ dateOfBirth: null }));
+    await expect(submitApplication("tutor-1", "user-1")).rejects.toBeInstanceOf(TutorAgeRequirementError);
+    expect(mocks.tutorProfileUpdate).not.toHaveBeenCalled();
+  });
+
+  it("refuses to submit a minor", async () => {
+    const year = new Date().getUTCFullYear() - 16;
+    mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue(draft({ dateOfBirth: new Date(`${year}-02-02T00:00:00.000Z`) }));
+    await expect(submitApplication("tutor-1", "user-1")).rejects.toBeInstanceOf(TutorAgeRequirementError);
+  });
+
+  it("uses the province threshold: 18 passes in Alberta, not in British Columbia", () => {
+    const asOf = new Date("2026-12-01T00:00:00.000Z");
+    const dob = new Date("2008-06-01T00:00:00.000Z");
+    expect(tutorMeetsAgeRequirement({ dateOfBirth: dob, province: "AB" }, asOf)).toBe(true);
+    expect(tutorMeetsAgeRequirement({ dateOfBirth: dob, province: "BC" }, asOf)).toBe(false);
+    expect(tutorMeetsAgeRequirement({ dateOfBirth: dob, province: "Alberta (old free text)" }, asOf)).toBe(false);
+    expect(tutorMeetsAgeRequirement({ dateOfBirth: null, province: "AB" }, asOf)).toBe(false);
+  });
 });
 
 describe("item 1/2 — meaningful Admin/Super Admin transitions create notifications (actor role is not distinguished by this service — enforced upstream by requireAdminPermission; identical wiring either way)", () => {

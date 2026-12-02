@@ -356,23 +356,46 @@ describe("registerAction — BETA-AGE1 Student age-of-majority gate", () => {
     );
   });
 
-  it("Tutor signup is unaffected — no province required, still succeeds", async () => {
-    mocks.createUserForSignup.mockResolvedValue({ id: "tutor-user", email: "tutor.qa@futuretutor.local" });
+  // TUTOR-AGE1 — tutors give a date of birth and province; minors are refused.
+  function tutorForm(dateOfBirth: string, province: string) {
     const form = new FormData();
     form.set("firstName", "Tara");
     form.set("lastName", "Tutor");
     form.set("email", "tutor.qa@futuretutor.local");
     form.set("password", "LocalTestPassword123!");
     form.set("role", "TUTOR");
+    form.set("dateOfBirth", dateOfBirth);
+    form.set("province", province);
     form.set("termsAccepted", "true");
+    return form;
+  }
 
-    const result = await registerAction(undefined, form);
-
+  it("TUTOR-AGE1: an adult tutor signs up with date of birth and province", async () => {
+    mocks.createUserForSignup.mockResolvedValue({ id: "tutor-user", email: "tutor.qa@futuretutor.local" });
+    const result = await registerAction(undefined, tutorForm("1999-03-04", "AB"));
     expect(result).toBeUndefined();
     expect(mocks.createUserForSignup).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ role: "TUTOR", province: undefined })
+      expect.objectContaining({ role: "TUTOR", province: "AB", dateOfBirth: new Date("1999-03-04T00:00:00.000Z") })
     );
+  });
+
+  it("TUTOR-AGE1: a minor is refused before any account is created", async () => {
+    const year = new Date().getUTCFullYear() - 16;
+    const result = await registerAction(undefined, tutorForm(`${year}-01-15`, "AB"));
+    expect(result?.error).toBeTruthy();
+    expect(mocks.createUserForSignup).not.toHaveBeenCalled();
+  });
+
+  it("TUTOR-AGE1: 18 is enough in Alberta but not in British Columbia (19)", async () => {
+    mocks.createUserForSignup.mockResolvedValue({ id: "tutor-user", email: "tutor.qa@futuretutor.local" });
+    const now = new Date();
+    const eighteen = `${now.getUTCFullYear() - 18}-01-01`;
+    expect(await registerAction(undefined, tutorForm(eighteen, "AB"))).toBeUndefined();
+    mocks.createUserForSignup.mockClear();
+    const bc = await registerAction(undefined, tutorForm(eighteen, "BC"));
+    expect(bc?.error).toBeTruthy();
+    expect(mocks.createUserForSignup).not.toHaveBeenCalled();
   });
 });
 

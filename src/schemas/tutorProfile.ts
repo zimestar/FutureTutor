@@ -22,6 +22,8 @@ export const tutorProfileSchema = z.object({
   yearsExperience: z.coerce.number().int().min(0).max(60),
   city: z.string().trim().min(1).max(100),
   province: z.string().trim().min(1).max(100),
+  /** TUTOR-AGE1 — YYYY-MM-DD; age checked by the action. */
+  dateOfBirth: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
   learningMode: z.enum(learningModeValues),
 });
 

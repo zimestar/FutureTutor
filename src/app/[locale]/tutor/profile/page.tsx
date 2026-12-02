@@ -109,6 +109,7 @@ export default async function TutorProfilePage({
             yearsExperience: tutorProfile.yearsExperience ?? "",
             city: tutorProfile.city ?? "",
             province: tutorProfile.province ?? "",
+            dateOfBirth: tutorProfile.dateOfBirth ? tutorProfile.dateOfBirth.toISOString().slice(0, 10) : "",
             learningMode: tutorProfile.learningMode ?? "",
           }}
         />

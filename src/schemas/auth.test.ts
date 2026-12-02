@@ -23,8 +23,13 @@ describe("registerSchema — role whitelist", () => {
     expect(result.success).toBe(true);
   });
 
-  it("2. accepts TUTOR with no date of birth supplied", () => {
+  it("2. TUTOR-AGE1: rejects TUTOR with no date of birth supplied", () => {
     const result = registerSchema.safeParse({ ...BASE, role: "TUTOR" });
+    expect(result.success).toBe(false);
+  });
+
+  it("2a. TUTOR-AGE1: accepts TUTOR with a date of birth and province", () => {
+    const result = registerSchema.safeParse({ ...BASE, role: "TUTOR", dateOfBirth: "1999-03-04", province: "AB" });
     expect(result.success).toBe(true);
   });
 
@@ -38,9 +43,9 @@ describe("registerSchema — role whitelist", () => {
     expect(result.success).toBe(true);
   });
 
-  it("3b. accepts TUTOR when an absent form field is represented as null", () => {
+  it("3b. TUTOR-AGE1: rejects TUTOR when the date of birth is null", () => {
     const result = registerSchema.safeParse({ ...BASE, role: "TUTOR", dateOfBirth: null });
-    expect(result.success).toBe(true);
+    expect(result.success).toBe(false);
   });
 
   it("4. rejects ADMIN — not a public self-signup role", () => {

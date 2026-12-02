@@ -30,6 +30,8 @@ export interface TutorProfileFormValues {
   yearsExperience: number | "";
   city: string;
   province: string;
+  /** TUTOR-AGE1 — YYYY-MM-DD or "". */
+  dateOfBirth: string;
   learningMode: "ONLINE" | "IN_PERSON" | "BOTH" | "";
 }
 
@@ -204,6 +206,13 @@ export function TutorProfileForm({
             {t("provinceLabel")}
           </label>
           <ProvinceSelect defaultValue={values.province} required />
+        </div>
+        <div>
+          <label htmlFor="dateOfBirth" className="mb-1.5 block text-sm font-semibold text-navy">
+            {t("dateOfBirthLabel")}
+          </label>
+          <Input id="dateOfBirth" name="dateOfBirth" type="date" defaultValue={values.dateOfBirth} required />
+          <p className="mt-1.5 text-xs text-slate">{t("dateOfBirthHint")}</p>
         </div>
       </div>
 

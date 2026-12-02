@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { calculateAgeAsOf } from "@/lib/studentAgePolicy";
 import { auth } from "@/lib/auth";
 import { redirect } from "@/i18n/navigation";
 import { db } from "@/lib/db";
@@ -16,6 +17,7 @@ import {
   allRequiredTrainingComplete,
   hasPassedExam,
   hasApprovedWorkAuthorization,
+  tutorMeetsAgeRequirement,
 } from "@/services/tutorApplicationWorkflow";
 import {
   startDocumentReviewAction,
@@ -91,6 +93,8 @@ export default async function AdminTutorDetailPage({
       ? "pending"
       : "missing";
 
+  // TUTOR-AGE1 — age of majority of the province.
+  const ageGateOk = tutorMeetsAgeRequirement(tutor);
   const status = tutor.applicationStatus;
   const approvedDocuments = tutor.documents.filter((d) => d.status === "APPROVED");
   const latestInterview = tutor.interviews[0];
@@ -122,6 +126,11 @@ export default async function AdminTutorDetailPage({
               lang: tutor.tutorAgreementAcceptedLocale ?? "?",
             })
           : t("tutorAgreementNotAccepted")}
+      </p>
+      <p className={`mt-1 text-xs font-semibold ${ageGateOk ? "text-success" : "text-error"}`}>
+        {tutor.dateOfBirth
+          ? t(ageGateOk ? "age.ok" : "age.under", { age: calculateAgeAsOf(tutor.dateOfBirth, new Date()), province: tutor.province ?? "?" })
+          : t("age.missing")}
       </p>
       <p className={`mt-1 text-xs font-semibold ${workGateOk ? "text-success" : "text-error"}`}>
         {t("workAuthorization.line", {
@@ -186,7 +195,7 @@ export default async function AdminTutorDetailPage({
         )}
         {status === "FINAL_REVIEW" && (
           <form action={approveTutorAction.bind(null, tutor.id)}>
-            <Button type="submit" size="sm" disabled={!docsGateOk || !interviewGateOk || !trainingGateOk || !examGateOk || !workGateOk}>
+            <Button type="submit" size="sm" disabled={!docsGateOk || !interviewGateOk || !trainingGateOk || !examGateOk || !workGateOk || !ageGateOk}>
               {t("approveTutor")}
             </Button>
           </form>

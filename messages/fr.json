@@ -807,6 +807,8 @@
     "backToTutorSearch": "Retour à Trouver un tuteur"
   },
   "tutorProfileForm": {
+    "dateOfBirthLabel": "Date de naissance",
+    "dateOfBirthHint": "Pour être tuteur, il faut avoir atteint l'âge de la majorité dans sa province (18 ans en Alberta). Visible seulement par l'équipe FutureTutor.",
     "title": "Votre profil de tuteur",
     "subtitle": "Voici ce que les élèves verront une fois votre demande approuvée.",
     "editableStatus": "Modifiable",
@@ -882,6 +884,9 @@
     "tutorAgreementPrefix": "J'ai lu et j'accepte l'",
     "tutorAgreementLink": "Entente de prestataire de services indépendant pour les tuteurs",
     "errors": {
+      "underage": "Pour être tuteur sur FutureTutor, il faut avoir atteint l'âge de la majorité dans votre province (18 ans en Alberta). Revenez dès que vous l'aurez atteint !",
+      "dateOfBirthInvalid": "Saisissez une date de naissance valide.",
+      "ageRequirement": "Indiquez votre date de naissance dans votre profil. Pour être tuteur, il faut avoir atteint l'âge de la majorité dans votre province (18 ans en Alberta).",
       "notATutor": "Seuls les comptes tuteurs peuvent modifier un profil de tuteur.",
       "invalidInput": "Veuillez vérifier vos informations — certains champs sont manquants ou trop courts.",
       "alreadySubmitted": "Votre profil a déjà été soumis et ne peut plus être modifié ici.",
@@ -1004,6 +1009,7 @@
       "signupLink": "Inscrivez-vous"
     },
     "signup": {
+      "tutorAgeHint": "Pour être tuteur, il faut avoir atteint l'âge de la majorité dans sa province (18 ans en Alberta).",
       "title": "Créez votre compte",
       "subtitle": "Joignez-vous à FutureTutor comme élève, comme parent ou tuteur légal, ou comme tuteur.",
       "roleLabel": "Je suis...",
@@ -1096,6 +1102,7 @@
       "requestAnother": "Demander un nouveau courriel d'activation"
     },
     "errors": {
+      "tutorUnderage": "Pour devenir tuteur sur FutureTutor, il faut avoir atteint l'âge de la majorité dans votre province ou territoire (18 ans en Alberta). Merci de votre intérêt : revenez dès que vous l'aurez atteint, nous serons ravis de recevoir votre candidature !",
       "invalidInput": "Veuillez vérifier vos informations et réessayer.",
       "emailTaken": "Un compte existe déjà avec ce courriel.",
       "invalidCredentials": "Courriel ou mot de passe incorrect.",
@@ -2950,6 +2957,11 @@
       "viewApplication": "Voir la demande"
     },
     "tutorDetail": {
+      "age": {
+        "ok": "Âge : {age} ans ({province}) — majorité atteinte",
+        "under": "Âge : {age} ans ({province}) — n'a pas l'âge de la majorité",
+        "missing": "Date de naissance non indiquée — requise pour approuver"
+      },
       "validationVersion": "Validation v{version}",
       "tutorAgreementAccepted": "Entente des tuteurs acceptée : v{version} le {date} ({lang})",
       "workAuthorization": {

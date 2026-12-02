@@ -34,7 +34,7 @@ import {
   InvalidOrExpiredVerificationTokenError,
 } from "@/services/emailVerification";
 import { resolveSendVerificationEmail } from "@/lib/email/sendVerificationEmail";
-import { isEligibleForSelfManagedSignup, type CanadianProvinceCode } from "@/lib/studentAgePolicy";
+import { isEligibleForSelfManagedSignup, isOfAgeOfMajority, type CanadianProvinceCode } from "@/lib/studentAgePolicy";
 
 import { TERMS_VERSION } from "@/content/legal/termsContent.en";
 
@@ -107,6 +107,13 @@ export async function registerAction(
       return { error: t("underageForProvince") };
     }
   }
+  // TUTOR-AGE1 — tutors must have reached the age of majority of their province.
+  if (role === "TUTOR") {
+    const dobDate = new Date(`${dateOfBirth}T00:00:00.000Z`);
+    if (!isOfAgeOfMajority(dobDate, province)) {
+      return { error: t("tutorUnderage") };
+    }
+  }
 
   let existing;
   try {
@@ -135,8 +142,8 @@ export async function registerAction(
       email,
       passwordHash,
       role,
-      dateOfBirth: role === "STUDENT" ? new Date(`${dateOfBirth}T00:00:00.000Z`) : undefined,
-      province: role === "STUDENT" ? province : undefined,
+      dateOfBirth: role !== "PARENT" ? new Date(`${dateOfBirth}T00:00:00.000Z`) : undefined,
+      province: role !== "PARENT" ? province : undefined,
       tutorSlug: role === "TUTOR" ? await generateTutorSlug(name) : undefined,
       termsAcceptedAt: new Date(),
       termsAcceptedVersion: TERMS_VERSION,
