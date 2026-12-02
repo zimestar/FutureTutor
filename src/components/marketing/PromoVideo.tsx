@@ -36,7 +36,7 @@ export function PromoVideo({ src, poster, title, playLabel, dark = false }: { sr
         <button
           type="button"
           onClick={start}
-          className="group absolute inset-0 flex items-center justify-center bg-navy/10 transition-colors hover:bg-navy/20 focus-visible:outline-none"
+          className="group absolute inset-0 flex items-end justify-start p-4 focus-visible:outline-none sm:p-6"
           aria-label={playLabel}
         >
           <span className="flex items-center gap-3 rounded-full bg-white/95 py-3 pl-3 pr-6 text-base font-bold text-navy shadow-(--shadow-pop) transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-blue/40 sm:text-lg">
