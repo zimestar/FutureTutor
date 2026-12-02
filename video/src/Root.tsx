@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Capsule, calculateCapsuleMetadata } from "./capsule/Capsule";
+import { Ad, calculateAdMetadata } from "./ads/Ad";
 
 /** TUTOR-CAPSULE2 — one composition per training module and language: Capsule-<slug>-<locale>. */
 const SLUGS = ["welcome", "platform", "safety", "pedagogy", "online", "families", "policies"];
@@ -15,6 +16,22 @@ export function Root() {
             component={Capsule}
             defaultProps={{ slug, locale, manifest: null }}
             calculateMetadata={calculateCapsuleMetadata}
+            durationInFrames={300}
+            fps={30}
+            width={1920}
+            height={1080}
+          />
+        ))
+      )}
+      {/* ADS1 — promotional videos: Ad-<tutors|parents>-<locale>. */}
+      {(["tutors", "parents"] as const).flatMap((ad) =>
+        (["fr"] as const).map((locale) => (
+          <Composition
+            key={`ad-${ad}-${locale}`}
+            id={`Ad-${ad}-${locale}`}
+            component={Ad}
+            defaultProps={{ ad, locale, manifest: null }}
+            calculateMetadata={calculateAdMetadata}
             durationInFrames={300}
             fps={30}
             width={1920}

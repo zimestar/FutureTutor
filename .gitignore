@@ -52,3 +52,6 @@ next-env.d.ts
 
 # tutor verification documents (private, local-disk dev stub — see src/lib/storage.ts)
 /storage/
+
+# ADS1 — avatars of the fictional demo tutors used only by the local demo database (video capture)
+/public/demo-ads/
