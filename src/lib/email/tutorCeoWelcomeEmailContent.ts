@@ -27,6 +27,8 @@ export interface TutorCeoWelcomeEmailContent {
 }
 
 const FONT = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+/** Brand face where the mail client loads web fonts (Apple Mail, iOS), Helvetica elsewhere. */
+const SIGN_FONT = "'Plus Jakarta Sans','Helvetica Neue',Helvetica,Arial,sans-serif";
 
 export function buildTutorCeoWelcomeEmailContent(ctx: TutorCeoWelcomeEmailContext): TutorCeoWelcomeEmailContent {
   const locale = resolveEmailLocale(ctx.locale);
@@ -38,6 +40,7 @@ export function buildTutorCeoWelcomeEmailContent(ctx: TutorCeoWelcomeEmailContex
   const cleanProfileUrl = tutorProfileUrl(locale, ctx.slug, undefined, ctx.baseUrl);
   const cardUrl = `${ctx.baseUrl}/${locale}/tutors/${encodeURIComponent(ctx.slug)}/opengraph-image`;
   const logoUrl = `${ctx.baseUrl}/brand/logo-horizontal-light.png`;
+  const ceoPhotoUrl = `${ctx.baseUrl}/brand/ceo-hamed.png`;
   const dashboardUrl = `${ctx.baseUrl}/${locale}/tutor/dashboard`;
   const share = tutorShareLinks(locale, ctx.slug, t("shareMessage"), ctx.baseUrl);
 
@@ -82,6 +85,7 @@ export function buildTutorCeoWelcomeEmailContent(ctx: TutorCeoWelcomeEmailContex
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet" />
 <title>${e(subject)}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F1EFEA;">
@@ -102,11 +106,11 @@ export function buildTutorCeoWelcomeEmailContent(ctx: TutorCeoWelcomeEmailContex
     ${checklistHtml}
     <tr><td style="padding:22px 48px 8px 48px;">
       <p style="margin:0 0 4px 0;font-family:${FONT};font-size:16px;line-height:26px;color:#334155;">${e(t("closing"))}</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:16px;"><tr>
-        <td valign="middle" style="padding-right:14px;"><div style="width:52px;height:52px;border-radius:26px;background-color:#0D1B2A;color:#FFFFFF;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-style:italic;line-height:52px;text-align:center;">HZ</div></td>
-        <td valign="middle">
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-style:italic;color:#0D1B2A;line-height:28px;">${e(t("signatureName"))}</div>
-          <div style="font-family:${FONT};font-size:14px;color:#64748B;line-height:20px;">${e(t("signatureTitle"))}</div>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px;"><tr>
+        <td valign="middle" style="padding-right:16px;"><img src="${e(ceoPhotoUrl)}" width="64" height="64" alt="${e(t("signatureName"))}" style="display:block;width:64px;height:64px;border:0;border-radius:32px;" /></td>
+        <td valign="middle" style="border-left:2px solid #2563EB;padding-left:16px;">
+          <div style="font-family:${SIGN_FONT};font-size:19px;font-weight:700;letter-spacing:-0.01em;color:#0D1B2A;line-height:25px;">${e(t("signatureName"))}</div>
+          <div style="font-family:${FONT};font-size:14px;color:#64748B;line-height:21px;">${e(t("signatureTitle"))}</div>
         </td>
       </tr></table>
     </td></tr>
