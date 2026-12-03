@@ -18,6 +18,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Surface } from "@/components/ui/Surface";
 import { DashboardHero } from "@/components/dashboard/DashboardHero";
 import { TutorReferralCard } from "@/components/dashboard/TutorReferralCard";
+import { TutorShareProfileCard } from "@/components/dashboard/TutorShareProfileCard";
 import { listReferralsOfTutor, TUTOR_REFERRAL_BONUS_CENTS, TUTOR_REFERRAL_QUALIFYING_SESSIONS } from "@/services/tutorReferrals";
 import { tutorNavItems } from "@/lib/tutorNav";
 import { formatBookingTime } from "@/lib/utils";
@@ -49,6 +50,7 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
     where: { userId: user.id },
     select: {
       id: true,
+      slug: true,
       applicationStatus: true,
       tutorAgreementAcceptedAt: true,
       stripeConnectStatus: true,
@@ -239,6 +241,9 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
         payoutsNeedVerification={tutorProfile?.stripeConnectStatus === "RESTRICTED" || tutorProfile?.stripeConnectStatus === "DISABLED"}
         allowPopup={!workAuthorizationMissing}
       />
+
+      {/* TUTOR-SHARE1 — the tutor's own profile card, ready to share. */}
+      {tutorProfile?.slug && <TutorShareProfileCard locale={locale} slug={tutorProfile.slug} />}
 
       {/* SESSION-REPORT1 — reports owed to parents after recent sessions. */}
       {pendingReports.length > 0 && (

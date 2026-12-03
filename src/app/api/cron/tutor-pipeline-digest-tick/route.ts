@@ -3,6 +3,7 @@ import { isValidCronSecret } from "@/lib/cronAuth";
 import { runTutorPipelineDigest } from "@/services/tutorPipelineDigest";
 import { advanceReferrals } from "@/services/tutorReferrals";
 import { advanceFamilyReferrals } from "@/services/familyReferrals";
+import { sendDueTutorCeoWelcomeEmails } from "@/services/tutorCeoWelcome";
 
 /**
  * TUTOR-PIPELINE1 — daily digest of tutor applications waiting for the team,
@@ -30,5 +31,10 @@ export async function POST(request: Request) {
     console.error("[family-referrals] daily advance failed", error instanceof Error ? error.message : String(error));
     return null;
   });
-  return NextResponse.json({ ...result, referrals, familyReferrals });
+  // TUTOR-WELCOME1 — the CEO's welcome letter, the morning after a tutor is approved.
+  const ceoWelcome = await sendDueTutorCeoWelcomeEmails().catch((error) => {
+    console.error("[tutor-ceo-welcome] daily run failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+  return NextResponse.json({ ...result, referrals, familyReferrals, ceoWelcome });
 }

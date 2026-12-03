@@ -558,6 +558,9 @@ model TutorProfile {
   tutorAgreementAcceptedLocale  String?
   workAuthorizationStatus       WorkAuthorizationStatus?
   workAuthorizationDeclaredAt   DateTime?
+  /// TUTOR-WELCOME1 — when the CEO's welcome letter was sent (the morning after
+  /// approval). Set before sending (claim), reset to null if the send fails.
+  ceoWelcomeEmailSentAt         DateTime?
   createdAt                     DateTime                 @default(now())
   updatedAt                     DateTime                 @updatedAt
 

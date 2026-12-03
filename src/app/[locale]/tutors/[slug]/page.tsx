@@ -20,6 +20,7 @@ import { paymentsUseStripe } from "@/lib/paymentMode";
 import { listBookableStudentsForActor } from "@/services/learnerSelection";
 import { publicPageMetadata } from "@/lib/publicMetadata";
 import { BOOKABLE_TUTOR_WHERE } from "@/lib/tutorBookability";
+import { ShareTutorProfile } from "@/components/marketing/ShareTutorProfile";
 
 type Params = { locale: string; slug: string };
 
@@ -44,8 +45,19 @@ export async function generateMetadata({
   const tutor = await findApprovedTutor(slug);
   if (!tutor) return {};
 
-  const title = `${tutor.user.name?.split(" ")[0] ?? ""} — ${tutor.headline ?? ""}`;
-  return publicPageMetadata({ locale, path: `/tutors/${slug}`, title, description: tutor.bio ?? title });
+  const firstName = tutor.user.name?.split(" ")[0] ?? "";
+  const title = `${firstName} — ${tutor.headline ?? ""}`;
+  const description = (tutor.bio ?? title).replace(/\s+/g, " ").slice(0, 200);
+  const base = publicPageMetadata({ locale, path: `/tutors/${slug}`, title, description });
+  // TUTOR-SHARE1 — the shared card is this tutor's own image (opengraph-image.tsx /
+  // twitter-image.tsx in this folder), never the generic brand picture.
+  const tShare = await getTranslations({ locale, namespace: "tutorShare" });
+  const shareTitle = tShare("ogTitle", { name: firstName });
+  const { images: _ogImages, ...openGraph } = base.openGraph ?? {};
+  const { images: _twImages, ...twitter } = (base.twitter ?? {}) as Record<string, unknown>;
+  void _ogImages;
+  void _twImages;
+  return { ...base, openGraph: { ...openGraph, title: shareTitle, description }, twitter: { ...twitter, title: shareTitle, description } };
 }
 
 export default async function TutorProfilePage({ params }: { params: Promise<Params> }) {
@@ -60,10 +72,12 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
   const tLanguages = await getTranslations({ locale, namespace: "languages" });
   const tProfile = await getTranslations({ locale, namespace: "tutorProfilePage" });
   const tBooking = await getTranslations({ locale, namespace: "booking" });
+  const tShare = await getTranslations({ locale, namespace: "tutorShare" });
 
   const session = await auth();
   const favoritedIds = await getFavoritedTutorIds(session);
   const firstName = tutor.user.name?.split(" ")[0] ?? "";
+  const isOwnProfile = session?.user?.id === tutor.userId;
   const displayMode = dbModeToDisplay(tutor.learningMode ?? "BOTH");
 
   // Phase H.5 (§30 dashboard/route audit) extended in H.7: role===STUDENT
@@ -192,6 +206,30 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
                   </div>
                 )}
               </dl>
+            </section>
+
+            {/* TUTOR-SHARE1 — the tutor sees an invitation to share their own profile; visitors can pass it on. */}
+            <section aria-labelledby="tutor-share" className="mt-10 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+              <h2 id="tutor-share" className="text-lg font-bold text-navy">
+                {isOwnProfile ? tShare("ownerTitle") : tShare("visitorTitle", { name: firstName })}
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-text-secondary">
+                {isOwnProfile ? tShare("ownerDescription") : tShare("visitorDescription", { name: firstName })}
+              </p>
+              <ShareTutorProfile
+                className="mt-4"
+                locale={locale}
+                slug={slug}
+                labels={{
+                  share: tShare("share"),
+                  copy: tShare("copy"),
+                  copied: tShare("copied"),
+                  message: isOwnProfile ? tShare("ownerMessage") : tShare("visitorMessage", { name: firstName }),
+                  facebook: tShare("onFacebook"),
+                  whatsapp: tShare("onWhatsapp"),
+                  linkedin: tShare("onLinkedin"),
+                }}
+              />
             </section>
           </div>
 
