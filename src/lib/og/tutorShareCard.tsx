@@ -115,10 +115,7 @@ export async function renderTutorShareCard(locale: string, slug: string): Promis
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.bg, fontFamily: BODY, position: "relative" }}>
-        {/* soft brand glow */}
-        <div style={{ position: "absolute", right: -160, top: -220, width: 720, height: 720, borderRadius: 720, background: "radial-gradient(circle, rgba(37,99,235,0.16) 0%, rgba(37,99,235,0) 70%)", display: "flex" }} />
-        <div style={{ position: "absolute", left: -200, bottom: 40, width: 520, height: 520, borderRadius: 520, background: "radial-gradient(circle, rgba(16,185,129,0.12) 0%, rgba(16,185,129,0) 70%)", display: "flex" }} />
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "linear-gradient(135deg, #FAF8F4 0%, #FAF8F4 45%, #EEF3FD 100%)", fontFamily: BODY }}>
 
         <div style={{ display: "flex", flex: 1, padding: "56px 72px 0 72px", gap: 56 }}>
           {/* avatar column */}
