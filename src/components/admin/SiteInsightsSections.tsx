@@ -109,14 +109,14 @@ export function BingMarketingSection({ result, t, locale }: { result: BingMarket
             <div className="mt-6 rounded-2xl border border-border bg-white p-6">
               <h3 className="font-bold text-navy">{t("bing.topQueries")}</h3>
               {d.topQueries.length ? (
-                <table className="mt-3 w-full text-left text-sm">
+                <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm">
                   <thead className="text-xs uppercase tracking-wide text-text-muted"><tr><th className="py-1">{t("google.query")}</th><th className="py-1 text-right">{t("bing.tiles.clicks")}</th><th className="py-1 text-right">{t("bing.tiles.impressions")}</th><th className="py-1 text-right">{t("google.pos")}</th></tr></thead>
                   <tbody className="divide-y divide-border">
                     {d.topQueries.map((q) => (
-                      <tr key={q.query}><td className="py-2 text-navy">{q.query}</td><td className="py-2 text-right font-semibold text-navy">{q.clicks}</td><td className="py-2 text-right text-text-secondary">{nf.format(q.impressions)}</td><td className="py-2 text-right text-text-secondary">{q.position ? dec.format(q.position) : "—"}</td></tr>
+                      <tr key={q.query}><td className="py-2 pr-3 text-navy [overflow-wrap:anywhere]">{q.query}</td><td className="py-2 text-right font-semibold text-navy">{q.clicks}</td><td className="py-2 text-right text-text-secondary">{nf.format(q.impressions)}</td><td className="py-2 text-right text-text-secondary">{q.position ? dec.format(q.position) : "—"}</td></tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               ) : <p className="mt-3 text-sm text-text-muted">{t("bing.empty")}</p>}
             </div>
           </>

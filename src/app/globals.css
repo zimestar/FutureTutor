@@ -130,6 +130,17 @@
     text-wrap: pretty;
   }
 
+  /* MOBILE-ADMIN1 — inside the signed-in app, long unbroken text (emails, file names,
+     links, campaign subjects) wraps instead of spilling out of its card on a phone.
+     Table cells are left alone so wide tables still scroll in their own container. */
+  #dashboard-main :where(h1, h2, h3, h4, p, li, dd, dt, label, blockquote):not(:is(td, th) *) {
+    overflow-wrap: anywhere;
+  }
+
+  #dashboard-main :where(input, select, textarea) {
+    max-width: 100%;
+  }
+
   ::selection {
     background: var(--color-blue);
     color: white;

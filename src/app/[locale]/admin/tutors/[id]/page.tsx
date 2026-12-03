@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { calculateAgeAsOf } from "@/lib/studentAgePolicy";
 import { auth } from "@/lib/auth";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { db } from "@/lib/db";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
@@ -117,7 +117,7 @@ export default async function AdminTutorDetailPage({
         )}
         </div>
       </div>
-      <p className="mt-1 text-sm text-slate">{tutor.user.email}</p>
+      <p className="mt-1 text-sm text-slate [overflow-wrap:anywhere]">{tutor.user.email}</p>
       <p className="mt-1 text-xs text-slate">
         {tutor.tutorAgreementAcceptedAt
           ? t("tutorAgreementAccepted", {
@@ -350,14 +350,13 @@ export default async function AdminTutorDetailPage({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-semibold text-navy">{tDocType(doc.type)}</p>
-                    <a
-                      href={`/api/documents/${doc.id}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm text-blue underline"
+                    {/* MOBILE-ADMIN1 — in-app viewer with a way back (the raw file took the whole screen in the installed app). */}
+                    <Link
+                      href={`/admin/tutors/${tutor.id}/documents/${doc.id}`}
+                      className="text-sm text-blue underline [overflow-wrap:anywhere]"
                     >
                       {doc.originalFileName}
-                    </a>
+                    </Link>
                   </div>
                   <Badge variant={doc.status === "APPROVED" ? "mint" : "outline"}>{tDocStatus(doc.status)}</Badge>
                 </div>

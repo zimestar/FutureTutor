@@ -101,9 +101,9 @@ export default async function CampaignPage({ params }: { params: Promise<{ local
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-xl bg-off-white p-4">
+            <div key={s.label} className="min-w-0 rounded-xl bg-off-white p-3 sm:p-4">
               <dt className="text-xs font-bold uppercase tracking-wide text-text-muted">{s.label}</dt>
-              <dd className="mt-1 text-2xl font-extrabold text-navy">{s.value}</dd>
+              <dd className="mt-1 text-xl font-extrabold text-navy sm:text-2xl">{s.value}</dd>
             </div>
           ))}
         </dl>

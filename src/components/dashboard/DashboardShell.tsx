@@ -5,10 +5,10 @@ import {
   BookOpenCheck, CalendarDays, ClipboardCheck, CreditCard, FileText, FileSearch,
   GraduationCap, Heart, LayoutDashboard, Mail, MessageCircle, MessageSquareWarning,
   Search, ShieldAlert, ShieldCheck, SlidersHorizontal, Sparkles, UserCog, UserRound,
-  UsersRound, Video, WalletCards, Receipt, ScrollText, Baby, Bot, Ellipsis, Megaphone, Mic,
+  UsersRound, Video, WalletCards, Receipt, ScrollText, Baby, Bot, Ellipsis, Megaphone, Mic, ChevronLeft,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Logo } from "@/components/marketing/Logo";
 import { Drawer } from "@/components/ui/Dialog";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ import { NotificationBell } from "@/components/dashboard/NotificationBell";
 import { AccountMenu } from "@/components/dashboard/AccountMenu";
 import { MobileTabBar, type MobileTab } from "@/components/app/MobileTabBar";
 import { PushPrompt } from "@/components/pwa/PushNotifications";
+import { backTargetFor } from "@/lib/dashboardBackTarget";
 
 export interface DashboardNavItem {
   label: string;
@@ -182,12 +183,32 @@ function pickTabs(navItems: DashboardNavItem[]) {
   return picked;
 }
 
+function MobileBackButton({ fallbackHref, label }: { fallbackHref: string; label: string }) {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        // The installed app (standalone) has no browser back button: go back when there
+        // is somewhere to go back to, otherwise up to the parent section.
+        if (window.history.length > 1) router.back();
+        else router.push(fallbackHref);
+      }}
+      className="app-press -ml-2 flex size-11 shrink-0 items-center justify-center rounded-full text-navy"
+      aria-label={label}
+    >
+      <ChevronLeft className="size-6" aria-hidden="true" />
+    </button>
+  );
+}
+
 export function DashboardShell({ navItems, userName, userImage, children }: { navItems: DashboardNavItem[]; userName: string; userImage?: string | null; children: ReactNode }) {
   const t = useTranslations("dashboard");
   const tTabs = useTranslations("dashboard.tabs");
   const pathname = usePathname();
   const [navigationOpen, setNavigationOpen] = useState(false);
   const closeNavigation = useCallback(() => setNavigationOpen(false), []);
+  const backTarget = backTargetFor(pathname, navItems);
   const tabs: MobileTab[] = pickTabs(navItems).map((tab) => {
     const item = navItems.find((n) => n.href === tab.href);
     return {
@@ -215,6 +236,7 @@ export function DashboardShell({ navItems, userName, userImage, children }: { na
       <div className="min-w-0 lg:col-start-2">
         {/* MOBILE-APP1 — compact app bar on phones: brand, notifications, account. Navigation lives in the bottom tab bar. */}
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-neutral-200/70 bg-white/85 pl-4 pr-2 pt-[env(safe-area-inset-top)] backdrop-blur-xl sm:pl-6 lg:hidden">
+          {backTarget && <MobileBackButton fallbackHref={backTarget} label={t("back")} />}
           <Logo className="h-7" />
           <div className="ml-auto flex min-w-0 items-center gap-0.5">
             <NotificationBell />

@@ -1594,6 +1594,7 @@
     "manageCta": "Gérer mes préférences de témoins"
   },
   "dashboard": {
+    "back": "Retour",
     "tabBarLabel": "Navigation principale",
     "tabs": {"exam": "Examen", "interview": "Entrevue", "home": "Accueil", "tutors": "Tuteurs", "sessions": "Séances", "availability": "Horaire", "messages": "Messages", "profile": "Profil", "training": "Formation", "marketing": "Marketing", "payments": "Paiements", "more": "Plus"},
     "logOut": "Déconnexion",
@@ -3014,6 +3015,9 @@
       "viewApplication": "Voir la demande"
     },
     "tutorDetail": {
+      "backToApplication": "Retour au dossier",
+      "openFile": "Ouvrir le fichier",
+      "documentViewerHint": "Le document ne s'affiche pas en entier ? Utilisez « Ouvrir le fichier » pour zoomer ou le télécharger.",
       "age": {
         "ok": "Âge : {age} ans ({province}) — majorité atteinte",
         "under": "Âge : {age} ans ({province}) — n'a pas l'âge de la majorité",

@@ -97,14 +97,14 @@ export function GoogleMarketingSection({ result, t, locale }: { result: GoogleMa
           <div className="rounded-2xl border border-border bg-white p-6">
             <h3 className="font-bold text-navy">{t("google.topQueries")}</h3>
             {search.topQueries.length ? (
-              <table className="mt-3 w-full text-left text-sm">
+              <div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm">
                 <thead className="text-xs uppercase tracking-wide text-text-muted"><tr><th className="py-1">{t("google.query")}</th><th className="py-1 text-right">{t("google.tiles.clicks")}</th><th className="py-1 text-right">{t("google.tiles.impressions")}</th><th className="py-1 text-right">{t("google.pos")}</th></tr></thead>
                 <tbody className="divide-y divide-border">
                   {search.topQueries.map((q) => (
-                    <tr key={q.query}><td className="py-2 text-navy">{q.query}</td><td className="py-2 text-right font-semibold text-navy">{q.clicks}</td><td className="py-2 text-right text-text-secondary">{nf.format(q.impressions)}</td><td className="py-2 text-right text-text-secondary">{dec.format(q.position)}</td></tr>
+                    <tr key={q.query}><td className="py-2 pr-3 text-navy [overflow-wrap:anywhere]">{q.query}</td><td className="py-2 text-right font-semibold text-navy">{q.clicks}</td><td className="py-2 text-right text-text-secondary">{nf.format(q.impressions)}</td><td className="py-2 text-right text-text-secondary">{dec.format(q.position)}</td></tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             ) : <p className="mt-3 text-sm text-text-muted">{t("google.emptySearch")}</p>}
             <p className="mt-4 text-xs text-text-muted">{t("google.searchLag")}</p>
           </div>

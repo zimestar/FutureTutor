@@ -1594,6 +1594,7 @@
     "manageCta": "Manage cookie preferences"
   },
   "dashboard": {
+    "back": "Back",
     "tabBarLabel": "Main navigation",
     "tabs": {"exam": "Exam", "interview": "Interview", "home": "Home", "tutors": "Tutors", "sessions": "Sessions", "availability": "Schedule", "messages": "Messages", "profile": "Profile", "training": "Training", "marketing": "Marketing", "payments": "Payments", "more": "More"},
     "logOut": "Log Out",
@@ -3014,6 +3015,9 @@
       "viewApplication": "View application"
     },
     "tutorDetail": {
+      "backToApplication": "Back to the application",
+      "openFile": "Open the file",
+      "documentViewerHint": "Can't see the whole document? Use “Open the file” to zoom or download it.",
       "age": {
         "ok": "Age: {age} ({province}) — of age",
         "under": "Age: {age} ({province}) — under the age of majority",
