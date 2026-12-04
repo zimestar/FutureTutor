@@ -28,7 +28,7 @@ export const module00: TrainingModuleContent = {
         type: "reveal",
         items: [
           { icon: "users", title: l("Élèves et parents", "Students and parents"), body: l("Des élèves du primaire à l'université, et des adultes, qui cherchent un accompagnement de qualité. Pour les plus jeunes, un parent gère le compte et peut observer certaines séances.", "Students from elementary school to university, and adult learners, looking for quality support. For younger students, a parent manages the account and may observe some sessions.") },
-          { icon: "graduation", title: l("Tuteurs", "Tutors"), body: l("Des personnes qualifiées, validées par notre processus : documents, formation, examen et entrevue.", "Qualified people, validated through our process: documents, training, exam and interview.") },
+          { icon: "graduation", title: l("Tuteurs", "Tutors"), body: l("Des personnes qualifiées, validées par notre processus : formation, examen, documents et entrevue.", "Qualified people, validated through our process: training, exam, documents and interview.") },
           { icon: "building", title: l("L'équipe FutureTutor", "The FutureTutor team"), body: l("Nous trouvons les élèves, organisons le jumelage, encaissons les paiements, versons votre rémunération et veillons à la sécurité de tous.", "We find students, run the matching, collect payments, pay you, and look after everyone's safety.") },
         ],
       },
@@ -67,9 +67,9 @@ export const module00: TrainingModuleContent = {
       interaction: {
         type: "steps",
         steps: [
-          { title: l("Documents", "Documents"), body: l("Déjà téléversés. Notre équipe les vérifie à l'étape finale, en même temps que votre entrevue.", "Already uploaded. Our team checks them at the final step, together with your interview.") },
           { title: l("Formation", "Training"), body: l("7 modules, environ 2 h 30. Chaque module se termine par une courte vérification ; le suivant se débloque dès qu'elle est réussie.", "7 modules, about 2.5 hours. Each module ends with a short check; the next one unlocks as soon as you pass it.") },
           { title: l("Examen final", "Final exam"), body: l("20 questions, 80 % pour réussir. En cas d'échec, revoyez les modules et recommencez tout de suite.", "20 questions, 80% to pass. If you don't pass, review the modules and try again right away.") },
+          { title: l("Documents", "Documents"), body: l("Après l'examen, avant l'entrevue : un relevé de notes ou un diplôme, et votre droit de travailler au Canada (déclaration et preuve). Vous pouvez aussi les déposer plus tôt, depuis la page Documents.", "After the exam, before the interview: a transcript or diploma, and your right to work in Canada (declaration and proof). You can also upload them earlier, from the Documents page.") },
           { title: l("Entrevue en ligne", "Online interview"), body: l("Environ 15 minutes, quand vous voulez : vous répondez à voix haute à quelques questions et mises en situation.", "About 15 minutes, whenever you like: you answer a few questions and scenarios out loud.") },
           { title: l("Approbation", "Approval"), body: l("L'équipe valide votre candidature. Vous configurez vos disponibilités et vos versements, et votre profil devient visible.", "The team approves your application. You set up your availability and payouts, and your profile goes live.") },
         ],
@@ -143,6 +143,22 @@ export const module01: TrainingModuleContent = {
           { icon: "video", title: l("Classe virtuelle", "Virtual classroom"), body: l("Testez votre équipement, rejoignez la séance, enregistrez votre présence à l'arrivée (jamais de fausse présence). Caméra, micro, tableau, partage d'écran. Un parent peut observer : ne contournez jamais l'observation.", "Test your equipment, join the session, record your arrival (never a false attendance). Camera, microphone, whiteboard, screen sharing. A parent may observe: never get around it.") },
           { icon: "message", title: l("Messagerie", "Messaging"), body: l("Toujours la messagerie FutureTutor avec les élèves et les familles. Prévenez-y en cas de retard.", "Always FutureTutor messaging with students and families. Use it to warn of any delay.") },
           { icon: "wallet", title: l("Versements", "Payouts"), body: l("Configurez votre compte de versement Stripe. Votre rémunération est versée environ 24 h après chaque séance terminée. Vous êtes responsable de vos impôts.", "Set up your Stripe payout account. Your pay is sent about 24 hours after each completed session. You are responsible for your taxes.") },
+        ],
+      },
+    },
+    {
+      title: l("Un profil complet, des familles en confiance", "A complete profile earns families' trust"),
+      instruction: l("Touchez chaque carte.", "Tap each card."),
+      intro: l("Les familles choisissent leur tuteur à partir de son profil. Un profil complet et à jour, c'est plus de demandes, et une approbation sans attente.", "Families choose their tutor from the profile. A complete, up-to-date profile means more requests, and an approval with no waiting."),
+      interaction: {
+        type: "reveal",
+        items: [
+          { icon: "camera", title: l("Une vraie photo", "A real photo"), body: l("Votre visage, bien éclairé, souriant. Un profil sans photo inspire beaucoup moins confiance aux parents.", "Your face, well lit, smiling. A profile without a photo earns far less trust from parents.") },
+          { icon: "target", title: l("Un titre et une bio précis", "A precise headline and bio"), body: l("Dites ce que vous enseignez, à qui, et comment. Restez honnête : jamais de promesse de note.", "Say what you teach, to whom, and how. Stay honest: never promise a grade.") },
+          { icon: "list", title: l("Les bonnes matières et les bons niveaux", "The right subjects and levels"), body: l("Le jumelage se fait à partir de ces choix : cochez seulement ce que vous maîtrisez vraiment, et rien de moins.", "Matching uses these choices: tick only what you truly master, and nothing less.") },
+          { icon: "file", title: l("Vos documents", "Your documents"), body: l("Un relevé de notes ou un diplôme, et la preuve de votre droit de travailler au Canada. Ils sont exigés avant l'entrevue en ligne et vérifiés avant l'approbation : sans eux, votre profil ne peut pas être publié. Tenez-les à jour si votre statut change.", "A transcript or diploma, and proof of your right to work in Canada. They are required before the online interview and checked before approval: without them, your profile cannot go live. Keep them current if your status changes.") },
+          { icon: "calendar", title: l("Des disponibilités à jour", "Up-to-date availability"), body: l("Une fois approuvé, ajoutez vos créneaux : c'est ce qui permet aux familles de réserver avec vous.", "Once approved, add your slots: that is what lets families book you.") },
+          { icon: "wallet", title: l("Vos versements", "Your payouts"), body: l("Configurez votre compte de versement dès l'approbation, pour être payé sans délai après vos premières séances.", "Set up your payout account as soon as you are approved, so you are paid without delay after your first sessions.") },
         ],
       },
     },
