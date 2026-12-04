@@ -37,6 +37,9 @@ import { Avatar } from "@/components/ui/Avatar";
 import { getTutorLifecycle } from "@/lib/lifecycle";
 import { loadAdminReminderRows } from "@/lib/lifecycle/reminders/adminObservability";
 import { LifecycleSummaryCard } from "@/components/admin/LifecycleSummaryCard";
+import { Stars } from "@/components/reviews/RateSessionForm";
+import { setReviewStatusAction } from "@/lib/actions/reviews";
+import { PUBLIC_RATING_MIN_REVIEWS } from "@/lib/ratings";
 
 export default async function AdminTutorDetailPage({
   params,
@@ -60,6 +63,7 @@ export default async function AdminTutorDetailPage({
   const tDocType = await getTranslations({ locale, namespace: "tutorDocuments.types" });
   const tDocStatus = await getTranslations({ locale, namespace: "tutorDocuments.status" });
   const tLifecycle = await getTranslations({ locale, namespace: "admin" });
+  const tReviews = await getTranslations({ locale, namespace: "reviews" });
 
   const tutor = await db.tutorProfile.findUnique({
     where: { id },
@@ -72,6 +76,11 @@ export default async function AdminTutorDetailPage({
       trainingProgress: true,
       examAttempts: { orderBy: { attemptNumber: "desc" } },
       scores: { where: { scopeType: "OVERALL", scopeKey: "OVERALL" } },
+      reviews: {
+        orderBy: { createdAt: "desc" },
+        take: 50,
+        include: { studentProfile: { select: { firstName: true } }, booking: { select: { startAt: true, subject: { select: { slug: true } } } } },
+      },
     },
   });
   if (!tutor) notFound();
@@ -466,6 +475,50 @@ export default async function AdminTutorDetailPage({
               </div>
             ))}
           </div>
+        )}
+      </section>
+
+      {/* --- RATINGS1: family ratings --- */}
+      <section className="mt-8" aria-labelledby="tutor-ratings-title">
+        <h2 id="tutor-ratings-title" className="mb-3 text-lg font-bold text-navy">{tReviews("adminTitle")}</h2>
+        <div className="rounded-lg border border-neutral-200 bg-white p-4">
+          {tutor.reviewCount > 0 ? (
+            <p className="flex flex-wrap items-center gap-2 text-sm text-slate">
+              <span className="text-2xl font-extrabold text-navy">{tutor.ratingAverage.toFixed(2)}</span>
+              <Stars value={tutor.ratingAverage} className="size-5" />
+              <span>{tReviews("adminCount", { count: tutor.reviewCount })}</span>
+              <Badge variant={tutor.reviewCount >= PUBLIC_RATING_MIN_REVIEWS ? "mint" : "outline"}>
+                {tutor.reviewCount >= PUBLIC_RATING_MIN_REVIEWS ? tReviews("adminPublic") : tReviews("adminNotYetPublic", { min: PUBLIC_RATING_MIN_REVIEWS })}
+              </Badge>
+            </p>
+          ) : (
+            <p className="text-sm text-slate">{tReviews("adminEmpty")}</p>
+          )}
+        </div>
+        {tutor.reviews.length > 0 && (
+          <ul className="mt-3 flex flex-col gap-2">
+            {tutor.reviews.map((review) => (
+              <li key={review.id} className={`rounded-lg border border-neutral-200 p-3 text-sm ${review.status === "HIDDEN" ? "bg-neutral-50 opacity-70" : "bg-white"}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-2">
+                    <Stars value={review.rating} />
+                    <span className="text-slate">
+                      {review.studentProfile.firstName} · {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(review.booking.startAt)}
+                    </span>
+                    {review.status === "HIDDEN" && <Badge variant="outline">{tReviews("adminHidden")}</Badge>}
+                  </span>
+                  <form action={setReviewStatusAction}>
+                    <input type="hidden" name="reviewId" value={review.id} />
+                    <input type="hidden" name="status" value={review.status === "HIDDEN" ? "PUBLISHED" : "HIDDEN"} />
+                    <button type="submit" className="text-xs font-semibold text-blue hover:text-blue-hover">
+                      {review.status === "HIDDEN" ? tReviews("adminRepublish") : tReviews("adminHide")}
+                    </button>
+                  </form>
+                </div>
+                {review.comment && <p className="mt-2 whitespace-pre-wrap text-navy">{review.comment}</p>}
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

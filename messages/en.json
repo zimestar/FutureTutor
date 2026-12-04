@@ -1,4 +1,34 @@
 {
+  "reviews": {
+    "prompt": "How was your session with {name}?",
+    "starsLabel": "Your rating, from 1 to 5 stars",
+    "starN": "{count, plural, one {# star} other {# stars}}",
+    "labels": { "1": "Poor", "2": "Fair", "3": "Good", "4": "Very good", "5": "Excellent" },
+    "commentLabel": "Anything to add? (optional)",
+    "commentPrivate": "Only the FutureTutor team reads this comment. Only your stars count toward the tutor's public rating.",
+    "submit": "Send my rating",
+    "sending": "Sending…",
+    "thanks": "Thank you! Your rating helps other families.",
+    "dashboardTitle": "Rate your last session",
+    "more": "{count, plural, one {# more session to rate} other {# more sessions to rate}}",
+    "errors": {
+      "not_found": "This session could not be found.",
+      "not_completed": "You can rate a session once it is completed.",
+      "not_authorized": "Only the parent who manages the account can rate this session.",
+      "already_reviewed": "This session has already been rated.",
+      "window_closed": "Sessions can be rated up to 60 days after they end.",
+      "invalid_rating": "Choose between 1 and 5 stars.",
+      "generic": "Your rating could not be sent. Please try again."
+    },
+    "adminTitle": "Family ratings",
+    "adminCount": "{count, plural, one {# rating} other {# ratings}}",
+    "adminPublic": "Shown publicly",
+    "adminNotYetPublic": "Not public yet (from {min} ratings)",
+    "adminEmpty": "No rating yet.",
+    "adminHidden": "Hidden",
+    "adminHide": "Hide",
+    "adminRepublish": "Publish again"
+  },
   "safetyReport": {
     "linkLabel": "Report a concern",
     "title": "Report a safety concern",
@@ -1738,6 +1768,7 @@
         "pastTitle": "Past sessions",
         "empty": "You haven't booked any sessions yet.",
         "findTutorCta": "Find a Tutor",
+        "yourRating": "Your rating:",
         "withTutor": "with {name}",
         "forLearner": "For {name}",
         "refundedAmount": "Refunded {amount}",

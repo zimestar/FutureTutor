@@ -10,6 +10,7 @@ import { DashboardHero, DashboardTile } from "@/components/dashboard/DashboardHe
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Alert, EmptyState } from "@/components/ui/Feedback";
+import { ReviewPrompt } from "@/components/reviews/ReviewPrompt";
 import { Surface } from "@/components/ui/Surface";
 import {
   listChildrenForGuardian,
@@ -128,6 +129,8 @@ export default async function StudentDashboardPage({ params }: { params: Promise
           <DashboardTile tone="sun" icon={<BookOpen className="size-5" aria-hidden="true" />} label={t("tiles.resources")} href="/resources" />
         </div>
 
+        {studentProfile && <ReviewPrompt userId={user.id} studentProfileIds={[studentProfile.id]} locale={locale} />}
+
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)]">
           <section aria-labelledby="student-schedule-heading">
             <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
@@ -218,6 +221,8 @@ export default async function StudentDashboardPage({ params }: { params: Promise
         <DashboardTile tone="coral" icon={<Sparkles className="size-5" aria-hidden="true" />} label={t("tiles.quickMatch")} href="/dashboard/quick-match" />
         <DashboardTile tone="lilac" icon={<Bot className="size-5" aria-hidden="true" />} label={t("tiles.assistant")} href="/dashboard/assistant" />
       </div>
+
+      <ReviewPrompt userId={user.id} studentProfileIds={bookableChildren.map((child) => child.id)} locale={locale} />
 
       {profilesNeedingAttention.length > 0 && (
         <Alert tone="warning" title={t("attention.title")} className="mt-6">

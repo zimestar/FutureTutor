@@ -7,6 +7,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { FavoriteButton } from "@/components/marketing/FavoriteButton";
 import { formatHourlyRate } from "@/lib/utils";
 import type { TutorCardData } from "@/types/tutor";
+import { hasPublicRating } from "@/lib/ratings";
 
 export function TutorCard({ tutor }: { tutor: TutorCardData }) {
   const locale = useLocale();
@@ -20,7 +21,7 @@ export function TutorCard({ tutor }: { tutor: TutorCardData }) {
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-lg font-bold text-navy">{tutor.firstName}</h3>
           <p className="text-sm font-semibold text-slate">{tutor.headline}</p>
-          {tutor.reviewCount > 0 && (
+          {hasPublicRating(tutor) && (
             <div className="mt-1 flex items-center gap-1 text-sm">
               <Star size={14} className="text-warning" fill="currentColor" strokeWidth={0} />
               <span className="font-bold text-navy">{tutor.rating.toFixed(1)}</span>

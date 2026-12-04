@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { BOOKABLE_TUTOR_WHERE } from "@/lib/tutorBookability";
 import { dbModeToDisplay } from "@/lib/tutorMode";
 import { loadOgFonts } from "@/lib/og/fonts";
+import { hasPublicRating } from "@/lib/ratings";
 
 /**
  * TUTOR-SHARE1 — the social card of a tutor profile (Facebook, WhatsApp, LinkedIn,
@@ -174,7 +175,7 @@ export async function renderTutorShareCard(locale: string, slug: string): Promis
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
                 {mode}
               </div>
-              {tutor.reviewCount > 0 ? (
+              {hasPublicRating(tutor) ? (
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
                   {tutor.ratingAverage.toFixed(1)} ({tutor.reviewCount})

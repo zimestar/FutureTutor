@@ -37,6 +37,7 @@ export const ALL_KNOWN_AUDIT_ENTITY_TYPES: readonly string[] = [
   "MessageReport",
   "ParentProfile",
   "ParentStudentRelationship",
+  "Review",
   "Payment",
   "Refund",
   "Session_",

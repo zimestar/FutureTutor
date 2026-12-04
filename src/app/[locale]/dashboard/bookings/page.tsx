@@ -16,6 +16,9 @@ import { describeCancellationConsequence } from "@/services/cancellationPolicy";
 import { toExactLocationDto } from "@/services/bookingLocationAccess";
 import { ConfirmedLocationCard } from "@/components/dashboard/InPersonTutoringLocation";
 import { toConfirmedTutoringLocation } from "@/lib/inPersonLocationPresentation";
+import { RateSessionForm, Stars } from "@/components/reviews/RateSessionForm";
+import { resolveStudentCapabilities } from "@/services/studentAuthorization";
+import { REVIEW_WINDOW_DAYS } from "@/services/tutorReviews";
 
 /** The booking's own Student/Parent always sees the exact location they (or
  * their authorized guardian) submitted — no privacy gate applies to the
@@ -89,10 +92,19 @@ export default async function StudentBookingsPage({
             subject: { select: { slug: true } },
             payment: { select: { status: true, refundedAmountCents: true, amountCents: true, currency: true } },
             session: { select: { id: true, status: true } },
+            review: { select: { rating: true } },
           },
           orderBy: { startAt: "asc" },
         })
       : [];
+
+  // RATINGS1 — only the parent of a managed child (or a self-managed
+  // student) rates; a child's own login never does.
+  const canRateByStudent = new Map<string, boolean>();
+  for (const id of studentProfileIds) {
+    canRateByStudent.set(id, (await resolveStudentCapabilities(db, user.id, id)).canPayForStudent);
+  }
+  const reviewWindowMs = REVIEW_WINDOW_DAYS * 24 * 60 * 60 * 1000;
 
   const now = new Date();
   const upcoming = bookings.filter((b) => b.endAt >= now);
@@ -155,6 +167,11 @@ export default async function StudentBookingsPage({
                             <ConfirmedLocationCard location={toConfirmedTutoringLocation(toExactLocationDto(booking))} />
                           </div>
                         )}
+                        {booking.review && (
+                          <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-slate">
+                            {t("yourRating")} <Stars value={booking.review.rating} />
+                          </p>
+                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-3">
                         <Badge variant={booking.status === "CONFIRMED" ? "mint" : "outline"}>
@@ -194,6 +211,14 @@ export default async function StudentBookingsPage({
                           />
                         )}
                       </div>
+                      {!booking.review &&
+                        booking.session?.status === "COMPLETED" &&
+                        canRateByStudent.get(booking.studentProfileId) &&
+                        now.getTime() - booking.endAt.getTime() <= reviewWindowMs && (
+                          <div id={`rate-${booking.id}`} className="w-full scroll-mt-24">
+                            <RateSessionForm bookingId={booking.id} tutorFirstName={booking.tutorProfile.user.name?.split(" ")[0] ?? ""} />
+                          </div>
+                        )}
                     </div>
                   ))}
                 </div>

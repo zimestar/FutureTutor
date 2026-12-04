@@ -1,4 +1,34 @@
 {
+  "reviews": {
+    "prompt": "Comment s'est passée votre séance avec {name} ?",
+    "starsLabel": "Votre note, de 1 à 5 étoiles",
+    "starN": "{count, plural, one {# étoile} other {# étoiles}}",
+    "labels": { "1": "Décevant", "2": "Moyen", "3": "Bien", "4": "Très bien", "5": "Excellent" },
+    "commentLabel": "Un mot à ajouter ? (facultatif)",
+    "commentPrivate": "Seule l'équipe FutureTutor lit ce commentaire. Seules vos étoiles comptent dans la note publique du tuteur.",
+    "submit": "Envoyer ma note",
+    "sending": "Envoi…",
+    "thanks": "Merci ! Votre note aide les autres familles.",
+    "dashboardTitle": "Notez votre dernière séance",
+    "more": "{count, plural, one {# autre séance à noter} other {# autres séances à noter}}",
+    "errors": {
+      "not_found": "Cette séance est introuvable.",
+      "not_completed": "Vous pourrez noter la séance une fois qu'elle est terminée.",
+      "not_authorized": "Seul le parent qui gère le compte peut noter cette séance.",
+      "already_reviewed": "Cette séance a déjà été notée.",
+      "window_closed": "Une séance peut être notée jusqu'à 60 jours après sa fin.",
+      "invalid_rating": "Choisissez entre 1 et 5 étoiles.",
+      "generic": "Votre note n'a pas pu être envoyée. Veuillez réessayer."
+    },
+    "adminTitle": "Notes des familles",
+    "adminCount": "{count, plural, one {# note} other {# notes}}",
+    "adminPublic": "Affichée publiquement",
+    "adminNotYetPublic": "Pas encore publique (à partir de {min} notes)",
+    "adminEmpty": "Aucune note pour l'instant.",
+    "adminHidden": "Masquée",
+    "adminHide": "Masquer",
+    "adminRepublish": "Republier"
+  },
   "safetyReport": {
     "linkLabel": "Signaler une préoccupation",
     "title": "Signaler une préoccupation de sécurité",
@@ -1738,6 +1768,7 @@
         "pastTitle": "Séances passées",
         "empty": "Vous n'avez pas encore réservé de séance.",
         "findTutorCta": "Trouver un tuteur",
+        "yourRating": "Votre note :",
         "withTutor": "avec {name}",
         "forLearner": "Pour {name}",
         "refundedAmount": "Remboursement de {amount}",

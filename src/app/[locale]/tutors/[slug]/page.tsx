@@ -21,6 +21,7 @@ import { listBookableStudentsForActor } from "@/services/learnerSelection";
 import { publicPageMetadata } from "@/lib/publicMetadata";
 import { BOOKABLE_TUTOR_WHERE } from "@/lib/tutorBookability";
 import { ShareTutorProfile } from "@/components/marketing/ShareTutorProfile";
+import { hasPublicRating } from "@/lib/ratings";
 
 type Params = { locale: string; slug: string };
 
@@ -132,7 +133,7 @@ export default async function TutorProfilePage({ params }: { params: Promise<Par
                   </div>
                   {tutor.headline && <p className="mt-2 text-lg font-semibold leading-snug text-text-secondary">{tutor.headline}</p>}
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-secondary">
-                    {tutor.reviewCount > 0 && (
+                    {hasPublicRating(tutor) && (
                       <span className="flex items-center gap-1">
                         <Star size={16} className="text-warning" fill="currentColor" strokeWidth={0} />
                         <span className="font-bold text-navy">{tutor.ratingAverage.toFixed(1)}</span>
