@@ -51,11 +51,10 @@ export default async function ImmersionPage({ params }: { params: Promise<{ loca
         <Container className="relative grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div className="max-w-xl pt-2">
             <p className="motion-intro inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sun-ink ring-1 ring-white/15">
-              <span aria-hidden="true">🇨🇦</span>
               {t("hero.eyebrow")}
             </p>
             <h1 className="motion-intro mt-5 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-5xl">
-              {t("hero.titleStart")} <span className="relative whitespace-nowrap text-sun">{t("hero.titleHighlight")}<svg aria-hidden="true" viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full text-sun/70"><path d="M2 9c50-7 140-8 196-2" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /></svg></span>
+              {t("hero.titleStart")} <span className="relative inline-block text-sun">{t("hero.titleHighlight")}<svg aria-hidden="true" viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full text-sun/70"><path d="M2 9c50-7 140-8 196-2" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /></svg></span>
             </h1>
             <p className="motion-intro mt-6 text-lg leading-8 text-white/85">{t("hero.description")}</p>
             <ul className="mt-7 space-y-3">
