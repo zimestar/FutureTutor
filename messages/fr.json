@@ -5928,6 +5928,7 @@
     }
   },
   "publicTabs": {"label": "Navigation principale", "home": "Accueil", "tutors": "Tuteurs", "library": "Bibliothèque", "signIn": "Connexion", "mySpace": "Mon espace"},
+  "tutorInterview": {
     "documentsDue": {
       "title": "Une dernière chose avant votre entrevue",
       "text": "Avant de commencer, déposez les éléments suivants sur la page Documents. Ça prend deux minutes.",
@@ -5935,7 +5936,6 @@
       "workAuthorization": "Votre droit de travailler au Canada (déclaration et preuve)",
       "cta": "Déposer mes documents"
     },
-  "tutorInterview": {
     "title": "Entrevue en ligne",
     "description": "Répondez à voix haute à quelques questions, à votre rythme. Environ 15 minutes.",
     "intro": {

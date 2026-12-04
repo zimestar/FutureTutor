@@ -5928,6 +5928,7 @@
     }
   },
   "publicTabs": {"label": "Main navigation", "home": "Home", "tutors": "Tutors", "library": "Library", "signIn": "Sign in", "mySpace": "My space"},
+  "tutorInterview": {
     "documentsDue": {
       "title": "One last thing before your interview",
       "text": "Before you start, upload the following on the Documents page. It takes two minutes.",
@@ -5935,7 +5936,6 @@
       "workAuthorization": "Your right to work in Canada (declaration and proof)",
       "cta": "Upload my documents"
     },
-  "tutorInterview": {
     "title": "Online interview",
     "description": "Answer a few questions out loud, at your own pace. About 15 minutes.",
     "intro": {
