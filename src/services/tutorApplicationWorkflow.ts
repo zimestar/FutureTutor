@@ -204,28 +204,10 @@ export async function submitApplication(tutorProfileId: string, actorUserId: str
     if (!tutor.tutorAgreementAcceptedAt) {
       throw new TransitionGateError("Tutor Independent Service Provider Agreement must be accepted before submitting");
     }
-    // TUTOR-PIPELINE1 — an application without any proof of education can't
-    // be reviewed, so it can't be submitted either.
-    const educationDocumentCount = await tx.tutorDocument.count({
-      where: {
-        tutorProfileId,
-        type: { in: REQUIRED_EDUCATION_DOCUMENT_TYPES },
-        status: { in: SUBMITTABLE_DOCUMENT_STATUSES },
-      },
-    });
-    if (educationDocumentCount === 0) {
-      throw new MissingEducationDocumentError("At least one transcript, diploma or degree must be uploaded before submitting");
-    }
-    // WORKAUTH1 — only people allowed to work in Canada can apply, with proof.
-    if (!isWorkAuthorizedStatus(tutor.workAuthorizationStatus)) {
-      throw new MissingWorkAuthorizationError("The right to work in Canada must be declared before submitting");
-    }
-    const workAuthorizationCount = await tx.tutorDocument.count({
-      where: { tutorProfileId, type: "WORK_AUTHORIZATION", status: { in: SUBMITTABLE_DOCUMENT_STATUSES } },
-    });
-    if (workAuthorizationCount === 0) {
-      throw new MissingWorkAuthorizationError("Proof of the right to work in Canada must be uploaded before submitting");
-    }
+    // ONBOARD1 — the documents (proof of education, right to work in Canada)
+    // no longer block the submission: they are asked for before the online
+    // interview (startAiInterview) and still checked by the admin before any
+    // approval (approveTutor). The candidate commits first, then uploads.
     // TUTOR-AGE1 — only adults (age of majority of the province) can tutor.
     if (!tutorMeetsAgeRequirement(tutor)) {
       throw new TutorAgeRequirementError("The tutor must have reached the age of majority in their province");
@@ -1092,6 +1074,19 @@ export async function recordTutorDocumentUploaded(tutorProfileId: string, docume
 export class InterviewNotAvailableError extends TransitionGateError {}
 export class InterviewIncompleteError extends TransitionGateError {}
 
+/** ONBOARD1 — what the candidate still has to upload before the interview. */
+export async function missingApplicationDocuments(tx: Prisma.TransactionClient, tutorProfileId: string) {
+  const [tutor, educationCount, workCount] = await Promise.all([
+    tx.tutorProfile.findUniqueOrThrow({ where: { id: tutorProfileId }, select: { workAuthorizationStatus: true } }),
+    tx.tutorDocument.count({ where: { tutorProfileId, type: { in: REQUIRED_EDUCATION_DOCUMENT_TYPES }, status: { in: SUBMITTABLE_DOCUMENT_STATUSES } } }),
+    tx.tutorDocument.count({ where: { tutorProfileId, type: "WORK_AUTHORIZATION", status: { in: SUBMITTABLE_DOCUMENT_STATUSES } } }),
+  ]);
+  return {
+    education: educationCount === 0,
+    workAuthorization: !isWorkAuthorizedStatus(tutor.workAuthorizationStatus) || workCount === 0,
+  };
+}
+
 /**
  * Opens (or resumes) the candidate's online interview. Only available in the
  * current order: interview stage reached by passing the exam.
@@ -1107,6 +1102,10 @@ export async function startAiInterview(tutorProfileId: string, locale: string) {
       orderBy: { scheduledAt: "desc" },
     });
     if (open) return open;
+    // ONBOARD1 — documents are due before the interview starts.
+    const missing = await missingApplicationDocuments(tx, tutorProfileId);
+    if (missing.education) throw new MissingEducationDocumentError("Upload a transcript, diploma or degree before the interview");
+    if (missing.workAuthorization) throw new MissingWorkAuthorizationError("Declare and prove the right to work in Canada before the interview");
     const interview = await tx.tutorInterview.create({
       data: { tutorProfileId, mode: "AI", status: "SCHEDULED", scheduledAt: new Date(), locale: locale === "fr" ? "fr" : "en" },
     });

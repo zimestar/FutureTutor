@@ -40,14 +40,16 @@ export default async function TutorDocumentsPage({
   return (
     <DashboardShell navItems={tutorNavItems(tNav, tutorProfile.applicationStatus)} userName={user.name ?? ""}>
       <PageHeader title={t("title")} description={t("subtitle")} eyebrow={t("eyebrow")} />
-      {tutorProfile.applicationStatus === "DRAFT" && (
+      {tutorProfile.applicationStatus === "INTERVIEW_REQUIRED" ? (
         <p className="mt-6 max-w-4xl rounded-md bg-blue/5 px-4 py-3 text-sm text-slate">
-          {t("draftSubmitHint")}{" "}
-          <Link href="/tutor/profile#profile-submit-title" className="font-semibold text-blue hover:text-blue-hover">
-            {t("draftSubmitLink")}
+          {t("interviewHint")}{" "}
+          <Link href="/tutor/interview" className="font-semibold text-blue hover:text-blue-hover">
+            {t("interviewLink")}
           </Link>
         </p>
-      )}
+      ) : ["DRAFT", "TRAINING_REQUIRED", "TRAINING_COMPLETED", "EXAM_REQUIRED", "EXAM_COMPLETED"].includes(tutorProfile.applicationStatus) ? (
+        <p className="mt-6 max-w-4xl rounded-md bg-blue/5 px-4 py-3 text-sm text-slate">{t("laterHint")}</p>
+      ) : null}
       <TutorDocumentsSection documents={documents} t={t} workAuthorizationStatus={tutorProfile.workAuthorizationStatus} />
     </DashboardShell>
   );

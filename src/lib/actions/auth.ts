@@ -20,6 +20,7 @@ import {
   resendVerificationEmailSchema,
 } from "@/schemas/auth";
 import { createUserForSignup } from "@/services/signup";
+import { issuePostVerifySignInToken } from "@/services/postVerifySignIn";
 import {
   requestPasswordReset,
   resetPassword,
@@ -413,8 +414,9 @@ export async function verifyEmailAction(
     return { error: "invalid_or_expired_token" };
   }
 
+  let userId: string;
   try {
-    await verifyEmail(db, parsed.data.token);
+    ({ userId } = await verifyEmail(db, parsed.data.token));
   } catch (error) {
     if (error instanceof InvalidOrExpiredVerificationTokenError) {
       return { error: "invalid_or_expired_token" };
@@ -423,6 +425,24 @@ export async function verifyEmailAction(
     return { error: "invalid_or_expired_token" };
   }
 
+  // ONBOARD1 — sign the person in right away and take them to their next
+  // step (a tutor goes straight to the profile). If anything goes wrong the
+  // account is still verified and the page falls back to "log in".
+  const signedIn = await issuePostVerifySignInToken(userId)
+    .then((token) => signIn("post-verify", { token, redirect: false }))
+    .then(() => true)
+    .catch((error) => {
+      logAuthFailure("post-verify-sign-in", error);
+      return false;
+    });
+  if (!signedIn) return { success: true };
+
+  const user = await db.user.findUnique({ where: { id: userId }, select: { role: true, preferredLocale: true } });
+  const locale = await getLocale();
+  if (user && user.preferredLocale !== locale) {
+    await db.user.update({ where: { id: userId }, data: { preferredLocale: locale } }).catch(() => undefined);
+  }
+  redirect({ href: user?.role === "TUTOR" ? "/tutor/profile" : homePathForRole(user?.role ?? "STUDENT"), locale });
   return { success: true };
 }
 

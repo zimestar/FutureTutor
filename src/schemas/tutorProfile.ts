@@ -28,3 +28,21 @@ export const tutorProfileSchema = z.object({
 });
 
 export type TutorProfileInput = z.infer<typeof tutorProfileSchema>;
+
+/** ONBOARD1 — the profile is filled in two short steps, each saved on its own. */
+export const tutorAboutSchema = tutorProfileSchema.pick({
+  headline: true,
+  bio: true,
+  yearsExperience: true,
+  city: true,
+  province: true,
+  dateOfBirth: true,
+});
+export const tutorTeachingSchema = tutorProfileSchema.pick({
+  subjectSlugs: true,
+  levelSlugs: true,
+  languages: true,
+  learningMode: true,
+});
+export type TutorProfilePart = "about" | "teaching" | "all";
+export const TUTOR_PROFILE_FIELD_MINIMUMS = { headline: 10, bio: 50 } as const;

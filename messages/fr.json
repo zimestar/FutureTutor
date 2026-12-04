@@ -926,6 +926,38 @@
     "submitForReview": "Soumettre pour révision",
     "saved": "Enregistré.",
     "saveThenContinue": "Enregistrez, puis ajoutez vos documents plus bas et soumettez votre candidature en bas de la page.",
+    "saveAndContinue": "Enregistrer et continuer",
+    "saving": "Enregistrement…",
+    "headlineExample": "Exemple : « Tuteur en maths et physique, étudiant en génie à l'Université de l'Alberta »",
+    "bioExample": "Dites qui vous êtes, comment vous enseignez et qui vous aidez le mieux. Quelques phrases suffisent.",
+    "charCount": "{count} caractères · minimum {min}",
+    "fixFields": "Quelques champs sont à corriger. Ils sont indiqués en rouge plus bas; ce que vous avez saisi est conservé.",
+    "fieldErrors": {
+      "headline": "Écrivez au moins 10 caractères (120 au maximum).",
+      "bio": "Écrivez au moins 50 caractères (2 000 au maximum).",
+      "subjectSlugs": "Choisissez au moins une matière.",
+      "levelSlugs": "Choisissez au moins un niveau scolaire.",
+      "languages": "Choisissez au moins une langue.",
+      "learningMode": "Choisissez en ligne, en personne ou les deux.",
+      "yearsExperience": "Entrez un nombre d'années entre 0 et 60.",
+      "city": "Entrez votre ville.",
+      "province": "Choisissez votre province.",
+      "dateOfBirth": "Entrez une date de naissance valide."
+    },
+    "wizard": {
+      "eyebrow": "Votre candidature",
+      "title": "Créez votre profil de tuteur",
+      "subtitle": "Trois étapes courtes. Chacune est enregistrée au fur et à mesure : vous pouvez vous arrêter et revenir quand vous voulez.",
+      "progressLabel": "Étapes de la candidature",
+      "progress": "Étape {current} sur {total}",
+      "stepLabel": "Étape {n}",
+      "back": "Revenir à l'étape précédente",
+      "steps": {
+        "about": { "title": "À propos de vous", "description": "Votre titre, une courte présentation et l'endroit où vous êtes." },
+        "teaching": { "title": "Ce que vous enseignez", "description": "Matières, niveaux, langues et façon de rencontrer les élèves. La formation est facultative ici." },
+        "submit": { "title": "Soumettre", "description": "Vérifiez que les deux étapes sont enregistrées, acceptez l'entente et envoyez votre candidature. Votre formation s'ouvre tout de suite." }
+      }
+    },
     "submitPanel": {
       "title": "Soumettre votre candidature",
       "description": "Dernière étape de cette page. Dès la soumission, votre formation s'ouvre.",
@@ -936,7 +968,10 @@
       "done": "fait",
       "todo": "à faire",
       "ready": "Tout est prêt. Acceptez l'entente, puis soumettez.",
-      "notReady": "Complétez les éléments ci-dessus pour pouvoir soumettre."
+      "notReady": "Complétez les éléments ci-dessus pour pouvoir soumettre.",
+      "checkAbout": "Étape 1 enregistrée : à propos de vous",
+      "checkTeaching": "Étape 2 enregistrée : ce que vous enseignez",
+      "documentsLater": "Aucun document à fournir maintenant. Votre relevé de notes ou diplôme et la preuve de votre droit de travailler au Canada ne sont demandés que plus tard, avant votre entrevue en ligne."
     },
     "tutorAgreementPrefix": "J'ai lu et j'accepte l'",
     "tutorAgreementLink": "Entente de prestataire de services indépendant pour les tuteurs",
@@ -3642,6 +3677,9 @@
     },
     "draftSubmitHint": "Une fois votre relevé de notes, diplôme ou grade déposé, soumettez votre candidature depuis votre profil.",
     "draftSubmitLink": "Aller à la soumission",
+    "interviewHint": "Déposez ces documents avant de commencer votre entrevue en ligne.",
+    "interviewLink": "Aller à l'entrevue",
+    "laterHint": "Rien ne presse : ces documents ne sont requis qu'avant votre entrevue en ligne. Vous pouvez les ajouter maintenant ou plus tard.",
     "title": "Documents",
     "subtitle": "Téléversez vos relevés de notes, diplômes ou certificats pour appuyer votre demande. Ces documents sont privés et visibles uniquement par vous et les administrateurs FutureTutor.",
     "eyebrow": "Obtenir l'approbation",
@@ -5837,6 +5875,13 @@
     }
   },
   "publicTabs": {"label": "Navigation principale", "home": "Accueil", "tutors": "Tuteurs", "library": "Bibliothèque", "signIn": "Connexion", "mySpace": "Mon espace"},
+    "documentsDue": {
+      "title": "Une dernière chose avant votre entrevue",
+      "text": "Avant de commencer, déposez les éléments suivants sur la page Documents. Ça prend deux minutes.",
+      "education": "Un relevé de notes, un diplôme ou un grade",
+      "workAuthorization": "Votre droit de travailler au Canada (déclaration et preuve)",
+      "cta": "Déposer mes documents"
+    },
   "tutorInterview": {
     "title": "Entrevue en ligne",
     "description": "Répondez à voix haute à quelques questions, à votre rythme. Environ 15 minutes.",

@@ -118,7 +118,6 @@ import {
   recordInterviewEvaluation,
   recordExamAttempt,
   recordTutorDocumentUploaded,
-  MissingEducationDocumentError,
   TutorAgeRequirementError,
   tutorMeetsAgeRequirement,
 } from "./tutorApplicationWorkflow";
@@ -218,22 +217,24 @@ describe("item 1/2 — meaningful Admin/Super Admin transitions create notificat
     expect(mocks.dispatchAdminAlertsAfterCommit).toHaveBeenCalled();
   });
 
-  it("submitApplication refuses an application without any transcript, diploma or degree", async () => {
+  it("submitApplication no longer asks for documents — they are checked before the interview (ONBOARD1)", async () => {
     mocks.tutorProfileFindUniqueOrThrow.mockResolvedValue({
       ...TUTOR,
+      ...TUTOR_USER,
       applicationStatus: "DRAFT",
       headline: "h",
       bio: "b",
       tutorAgreementAcceptedAt: new Date(),
+      workAuthorizationStatus: null,
     });
     mocks.tutorSubjectCount.mockResolvedValue(1);
     mocks.tutorLevelCount.mockResolvedValue(1);
     mocks.tutorDocumentCount.mockResolvedValue(0);
+    mocks.tutorProfileUpdate.mockResolvedValue({ ...TUTOR, applicationStatus: "TRAINING_REQUIRED" });
 
-    await expect(submitApplication("tutor-1", "student-actor")).rejects.toBeInstanceOf(MissingEducationDocumentError);
-    expect(mocks.tutorProfileUpdate).not.toHaveBeenCalled();
-    expect(mocks.emitTutorApplicationEvent).not.toHaveBeenCalled();
-    expect(mocks.emitAdminAlert).not.toHaveBeenCalled();
+    await submitApplication("tutor-1", "student-actor");
+
+    expect(mocks.tutorProfileUpdate).toHaveBeenCalledWith({ where: { id: "tutor-1" }, data: { applicationStatus: "TRAINING_REQUIRED" } });
   });
 
   it("startDocumentReview (admin actor) fires APPLICATION_UNDER_REVIEW", async () => {

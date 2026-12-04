@@ -28,6 +28,7 @@ const interpolationValues = {
   current: 2,
   percent: 2,
   hours: 3,
+  min: 10,
   minutes: 15,
   name: "Taylor",
   number: 2,

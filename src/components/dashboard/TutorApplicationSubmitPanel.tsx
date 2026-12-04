@@ -8,30 +8,25 @@ import { Link } from "@/i18n/navigation";
 import { submitTutorApplicationAction } from "@/lib/actions/tutorProfile";
 
 /**
- * TUTOR-AUTO1 — last block of the profile page for a DRAFT application.
- * Shows what is still missing (saved profile, one transcript/diploma/degree)
- * and only enables submission once both are there, so the candidate is never
- * sent back with an error for a step the page had not shown yet.
+ * TUTOR-AUTO1 / ONBOARD1 — step 3 of a new application. Lists the two profile
+ * steps and only enables submission once both are saved. Documents are no
+ * longer asked for here: they come before the online interview (ONBOARD1).
  */
 export function TutorApplicationSubmitPanel({
-  profileComplete,
-  hasEducationDocument,
-  hasWorkAuthorization,
+  aboutComplete,
+  teachingComplete,
 }: {
-  profileComplete: boolean;
-  hasEducationDocument: boolean;
-  /** WORKAUTH1 — declared right to work in Canada + proof uploaded. */
-  hasWorkAuthorization: boolean;
+  aboutComplete: boolean;
+  teachingComplete: boolean;
 }) {
   const t = useTranslations("tutorProfileForm");
   const locale = useLocale();
   const [state, formAction, pending] = useActionState(submitTutorApplicationAction, undefined);
-  const ready = profileComplete && hasEducationDocument && hasWorkAuthorization;
+  const ready = aboutComplete && teachingComplete;
 
   const checks = [
-    { done: profileComplete, label: t("submitPanel.checkProfile"), href: "#profile-identity-title" },
-    { done: hasEducationDocument, label: t("submitPanel.checkDocument"), href: "#profile-documents-title" },
-    { done: hasWorkAuthorization, label: t("submitPanel.checkWorkAuthorization"), href: "#work-authorization-title" },
+    { done: aboutComplete, label: t("submitPanel.checkAbout"), href: "/tutor/profile?step=about" },
+    { done: teachingComplete, label: t("submitPanel.checkTeaching"), href: "/tutor/profile?step=teaching" },
   ];
 
   return (
@@ -54,9 +49,9 @@ export function TutorApplicationSubmitPanel({
               {check.label}
               <span className="sr-only"> — {check.done ? t("submitPanel.done") : t("submitPanel.todo")}</span>
               {!check.done && (
-                <a href={check.href} className="ml-2 font-semibold text-blue hover:text-blue-hover">
+                <Link href={check.href} className="ml-2 font-semibold text-blue hover:text-blue-hover">
                   {t("submitPanel.goThere")}
-                </a>
+                </Link>
               )}
             </span>
           </li>
@@ -75,6 +70,8 @@ export function TutorApplicationSubmitPanel({
           .
         </span>
       </label>
+
+      <p className="rounded-md bg-blue/5 px-4 py-3 text-sm text-slate">{t("submitPanel.documentsLater")}</p>
 
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={!ready || pending}>

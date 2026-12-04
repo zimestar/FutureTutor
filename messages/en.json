@@ -926,6 +926,38 @@
     "submitForReview": "Submit for Review",
     "saved": "Saved.",
     "saveThenContinue": "Save, then add your documents below and submit your application at the bottom of the page.",
+    "saveAndContinue": "Save and continue",
+    "saving": "Saving…",
+    "headlineExample": "Example: \"Math and physics tutor, University of Alberta engineering student\"",
+    "bioExample": "Say who you are, how you teach and who you help best. A few sentences are enough.",
+    "charCount": "{count} characters · minimum {min}",
+    "fixFields": "A few fields need a fix. They are marked in red below; what you typed is still there.",
+    "fieldErrors": {
+      "headline": "Write at least 10 characters (120 max).",
+      "bio": "Write at least 50 characters (2,000 max).",
+      "subjectSlugs": "Choose at least one subject.",
+      "levelSlugs": "Choose at least one grade level.",
+      "languages": "Choose at least one language.",
+      "learningMode": "Choose online, in person or both.",
+      "yearsExperience": "Enter a number of years between 0 and 60.",
+      "city": "Enter your city.",
+      "province": "Choose your province.",
+      "dateOfBirth": "Enter a valid date of birth."
+    },
+    "wizard": {
+      "eyebrow": "Your application",
+      "title": "Create your tutor profile",
+      "subtitle": "Three short steps. Each one is saved as you go, so you can stop and come back anytime.",
+      "progressLabel": "Application steps",
+      "progress": "Step {current} of {total}",
+      "stepLabel": "Step {n}",
+      "back": "Back to the previous step",
+      "steps": {
+        "about": { "title": "About you", "description": "Your headline, a short introduction and where you are based." },
+        "teaching": { "title": "What you teach", "description": "Subjects, grade levels, languages and how you meet students. Education is optional here." },
+        "submit": { "title": "Submit", "description": "Check that both steps are saved, accept the agreement and send your application. Your training opens right away." }
+      }
+    },
     "submitPanel": {
       "title": "Submit your application",
       "description": "Last step on this page. Once submitted, your training opens right away.",
@@ -936,7 +968,10 @@
       "done": "done",
       "todo": "to do",
       "ready": "Everything is ready. Accept the agreement, then submit.",
-      "notReady": "Complete the items above to enable submission."
+      "notReady": "Complete the items above to enable submission.",
+      "checkAbout": "Step 1 saved: about you",
+      "checkTeaching": "Step 2 saved: what you teach",
+      "documentsLater": "No documents needed now. Your transcript or diploma and your proof of the right to work in Canada are only asked for later, before your online interview."
     },
     "tutorAgreementPrefix": "I have read and agree to the",
     "tutorAgreementLink": "Tutor Independent Service Provider Agreement",
@@ -3642,6 +3677,9 @@
     },
     "draftSubmitHint": "Once your transcript, diploma or degree is uploaded, submit your application from your profile.",
     "draftSubmitLink": "Go to submission",
+    "interviewHint": "Upload these documents before you start your online interview.",
+    "interviewLink": "Go to the interview",
+    "laterHint": "No rush: these documents are only needed before your online interview. You can add them now or later.",
     "title": "Documents",
     "subtitle": "Upload transcripts, diplomas, or certificates to support your application. These are private and only visible to you and FutureTutor admins.",
     "eyebrow": "Get approved",
@@ -5837,6 +5875,13 @@
     }
   },
   "publicTabs": {"label": "Main navigation", "home": "Home", "tutors": "Tutors", "library": "Library", "signIn": "Sign in", "mySpace": "My space"},
+    "documentsDue": {
+      "title": "One last thing before your interview",
+      "text": "Before you start, upload the following on the Documents page. It takes two minutes.",
+      "education": "A transcript, diploma or degree",
+      "workAuthorization": "Your right to work in Canada (declaration and proof)",
+      "cta": "Upload my documents"
+    },
   "tutorInterview": {
     "title": "Online interview",
     "description": "Answer a few questions out loud, at your own pace. About 15 minutes.",

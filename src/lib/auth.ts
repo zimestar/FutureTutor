@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { loginSchema } from "@/schemas/auth";
 import { checkActionRateLimit, getClientIp, RATE_LIMITS } from "@/lib/rateLimit";
 import { isEmailVerificationRequiredForUser } from "@/lib/emailVerificationConfig";
+import { consumePostVerifySignInToken } from "@/services/postVerifySignIn";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // Credentials provider requires JWT sessions — it intentionally isn't
@@ -70,6 +71,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: user.email,
           role: user.role,
         };
+      },
+    }),
+    // ONBOARD1 — redeemed only by verifyEmailAction, right after the email is
+    // confirmed (see src/services/postVerifySignIn.ts). Single-use, 10 minutes.
+    Credentials({
+      id: "post-verify",
+      name: "post-verify",
+      credentials: { token: { label: "Token", type: "text" } },
+      async authorize(rawCredentials) {
+        const user = await consumePostVerifySignInToken(rawCredentials?.token);
+        return user ? { id: user.id, name: user.name, email: user.email, role: user.role } : null;
       },
     }),
   ],
