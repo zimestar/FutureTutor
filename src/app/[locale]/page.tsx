@@ -19,6 +19,14 @@ import { publicPageMetadata } from "@/lib/publicMetadata";
 import { TrackPageView } from "@/components/marketing/TrackPageView";
 import type { Locale } from "@/lib/analytics";
 
+/**
+ * The homepage is prerendered, but its tutor cards come from the database
+ * (HomeFounders). Without a revalidation window the cards stay frozen at the
+ * last deploy, e.g. a tutor's corrected city never shows. Rebuild at most
+ * every 5 minutes.
+ */
+export const revalidate = 300;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "site" });
