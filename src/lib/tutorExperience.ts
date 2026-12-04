@@ -11,7 +11,9 @@ import type { TutorApplicationStatus } from "@/generated/prisma/enums";
  * first, human interview before training) are still described correctly:
  * pass `facts` and the journey is built from what they have actually done.
  */
-export const TUTOR_JOURNEY_STEPS = ["profile", "documents", "training", "exam", "interview", "approved"] as const;
+// ONBOARD1 — documents are now asked for after the exam, just before the
+// online interview, so the step sits there in the journey.
+export const TUTOR_JOURNEY_STEPS = ["profile", "training", "exam", "documents", "interview", "approved"] as const;
 
 export type TutorJourneyStep = (typeof TUTOR_JOURNEY_STEPS)[number];
 export type TutorJourneyState = "complete" | "current" | "pending" | "blocked" | "needsAction";
@@ -32,6 +34,8 @@ export interface TutorJourneyFacts {
   interviewDone?: boolean;
   /** The platform exam has been passed. */
   examPassed?: boolean;
+  /** ONBOARD1 — an education document and the right-to-work proof are uploaded. */
+  documentsReady?: boolean;
 }
 
 const journey = (
@@ -58,9 +62,7 @@ export const TUTOR_EXPERIENCE: Record<TutorApplicationStatus, BasePresentation> 
     tone: "info",
     responsibleParty: "tutor",
     nextActionHref: "/tutor/profile",
-    // A transcript, diploma or degree is required before submitting, so
-    // documents are an action of the draft stage too.
-    journey: { ...journey([], { step: "profile", state: "needsAction" }), documents: "needsAction" },
+    journey: journey([], { step: "profile", state: "needsAction" }),
   },
   // Older order only: documents reviewed by an admin before anything else.
   SUBMITTED: {
@@ -77,31 +79,31 @@ export const TUTOR_EXPERIENCE: Record<TutorApplicationStatus, BasePresentation> 
     tone: "warning",
     responsibleParty: "tutor",
     nextActionHref: "/tutor/training",
-    journey: journey(["profile", "documents"], { step: "training", state: "needsAction" }),
+    journey: journey(["profile"], { step: "training", state: "needsAction" }),
   },
   // Transient: training completion opens the exam in the same transaction.
   TRAINING_COMPLETED: {
     tone: "pending",
     responsibleParty: "futureTutor",
-    journey: journey(["profile", "documents", "training"], { step: "exam", state: "current" }),
+    journey: journey(["profile", "training"], { step: "exam", state: "current" }),
   },
   EXAM_REQUIRED: {
     tone: "warning",
     responsibleParty: "tutor",
     nextActionHref: "/tutor/exam",
-    journey: journey(["profile", "documents", "training"], { step: "exam", state: "needsAction" }),
+    journey: journey(["profile", "training"], { step: "exam", state: "needsAction" }),
   },
   // Transient: passing the exam opens the interview (or final review).
   EXAM_COMPLETED: {
     tone: "pending",
     responsibleParty: "futureTutor",
-    journey: journey(["profile", "documents", "training", "exam"], { step: "interview", state: "current" }),
+    journey: journey(["profile", "training", "exam"], { step: "documents", state: "current" }),
   },
   INTERVIEW_REQUIRED: {
     tone: "warning",
     responsibleParty: "tutor",
     nextActionHref: "/tutor/interview",
-    journey: journey(["profile", "documents", "training", "exam"], { step: "interview", state: "needsAction" }),
+    journey: journey(["profile", "training", "exam", "documents"], { step: "interview", state: "needsAction" }),
   },
   INTERVIEW_COMPLETED: {
     tone: "pending",
@@ -153,6 +155,13 @@ export function getTutorExperience(status: TutorApplicationStatus, facts: TutorJ
   }
 
   const result: TutorExperiencePresentation = { ...base, journey: { ...base.journey }, copyKey: status };
+  // ONBOARD1 — the documents step reflects what is really uploaded: done as
+  // soon as both are in (even early), an action once the interview is next.
+  if (facts.documentsReady !== undefined && result.journey.documents !== "blocked" && status !== "APPROVED") {
+    if (facts.documentsReady) result.journey.documents = "complete";
+    else if (status === "INTERVIEW_REQUIRED" || status === "EXAM_COMPLETED") result.journey.documents = "needsAction";
+    else if (result.journey.documents === "complete") result.journey.documents = "needsAction";
+  }
   // An interview already done in the older order stays shown as done.
   if (facts.interviewDone && result.journey.interview !== "blocked") result.journey.interview = "complete";
   return result;

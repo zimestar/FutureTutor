@@ -23,6 +23,7 @@ import { listReferralsOfTutor, TUTOR_REFERRAL_BONUS_CENTS, TUTOR_REFERRAL_QUALIF
 import { tutorNavItems } from "@/lib/tutorNav";
 import { formatBookingTime } from "@/lib/utils";
 import { getTutorExperience, TUTOR_JOURNEY_STEPS } from "@/lib/tutorExperience";
+import { missingApplicationDocuments } from "@/services/tutorApplicationWorkflow";
 import type { TutorApplicationStatus } from "@/generated/prisma/enums";
 
 const statusBadgeVariant = (status: TutorApplicationStatus) =>
@@ -68,20 +69,27 @@ export default async function TutorDashboardPage({ params }: { params: Promise<{
         where: { tutorProfileId: tutorProfile.id, type: "WORK_AUTHORIZATION", status: { in: ["UPLOADED", "PENDING_REVIEW", "APPROVED"] } },
       })
     : 0;
+  // ONBOARD1 — documents are only asked for once the online interview is next.
+  const documentsNotYetDue = ["DRAFT", "TRAINING_REQUIRED", "TRAINING_COMPLETED", "EXAM_REQUIRED"].includes(status);
   const workAuthorizationMissing =
-    status !== "DRAFT" &&
+    !documentsNotYetDue &&
     (!tutorProfile?.workAuthorizationStatus || tutorProfile.workAuthorizationStatus === "NOT_AUTHORIZED" || workAuthorizationProofs === 0);
 
   if (status !== "APPROVED") {
     // TUTOR-AUTO1 — the journey is built from what the candidate has actually
     // done, so the older admin-driven order is still described correctly.
-    const [completedInterviews, passedExamAttempts] = tutorProfile
+    const [completedInterviews, passedExamAttempts, missingDocs] = tutorProfile
       ? await Promise.all([
           db.tutorInterview.count({ where: { tutorProfileId: tutorProfile.id, status: "COMPLETED" } }),
           db.tutorExamAttempt.count({ where: { tutorProfileId: tutorProfile.id, passed: true } }),
+          missingApplicationDocuments(db, tutorProfile.id),
         ])
-      : [0, 0];
-    const experience = getTutorExperience(status, { interviewDone: completedInterviews > 0, examPassed: passedExamAttempts > 0 });
+      : [0, 0, { education: true, workAuthorization: true }];
+    const experience = getTutorExperience(status, {
+      interviewDone: completedInterviews > 0,
+      examPassed: passedExamAttempts > 0,
+      documentsReady: !missingDocs.education && !missingDocs.workAuthorization,
+    });
     const stateKey = `experience.states.${experience.copyKey}` as const;
 
     // PROD-TUTOR-APPLICATION-NOTIFICATIONS1 — a read-only history view over

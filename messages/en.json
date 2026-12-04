@@ -1844,7 +1844,7 @@
         },
         "journeySteps": {
           "profile": "Present your experience, your approach and the subjects you teach.",
-          "documents": "Upload proof of your education; it is checked at the final step.",
+          "documents": "After the exam: upload a transcript or diploma and your right to work in Canada, before the interview.",
           "interview": "Answer the online interview questions out loud.",
           "training": "Take the interactive modules and pass their quizzes.",
           "exam": "Pass the final exam (80%).",
@@ -1853,11 +1853,11 @@
         "states": {
           "DRAFT": {
             "title": "Application in progress",
-            "description": "Complete your profile and upload your documents: the training opens as soon as you submit.",
+            "description": "Complete your profile in three short steps: the training opens as soon as you submit.",
             "actionTitle": "Complete your tutor profile",
-            "actionDescription": "Add your introduction, subjects and levels, then at least one transcript, diploma or degree. Then submit your application.",
+            "actionDescription": "Introduce yourself, choose what you teach, then submit your application. No documents are needed at this stage.",
             "actionCta": "Complete profile",
-            "whatNext": "As soon as you submit, the interactive training opens automatically. Your documents are checked at the final step."
+            "whatNext": "As soon as you submit, the interactive training opens automatically. Documents are only asked for later, before your online interview."
           },
           "SUBMITTED": {
             "title": "Application submitted",

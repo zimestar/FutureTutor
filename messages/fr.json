@@ -1844,7 +1844,7 @@
         },
         "journeySteps": {
           "profile": "Présentez votre expérience, votre approche et les matières enseignées.",
-          "documents": "Téléversez vos preuves de formation ; elles sont vérifiées à l'étape finale.",
+          "documents": "Après l'examen : déposez un relevé ou un diplôme et votre droit de travailler au Canada, avant l'entrevue.",
           "interview": "Répondez à voix haute aux questions de l'entrevue en ligne.",
           "training": "Suivez les modules interactifs et réussissez leurs quiz.",
           "exam": "Réussissez l'examen final (80 %).",
@@ -1853,11 +1853,11 @@
         "states": {
           "DRAFT": {
             "title": "Candidature en préparation",
-            "description": "Complétez votre profil et téléversez vos documents : la formation s'ouvre dès que vous soumettez.",
+            "description": "Complétez votre profil en trois courtes étapes : la formation s'ouvre dès que vous soumettez.",
             "actionTitle": "Complétez votre profil de tuteur",
-            "actionDescription": "Ajoutez votre présentation, vos matières et niveaux, puis au moins un relevé de notes, diplôme ou grade. Soumettez ensuite votre candidature.",
+            "actionDescription": "Présentez-vous, choisissez ce que vous enseignez, puis soumettez votre candidature. Aucun document n'est demandé à cette étape.",
             "actionCta": "Compléter le profil",
-            "whatNext": "Dès la soumission, la formation interactive s'ouvre automatiquement. Vos documents seront vérifiés à l'étape finale."
+            "whatNext": "Dès la soumission, la formation interactive s'ouvre automatiquement. Les documents ne sont demandés que plus tard, avant votre entrevue en ligne."
           },
           "SUBMITTED": {
             "title": "Candidature soumise",
