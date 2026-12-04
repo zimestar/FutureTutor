@@ -112,6 +112,9 @@ export const RATE_LIMITS = {
   // MATCHING-LEADS1 — the public "I can't find a tutor" form (no account needed).
   matchingLeadByEmail: { windowMs: 60 * 60_000, max: 3 } satisfies RateLimitConfig,
   matchingLeadByIp: { windowMs: 60 * 60_000, max: 10 } satisfies RateLimitConfig,
+  // WELCOME-CHAT1 — the public Ika welcome bubble (no account needed).
+  welcomeChatByIp: { windowMs: 60 * 60_000, max: 40 } satisfies RateLimitConfig,
+  welcomeChatContactByIp: { windowMs: 60 * 60_000, max: 5 } satisfies RateLimitConfig,
 } as const;
 
 /** Checks both an identifier-scoped bucket (the primary, non-spoofable gate)

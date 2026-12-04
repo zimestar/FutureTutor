@@ -63,6 +63,12 @@ export interface AnalyticsEventPropertiesMap {
   login_started: { locale?: Locale };
   /** The tutor-search form on /find-tutors was submitted. Never the free-text query itself — level/mode are closed enums. */
   search_started: { locale?: Locale; level?: string; mode?: string };
+  /** WELCOME-CHAT1 — the Ika welcome bubble was opened (from the bubble itself or the 8-second greeting). */
+  welcome_chat_opened: { locale?: Locale; trigger: "bubble" | "greeting" };
+  /** A visitor sent a question to the welcome bubble. Never the question text. */
+  welcome_chat_message_sent: { locale?: Locale; user_intent?: UserIntent };
+  /** A visitor left their email for the team to answer. */
+  welcome_chat_contact_left: { locale?: Locale; user_intent?: UserIntent };
 }
 
 export type AnalyticsEventName = keyof AnalyticsEventPropertiesMap;

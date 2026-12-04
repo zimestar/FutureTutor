@@ -9,6 +9,7 @@ import { Footer } from "@/components/marketing/Footer";
 import { HomeHowItWorks, HomeParents, HomePricing, HomeResources, HomeSafety } from "@/components/marketing/HomeSections";
 import { HomeClassroom, HomeFounders, HomePlatform, HomeRoles, HomeVoices } from "@/components/marketing/HomeShowcase";
 import { PublicTabBar } from "@/components/app/PublicTabBar";
+import { WelcomeChat } from "@/components/marketing/WelcomeChat";
 import { PromoVideoSection } from "@/components/marketing/PromoVideoSection";
 import { Section } from "@/components/ui/Section";
 import { Link } from "@/i18n/navigation";
@@ -107,6 +108,7 @@ export default async function Home({
       </main>
       <Footer />
       <PublicTabBar />
+      <WelcomeChat />
     </>
   );
 }

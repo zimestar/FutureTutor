@@ -6275,5 +6275,67 @@
       "play": "Lancer la vidéo",
       "videoTitle": "Enseigner sur FutureTutor : enseignez ce que vous savez"
     }
+  },
+  "welcomeChat": {
+    "open": "Discuter avec Ika",
+    "close": "Fermer la conversation",
+    "dismiss": "Masquer le message",
+    "title": "Ika, FutureTutor",
+    "subtitle": "Répond en quelques secondes",
+    "intro": "Bonjour, je suis Ika ! Je peux vous aider à trouver un tuteur, à devenir tuteur ou à comprendre comment fonctionne FutureTutor.",
+    "greeting": {
+      "title": "Bonjour ! 👋",
+      "body": "Puis-je vous aider à trouver un tuteur, ou à devenir tuteur ?"
+    },
+    "starters": {
+      "find_tutor": {
+        "label": "Trouver un tuteur",
+        "hint": "Matières, niveaux, en ligne ou en personne",
+        "question": "Je cherche un tuteur. Comment ça fonctionne ?"
+      },
+      "become_tutor": {
+        "label": "Devenir tuteur",
+        "hint": "Conditions, étapes et rémunération",
+        "question": "J'aimerais devenir tuteur. Quelles sont les étapes ?"
+      },
+      "learn_more": {
+        "label": "Tarifs et fonctionnement",
+        "hint": "Prix, paiement, sécurité",
+        "question": "Comment fonctionnent les tarifs et le paiement ?"
+      }
+    },
+    "placeholder": "Écrivez votre question…",
+    "send": "Envoyer",
+    "typing": "Ika écrit…",
+    "disclaimer": "Ika est une IA : elle peut se tromper.",
+    "talkToTeam": "Écrire à l'équipe",
+    "unavailable": "Je ne suis pas disponible pour l'instant, mais l'équipe vous répond par courriel. Laissez-nous votre adresse ci-dessous.",
+    "rateLimited": "Vous avez posé beaucoup de questions d'un coup. L'équipe peut vous répondre directement par courriel.",
+    "tooLong": "Cette conversation est devenue longue : l'équipe peut prendre le relais par courriel.",
+    "error": "Oups, je n'ai pas pu répondre. Réessayez, ou laissez votre courriel à l'équipe.",
+    "contact": {
+      "title": "Écrire à l'équipe",
+      "body": "Laissez votre courriel : une vraie personne vous répond, en général dans la journée.",
+      "name": "Votre prénom (facultatif)",
+      "email": "Votre courriel",
+      "message": "Votre question",
+      "send": "Envoyer à l'équipe",
+      "sending": "Envoi…",
+      "error": "L'envoi a échoué. Vérifiez votre courriel, ou écrivez-nous à bonjour@futuretutor.ca.",
+      "sentTitle": "Merci, c'est envoyé !",
+      "sentBody": "L'équipe FutureTutor vous répond par courriel, en général dans la journée.",
+      "privacy": "Nous utilisons votre courriel uniquement pour vous répondre.",
+      "privacyLink": "Confidentialité"
+    },
+    "pages": {
+      "find-tutors": "Voir les tuteurs",
+      "signup": "Créer un compte gratuit",
+      "pricing": "Voir les tarifs",
+      "how-it-works": "Comment ça marche",
+      "safety": "Sécurité",
+      "online-classroom": "La classe en ligne",
+      "become-a-tutor": "Devenir tuteur",
+      "contact": "Nous joindre"
+    }
   }
 }

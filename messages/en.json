@@ -6275,5 +6275,67 @@
       "play": "Play the video",
       "videoTitle": "Teaching on FutureTutor: teach what you know"
     }
+  },
+  "welcomeChat": {
+    "open": "Chat with Ika",
+    "close": "Close the chat",
+    "dismiss": "Hide the message",
+    "title": "Ika, FutureTutor",
+    "subtitle": "Replies in seconds",
+    "intro": "Hi, I'm Ika! I can help you find a tutor, become a tutor, or understand how FutureTutor works.",
+    "greeting": {
+      "title": "Hi there! 👋",
+      "body": "Can I help you find a tutor, or become one?"
+    },
+    "starters": {
+      "find_tutor": {
+        "label": "Find a tutor",
+        "hint": "Subjects, levels, online or in person",
+        "question": "I'm looking for a tutor. How does it work?"
+      },
+      "become_tutor": {
+        "label": "Become a tutor",
+        "hint": "Requirements, steps and pay",
+        "question": "I'd like to become a tutor. What are the steps?"
+      },
+      "learn_more": {
+        "label": "Pricing and how it works",
+        "hint": "Prices, payment, safety",
+        "question": "How do pricing and payment work?"
+      }
+    },
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "typing": "Ika is typing…",
+    "disclaimer": "Ika is an AI and can make mistakes.",
+    "talkToTeam": "Message the team",
+    "unavailable": "I'm not available right now, but the team will answer by email. Leave your address below.",
+    "rateLimited": "That's a lot of questions at once. The team can answer you directly by email.",
+    "tooLong": "This conversation is getting long: the team can take over by email.",
+    "error": "Sorry, I couldn't answer. Try again, or leave your email for the team.",
+    "contact": {
+      "title": "Message the team",
+      "body": "Leave your email: a real person will reply, usually within the day.",
+      "name": "Your first name (optional)",
+      "email": "Your email",
+      "message": "Your question",
+      "send": "Send to the team",
+      "sending": "Sending…",
+      "error": "Sending failed. Check your email address, or write to bonjour@futuretutor.ca.",
+      "sentTitle": "Thanks, it's sent!",
+      "sentBody": "The FutureTutor team will reply by email, usually within the day.",
+      "privacy": "We only use your email to reply to you.",
+      "privacyLink": "Privacy"
+    },
+    "pages": {
+      "find-tutors": "See tutors",
+      "signup": "Create a free account",
+      "pricing": "See pricing",
+      "how-it-works": "How it works",
+      "safety": "Safety",
+      "online-classroom": "The online classroom",
+      "become-a-tutor": "Become a tutor",
+      "contact": "Contact us"
+    }
   }
 }
