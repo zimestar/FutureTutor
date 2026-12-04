@@ -504,94 +504,109 @@
   {
    "icon": "compass",
    "visual": "A five-step timeline; Training glows",
-   "line": "After this training come the final exam, a short online interview, then the approval of your profile.",
+   "line": "After this training come the final exam, uploading your documents, a short online interview, then the approval of your profile.",
    "audio": "capsules/welcome/en/6.mp3",
-   "duration": 7.105,
+   "duration": 8.359,
    "words": [
     {
      "text": "After",
      "start": 0,
-     "end": 0.36
+     "end": 0.325
     },
     {
      "text": "this",
-     "start": 0.406,
-     "end": 0.546
+     "start": 0.395,
+     "end": 0.534
     },
     {
      "text": "training",
-     "start": 0.615,
-     "end": 0.94
+     "start": 0.604,
+     "end": 0.894
     },
     {
      "text": "come",
-     "start": 1.01,
-     "end": 1.173
+     "start": 0.94,
+     "end": 1.091
     },
     {
      "text": "the",
-     "start": 1.196,
-     "end": 1.265
+     "start": 1.126,
+     "end": 1.196
     },
     {
      "text": "final",
-     "start": 1.335,
-     "end": 1.672
+     "start": 1.231,
+     "end": 1.544
     },
     {
      "text": "exam,",
-     "start": 1.741,
-     "end": 2.368
+     "start": 1.614,
+     "end": 2.241
     },
     {
-     "text": "a",
-     "start": 2.728,
-     "end": 2.81
-    },
-    {
-     "text": "short",
-     "start": 2.914,
-     "end": 3.251
-    },
-    {
-     "text": "online",
-     "start": 3.344,
-     "end": 3.889
-    },
-    {
-     "text": "interview,",
-     "start": 3.924,
-     "end": 4.528
-    },
-    {
-     "text": "then",
-     "start": 4.841,
-     "end": 4.992
-    },
-    {
-     "text": "the",
-     "start": 5.039,
-     "end": 5.108
-    },
-    {
-     "text": "approval",
-     "start": 5.143,
-     "end": 5.561
-    },
-    {
-     "text": "of",
-     "start": 5.608,
-     "end": 5.654
+     "text": "uploading",
+     "start": 2.601,
+     "end": 3.053
     },
     {
      "text": "your",
-     "start": 5.7,
-     "end": 5.805
+     "start": 3.088,
+     "end": 3.193
+    },
+    {
+     "text": "documents,",
+     "start": 3.239,
+     "end": 3.994
+    },
+    {
+     "text": "a",
+     "start": 4.191,
+     "end": 4.272
+    },
+    {
+     "text": "short",
+     "start": 4.365,
+     "end": 4.609
+    },
+    {
+     "text": "online",
+     "start": 4.679,
+     "end": 5.097
+    },
+    {
+     "text": "interview,",
+     "start": 5.143,
+     "end": 5.735
+    },
+    {
+     "text": "then",
+     "start": 5.968,
+     "end": 6.142
+    },
+    {
+     "text": "the",
+     "start": 6.188,
+     "end": 6.258
+    },
+    {
+     "text": "approval",
+     "start": 6.293,
+     "end": 6.711
+    },
+    {
+     "text": "of",
+     "start": 6.78,
+     "end": 6.827
+    },
+    {
+     "text": "your",
+     "start": 6.896,
+     "end": 7.001
     },
     {
      "text": "profile.",
-     "start": 5.851,
-     "end": 7.105
+     "start": 7.047,
+     "end": 8.359
     }
    ]
   },

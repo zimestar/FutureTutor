@@ -34,8 +34,8 @@ export const CAPSULE_EXTRAS: Record<string, Record<number, SceneExtra>> = {
     5: {
       style: "steps",
       chips: {
-        fr: [c("Formation", "formation"), c("Examen", "examen"), c("Entrevue", "entrevue"), c("Validation", "validation")],
-        en: [c("Training", "training"), c("Exam", "exam"), c("Interview", "interview"), c("Approval", "approval")],
+        fr: [c("Examen", "examen"), c("Documents", "documents"), c("Entrevue", "entrevue"), c("Validation", "validation")],
+        en: [c("Exam", "exam"), c("Documents", "documents"), c("Interview", "interview"), c("Approval", "approval")],
       },
     },
     6: {
@@ -44,7 +44,7 @@ export const CAPSULE_EXTRAS: Record<string, Record<number, SceneExtra>> = {
     },
   },
   platform: {
-    1: { style: "pills", chips: { fr: [c("Exact", "exact"), c("Clair", "clair"), c("Donne envie", "envie")], en: [c("Accurate", "accurate"), c("Clear", "clear"), c("Inviting", "inviting")] } },
+    1: { style: "pills", chips: { fr: [c("Vraie photo", "photo"), c("Titre précis", "titre"), c("Bonnes matières", "matières")], en: [c("Real photo", "photo"), c("Precise headline", "headline"), c("Right subjects", "subjects")] } },
     2: { style: "pills", chips: { fr: [c("Disponibilités à jour", "jour")], en: [c("Up-to-date availability", "date")] } },
     3: { style: "steps", chips: { fr: [c("Demande", "demande"), c("Invitation", "invitons"), c("Le premier accepte", "premier")], en: [c("Request", "request"), c("Invitation", "invite"), c("First to accept", "first")] } },
     4: {
@@ -56,6 +56,7 @@ export const CAPSULE_EXTRAS: Record<string, Record<number, SceneExtra>> = {
     },
     5: { style: "pills", chips: { fr: [c("Messagerie FutureTutor", "messagerie")], en: [c("FutureTutor messaging", "messaging")] } },
     6: { style: "steps", chips: { fr: [c("Rémunération affichée", "affichée"), c("Acceptation", "acceptiez"), c("Versement Stripe", "stripe")], en: [c("Pay shown", "shown"), c("You accept", "accept"), c("Stripe payout", "stripe")] } },
+    7: { style: "pills", chips: { fr: [c("1 à 5 étoiles", "étoiles"), c("Visible sur votre profil", "profil")], en: [c("1 to 5 stars", "stars"), c("Shown on your profile", "profile")] } },
   },
   safety: {
     0: { style: "pills", chips: { fr: [c("La sécurité d'abord", "sécurité")], en: [c("Safety first", "safety")] } },

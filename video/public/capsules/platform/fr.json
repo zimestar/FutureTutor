@@ -103,109 +103,144 @@
   {
    "icon": "user",
    "visual": "Zoom on the profile: photo, title, subjects",
-   "line": "Tout commence par votre profil. C'est lui que voient les familles : il doit être exact, clair et donner envie.",
+   "line": "Tout commence par votre profil. C'est lui que voient les familles : une vraie photo, un titre précis et les bonnes matières. Un profil complet inspire confiance.",
    "audio": "capsules/platform/fr/2.mp3",
-   "duration": 6.78,
+   "duration": 10.124,
    "words": [
     {
      "text": "Tout",
      "start": 0,
-     "end": 0.197
+     "end": 0.244
     },
     {
      "text": "commence",
-     "start": 0.221,
-     "end": 0.731
+     "start": 0.267,
+     "end": 0.65
     },
     {
      "text": "par",
-     "start": 0.824,
-     "end": 1.022
+     "start": 0.685,
+     "end": 0.813
     },
     {
      "text": "votre",
-     "start": 1.068,
-     "end": 1.312
+     "start": 0.859,
+     "end": 1.115
     },
     {
      "text": "profil.",
-     "start": 1.358,
-     "end": 1.962
+     "start": 1.161,
+     "end": 1.834
     },
     {
      "text": "C'est",
-     "start": 2.159,
-     "end": 2.368
+     "start": 2.101,
+     "end": 2.334
     },
     {
      "text": "lui",
-     "start": 2.392,
-     "end": 2.496
+     "start": 2.357,
+     "end": 2.508
     },
     {
      "text": "que",
-     "start": 2.543,
-     "end": 2.647
+     "start": 2.554,
+     "end": 2.659
     },
     {
      "text": "voient",
-     "start": 2.682,
-     "end": 3.053
+     "start": 2.728,
+     "end": 2.949
     },
     {
      "text": "les",
-     "start": 3.077,
-     "end": 3.158
+     "start": 2.972,
+     "end": 3.065
     },
     {
      "text": "familles",
-     "start": 3.181,
-     "end": 3.669
+     "start": 3.1,
+     "end": 3.622
     },
     {
      "text": ":",
-     "start": 3.692,
-     "end": 3.762
+     "start": 3.657,
+     "end": 3.68
     },
     {
-     "text": "il",
-     "start": 3.924,
-     "end": 4.029
+     "text": "une",
+     "start": 3.808,
+     "end": 3.959
     },
     {
-     "text": "doit",
-     "start": 4.063,
-     "end": 4.226
+     "text": "vraie",
+     "start": 3.982,
+     "end": 4.191
     },
     {
-     "text": "être",
-     "start": 4.307,
-     "end": 4.458
+     "text": "photo,",
+     "start": 4.214,
+     "end": 4.702
     },
     {
-     "text": "exact,",
-     "start": 4.481,
-     "end": 5.05
+     "text": "un",
+     "start": 4.748,
+     "end": 4.865
     },
     {
-     "text": "clair",
-     "start": 5.248,
-     "end": 5.677
+     "text": "titre",
+     "start": 4.911,
+     "end": 5.213
+    },
+    {
+     "text": "précis",
+     "start": 5.259,
+     "end": 5.747
     },
     {
      "text": "et",
-     "start": 5.782,
-     "end": 5.921
+     "start": 5.817,
+     "end": 5.944
     },
     {
-     "text": "donner",
-     "start": 5.956,
-     "end": 6.235
+     "text": "les",
+     "start": 5.979,
+     "end": 6.072
     },
     {
-     "text": "envie.",
-     "start": 6.281,
-     "end": 6.78
+     "text": "bonnes",
+     "start": 6.107,
+     "end": 6.327
+    },
+    {
+     "text": "matières.",
+     "start": 6.351,
+     "end": 6.989
+    },
+    {
+     "text": "Un",
+     "start": 7.477,
+     "end": 7.605
+    },
+    {
+     "text": "profil",
+     "start": 7.651,
+     "end": 8.022
+    },
+    {
+     "text": "complet",
+     "start": 8.092,
+     "end": 8.58
+    },
+    {
+     "text": "inspire",
+     "start": 8.649,
+     "end": 9.102
+    },
+    {
+     "text": "confiance.",
+     "start": 9.125,
+     "end": 10.124
     }
    ]
   },
@@ -633,119 +668,248 @@
   {
    "icon": "wallet",
    "visual": "Coins dropping into a Stripe piggy bank",
-   "line": "Enfin, vos versements : votre rémunération est affichée avant que vous acceptiez, et elle vous est versée par Stripe après la séance.",
+   "line": "Côté versements, votre rémunération est affichée avant que vous acceptiez, et elle vous est versée par Stripe après la séance.",
    "audio": "capsules/platform/fr/7.mp3",
-   "duration": 7.477,
+   "duration": 6.92,
    "words": [
     {
-     "text": "Enfin,",
+     "text": "Côté",
      "start": 0,
-     "end": 0.383
+     "end": 0.302
     },
     {
-     "text": "vos",
-     "start": 0.406,
-     "end": 0.511
-    },
-    {
-     "text": "versements",
-     "start": 0.546,
-     "end": 1.091
-    },
-    {
-     "text": ":",
-     "start": 1.138,
-     "end": 1.184
+     "text": "versements,",
+     "start": 0.337,
+     "end": 0.964
     },
     {
      "text": "votre",
-     "start": 1.347,
-     "end": 1.625
+     "start": 1.091,
+     "end": 1.382
     },
     {
      "text": "rémunération",
-     "start": 1.707,
-     "end": 2.415
+     "start": 1.451,
+     "end": 2.183
     },
     {
      "text": "est",
-     "start": 2.461,
-     "end": 2.531
+     "start": 2.229,
+     "end": 2.299
     },
     {
      "text": "affichée",
-     "start": 2.601,
-     "end": 2.984
+     "start": 2.368,
+     "end": 2.752
     },
     {
      "text": "avant",
-     "start": 3.007,
-     "end": 3.228
+     "start": 2.775,
+     "end": 2.984
     },
     {
      "text": "que",
-     "start": 3.262,
-     "end": 3.344
+     "start": 3.007,
+     "end": 3.1
     },
     {
      "text": "vous",
-     "start": 3.379,
-     "end": 3.506
+     "start": 3.146,
+     "end": 3.274
     },
     {
      "text": "acceptiez,",
-     "start": 3.553,
-     "end": 4.145
+     "start": 3.32,
+     "end": 3.866
     },
     {
      "text": "et",
-     "start": 4.377,
-     "end": 4.493
+     "start": 4.098,
+     "end": 4.214
     },
     {
      "text": "elle",
-     "start": 4.528,
-     "end": 4.632
+     "start": 4.238,
+     "end": 4.342
     },
     {
      "text": "vous",
-     "start": 4.656,
-     "end": 4.795
+     "start": 4.365,
+     "end": 4.493
     },
     {
      "text": "est",
-     "start": 4.865,
-     "end": 4.934
+     "start": 4.54,
+     "end": 4.609
     },
     {
      "text": "versée",
-     "start": 5.004,
-     "end": 5.515
+     "start": 4.632,
+     "end": 4.934
     },
     {
      "text": "par",
-     "start": 5.561,
-     "end": 5.735
+     "start": 4.957,
+     "end": 5.097
     },
     {
      "text": "Stripe",
-     "start": 5.759,
-     "end": 6.188
+     "start": 5.12,
+     "end": 5.538
     },
     {
      "text": "après",
-     "start": 6.223,
-     "end": 6.56
+     "start": 5.573,
+     "end": 5.921
     },
     {
      "text": "la",
-     "start": 6.583,
-     "end": 6.653
+     "start": 5.944,
+     "end": 6.014
     },
     {
      "text": "séance.",
-     "start": 6.699,
-     "end": 7.477
+     "start": 6.084,
+     "end": 6.92
+    }
+   ]
+  },
+  {
+   "icon": "star",
+   "visual": "Five stars light up one by one above a tutor card",
+   "line": "Et après chaque séance, les familles vous notent de une à cinq étoiles. Ces notes s'affichent sur votre profil : c'est votre meilleure carte de visite.",
+   "audio": "capsules/platform/fr/8.mp3",
+   "duration": 8.591,
+   "words": [
+    {
+     "text": "Et",
+     "start": 0,
+     "end": 0.197
+    },
+    {
+     "text": "après",
+     "start": 0.221,
+     "end": 0.476
+    },
+    {
+     "text": "chaque",
+     "start": 0.499,
+     "end": 0.72
+    },
+    {
+     "text": "séance,",
+     "start": 0.743,
+     "end": 1.207
+    },
+    {
+     "text": "les",
+     "start": 1.44,
+     "end": 1.556
+    },
+    {
+     "text": "familles",
+     "start": 1.591,
+     "end": 1.939
+    },
+    {
+     "text": "vous",
+     "start": 1.962,
+     "end": 2.09
+    },
+    {
+     "text": "notent",
+     "start": 2.113,
+     "end": 2.473
+    },
+    {
+     "text": "de",
+     "start": 2.601,
+     "end": 2.682
+    },
+    {
+     "text": "une",
+     "start": 2.775,
+     "end": 2.949
+    },
+    {
+     "text": "à",
+     "start": 2.972,
+     "end": 2.995
+    },
+    {
+     "text": "cinq",
+     "start": 3.042,
+     "end": 3.228
+    },
+    {
+     "text": "étoiles.",
+     "start": 3.309,
+     "end": 3.866
+    },
+    {
+     "text": "Ces",
+     "start": 4.098,
+     "end": 4.261
+    },
+    {
+     "text": "notes",
+     "start": 4.307,
+     "end": 4.551
+    },
+    {
+     "text": "s'affichent",
+     "start": 4.644,
+     "end": 5.143
+    },
+    {
+     "text": "sur",
+     "start": 5.166,
+     "end": 5.306
+    },
+    {
+     "text": "votre",
+     "start": 5.341,
+     "end": 5.596
+    },
+    {
+     "text": "profil",
+     "start": 5.642,
+     "end": 6.13
+    },
+    {
+     "text": ":",
+     "start": 6.223,
+     "end": 6.269
+    },
+    {
+     "text": "c'est",
+     "start": 6.467,
+     "end": 6.653
+    },
+    {
+     "text": "votre",
+     "start": 6.676,
+     "end": 6.943
+    },
+    {
+     "text": "meilleure",
+     "start": 7.036,
+     "end": 7.349
+    },
+    {
+     "text": "carte",
+     "start": 7.372,
+     "end": 7.686
+    },
+    {
+     "text": "de",
+     "start": 7.732,
+     "end": 7.814
+    },
+    {
+     "text": "visite.",
+     "start": 7.86,
+     "end": 8.591
     }
    ]
   }

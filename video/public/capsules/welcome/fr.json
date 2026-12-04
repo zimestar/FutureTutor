@@ -579,94 +579,119 @@
   {
    "icon": "compass",
    "visual": "A five-step timeline; Training glows",
-   "line": "Après cette formation viennent l'examen final, une courte entrevue en ligne, puis la validation de votre profil.",
+   "line": "Après cette formation viennent l'examen final, le dépôt de vos documents, une courte entrevue en ligne, puis la validation de votre profil.",
    "audio": "capsules/welcome/fr/6.mp3",
-   "duration": 6.548,
+   "duration": 8.22,
    "words": [
     {
      "text": "Après",
      "start": 0,
-     "end": 0.36
+     "end": 0.337
     },
     {
      "text": "cette",
-     "start": 0.383,
-     "end": 0.569
+     "start": 0.36,
+     "end": 0.534
     },
     {
      "text": "formation",
-     "start": 0.592,
-     "end": 1.219
+     "start": 0.557,
+     "end": 1.08
     },
     {
      "text": "viennent",
-     "start": 1.312,
-     "end": 1.625
+     "start": 1.161,
+     "end": 1.451
     },
     {
      "text": "l'examen",
-     "start": 1.695,
-     "end": 2.148
+     "start": 1.521,
+     "end": 1.997
     },
     {
      "text": "final,",
-     "start": 2.183,
-     "end": 2.717
+     "start": 2.067,
+     "end": 2.589
     },
     {
-     "text": "une",
-     "start": 2.763,
-     "end": 2.926
+     "text": "le",
+     "start": 2.67,
+     "end": 2.786
     },
     {
-     "text": "courte",
-     "start": 2.961,
-     "end": 3.204
-    },
-    {
-     "text": "entrevue",
-     "start": 3.228,
-     "end": 3.715
-    },
-    {
-     "text": "en",
-     "start": 3.738,
-     "end": 3.796
-    },
-    {
-     "text": "ligne,",
-     "start": 3.831,
-     "end": 4.18
-    },
-    {
-     "text": "puis",
-     "start": 4.447,
-     "end": 4.621
-    },
-    {
-     "text": "la",
-     "start": 4.644,
-     "end": 4.702
-    },
-    {
-     "text": "validation",
-     "start": 4.772,
-     "end": 5.364
+     "text": "dépôt",
+     "start": 2.833,
+     "end": 3.111
     },
     {
      "text": "de",
-     "start": 5.399,
-     "end": 5.457
+     "start": 3.135,
+     "end": 3.193
+    },
+    {
+     "text": "vos",
+     "start": 3.228,
+     "end": 3.332
+    },
+    {
+     "text": "documents,",
+     "start": 3.367,
+     "end": 4.005
+    },
+    {
+     "text": "une",
+     "start": 4.075,
+     "end": 4.214
+    },
+    {
+     "text": "courte",
+     "start": 4.249,
+     "end": 4.516
+    },
+    {
+     "text": "entrevue",
+     "start": 4.54,
+     "end": 5.039
+    },
+    {
+     "text": "en",
+     "start": 5.062,
+     "end": 5.143
+    },
+    {
+     "text": "ligne,",
+     "start": 5.19,
+     "end": 5.608
+    },
+    {
+     "text": "puis",
+     "start": 5.875,
+     "end": 6.084
+    },
+    {
+     "text": "la",
+     "start": 6.107,
+     "end": 6.165
+    },
+    {
+     "text": "validation",
+     "start": 6.235,
+     "end": 6.873
+    },
+    {
+     "text": "de",
+     "start": 6.92,
+     "end": 6.978
     },
     {
      "text": "votre",
-     "start": 5.492,
-     "end": 5.747
+     "start": 7.012,
+     "end": 7.268
     },
     {
      "text": "profil.",
-     "start": 5.793,
-     "end": 6.548
+     "start": 7.314,
+     "end": 8.22
     }
    ]
   },
