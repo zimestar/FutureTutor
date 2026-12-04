@@ -124,3 +124,121 @@ export async function listSessionsAwaitingReview(actorUserId: string, studentPro
   }
   return result;
 }
+
+/** RATINGS1 — the rating email goes out this long after the session ends… */
+export const REVIEW_REQUEST_DELAY_MS = 2 * 60 * 60 * 1000;
+/** …and only for sessions that ended within this window (no stale asks). */
+export const REVIEW_REQUEST_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+export interface ReviewRequestDeps {
+  sendEmail?: (params: { to: string; subject: string; html: string; text: string }) => Promise<{ providerMessageId: string | null }>;
+  baseUrl?: string;
+  now?: Date;
+  limit?: number;
+}
+
+/**
+ * RATINGS1 — once per completed session and per person allowed to rate it
+ * (active guardian of a managed child, or the self-managed student), an
+ * in-app notification plus one email asking for stars. The in-app row's
+ * unique dedupeKey is the claim: only the tick that creates it sends the
+ * email, so repeated or overlapping ticks never send twice. Fail-safe: an
+ * email failure is logged, never rethrown (the in-app ask stays).
+ */
+export async function sweepReviewRequests(deps: ReviewRequestDeps = {}) {
+  const now = deps.now ?? new Date();
+  const [{ resolveBookingEmailBaseUrl }, { buildReviewRequestEmailContent }, { createEmailTranslator, resolveEmailLocale }, { formatBookingTime }, { schedulePushDispatch }] =
+    await Promise.all([
+      import("@/lib/email/resolveBookingEmailBaseUrl"),
+      import("@/lib/email/reviewRequestEmailContent"),
+      import("@/lib/email/emailTranslation"),
+      import("@/lib/utils"),
+      import("@/lib/notify"),
+    ]);
+  const baseUrl = resolveBookingEmailBaseUrl(deps.baseUrl);
+  if (!baseUrl) return { sent: 0, failed: 0 };
+  const sendEmail = deps.sendEmail ?? (await import("@/lib/email/sendSessionNotificationEmail")).resolveSendSessionNotificationEmail();
+
+  const candidates = await db.booking.findMany({
+    where: {
+      endAt: { gte: new Date(now.getTime() - REVIEW_REQUEST_WINDOW_MS), lte: new Date(now.getTime() - REVIEW_REQUEST_DELAY_MS) },
+      review: null,
+      session: { status: "COMPLETED" },
+    },
+    select: {
+      id: true,
+      startAt: true,
+      timezone: true,
+      studentProfileId: true,
+      subject: { select: { slug: true } },
+      tutorProfile: { select: { user: { select: { name: true } } } },
+      studentProfile: {
+        select: {
+          firstName: true,
+          userId: true,
+          managementMode: true,
+          parentRelationships: { where: { status: "ACTIVE" }, select: { parentProfile: { select: { userId: true } } } },
+        },
+      },
+    },
+    orderBy: { endAt: "asc" },
+    take: deps.limit ?? 50,
+  });
+
+  let sent = 0;
+  let failed = 0;
+  for (const booking of candidates) {
+    const student = booking.studentProfile;
+    const possible =
+      student.managementMode === "GUARDIAN_MANAGED"
+        ? student.parentRelationships.map((r) => r.parentProfile.userId)
+        : student.userId
+          ? [student.userId]
+          : [];
+
+    for (const userId of new Set(possible)) {
+      if (!(await resolveStudentCapabilities(db, userId, booking.studentProfileId)).canPayForStudent) continue;
+      const user = await db.user.findUnique({ where: { id: userId }, select: { name: true, email: true, preferredLocale: true, deactivatedAt: true } });
+      if (!user || user.deactivatedAt || !user.email) continue;
+
+      const locale = resolveEmailLocale(user.preferredLocale);
+      const tutorFirstName = booking.tutorProfile.user.name?.split(" ")[0] ?? "";
+      const claimed = await db.notification.createMany({
+        data: [
+          {
+            userId,
+            type: "review.request",
+            title: locale === "fr" ? `Comment s'est passée la séance avec ${tutorFirstName} ?` : `How was the session with ${tutorFirstName}?`,
+            body: locale === "fr" ? "Donnez une note en étoiles : ça prend 10 secondes." : "Leave a star rating: it takes 10 seconds.",
+            channel: "IN_APP",
+            metadata: { bookingId: booking.id },
+            dedupeKey: `review-request:${booking.id}:${userId}`,
+          },
+        ],
+        skipDuplicates: true,
+      });
+      if (claimed.count === 0) continue;
+      schedulePushDispatch();
+
+      try {
+        const content = buildReviewRequestEmailContent({
+          locale,
+          recipientFirstName: user.name?.split(" ")[0] ?? "",
+          tutorFirstName,
+          learnerFirstName: student.firstName,
+          recipientIsLearner: student.userId === userId,
+          subjectLabel: createEmailTranslator(locale, "subjects.items")(booking.subject.slug),
+          whenLabel: formatBookingTime(booking.startAt, booking.timezone, locale),
+          bookingId: booking.id,
+          baseUrl,
+        });
+        await sendEmail({ to: user.email, ...content });
+        sent += 1;
+      } catch (error) {
+        failed += 1;
+        console.error("[reviews] request email failed", booking.id, error instanceof Error ? error.message : String(error));
+      }
+    }
+  }
+  return { sent, failed };
+}

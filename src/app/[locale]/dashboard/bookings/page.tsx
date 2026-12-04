@@ -29,10 +29,14 @@ const LOCATION_RELEVANT_STATUSES = new Set(["DRAFT", "PENDING_PAYMENT", "CONFIRM
 
 export default async function StudentBookingsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ rate?: string; stars?: string }>;
 }) {
   const { locale } = await params;
+  // RATINGS1 — the rating email links here with the star that was tapped.
+  const { rate: rateBookingId, stars: starsParam } = await searchParams;
   setRequestLocale(locale);
 
   const session = await auth();
@@ -216,7 +220,7 @@ export default async function StudentBookingsPage({
                         canRateByStudent.get(booking.studentProfileId) &&
                         now.getTime() - booking.endAt.getTime() <= reviewWindowMs && (
                           <div id={`rate-${booking.id}`} className="w-full scroll-mt-24">
-                            <RateSessionForm bookingId={booking.id} tutorFirstName={booking.tutorProfile.user.name?.split(" ")[0] ?? ""} />
+                            <RateSessionForm bookingId={booking.id} tutorFirstName={booking.tutorProfile.user.name?.split(" ")[0] ?? ""} initialRating={rateBookingId === booking.id ? Number(starsParam) || 0 : 0} />
                           </div>
                         )}
                     </div>

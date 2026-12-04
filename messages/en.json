@@ -1,4 +1,18 @@
 {
+  "reviewRequestEmail": {
+    "subject": "How was your session with {tutor}?",
+    "preheader": "One tap on a star: it takes 10 seconds.",
+    "heading": "How did the session go?",
+    "greeting": "Hello {name},",
+    "greetingNoName": "Hello,",
+    "introParent": "{learner} just had a {subject} session with {tutor}. How did it go?",
+    "introSelf": "You just had a {subject} session with {tutor}. How did it go?",
+    "tapStar": "Tap a star to rate the session",
+    "starTitle": "{count, plural, one {# star} other {# stars}}",
+    "why": "Your rating helps other families choose their tutor and helps {tutor} improve. You can add a private comment for our team.",
+    "cta": "Rate the session",
+    "footer": "You are receiving this email because a session booked on FutureTutor was completed. FutureTutor · futuretutor.ca"
+  },
   "reviews": {
     "prompt": "How was your session with {name}?",
     "starsLabel": "Your rating, from 1 to 5 stars",

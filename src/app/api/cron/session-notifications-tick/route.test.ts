@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
 // CAMPAIGNS1 — scheduled email campaigns ride on this tick.
 vi.mock("@/services/emailCampaigns", () => ({ processDueCampaigns: mocks.processDueCampaigns }));
 vi.mock("@/services/sessionReports", () => ({ sendSessionReportReminders: vi.fn().mockResolvedValue({ reminded: 0 }) }));
+vi.mock("@/services/tutorReviews", () => ({ sweepReviewRequests: vi.fn().mockResolvedValue({ sent: 0, failed: 0 }) }));
 vi.mock("@/services/webPush", () => ({ dispatchPendingPushNotifications: vi.fn().mockResolvedValue({ notifications: 0, sent: 0, configured: true }) }));
 
 vi.mock("@/services/sessionNotifications", () => ({
@@ -76,7 +77,7 @@ describe("POST /api/cron/session-notifications-tick", () => {
     expect(mocks.dispatchSessionNotificationsAfterCommit).toHaveBeenCalledWith("booking-1");
     expect(mocks.dispatchSessionNotificationsAfterCommit).toHaveBeenCalledWith("booking-2");
     const body = await response.json();
-    expect(body).toEqual({ ok: true, reminders: { bookingsTouched: 2 }, campaigns: { campaigns: 0, sent: 0, failed: 0 }, sessionReports: { reminded: 0 }, push: { notifications: 0, sent: 0, configured: true } });
+    expect(body).toEqual({ ok: true, reminders: { bookingsTouched: 2 }, campaigns: { campaigns: 0, sent: 0, failed: 0 }, sessionReports: { reminded: 0 }, push: { notifications: 0, sent: 0, configured: true }, reviewRequests: { sent: 0, failed: 0 } });
     expect(mocks.processDueCampaigns).toHaveBeenCalledTimes(1);
   });
 

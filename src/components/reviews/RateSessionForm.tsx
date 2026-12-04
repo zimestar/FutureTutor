@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/Button";
 import { submitReviewAction } from "@/lib/actions/reviews";
 
 /** RATINGS1 — five tappable stars and an optional private comment. */
-export function RateSessionForm({ bookingId, tutorFirstName }: { bookingId: string; tutorFirstName: string }) {
+export function RateSessionForm({ bookingId, tutorFirstName, initialRating = 0 }: { bookingId: string; tutorFirstName: string; initialRating?: number }) {
   const t = useTranslations("reviews");
   const [state, formAction, pending] = useActionState(submitReviewAction, undefined);
-  const [rating, setRating] = useState(0);
+  const [rating, setRating] = useState(initialRating >= 1 && initialRating <= 5 ? Math.round(initialRating) : 0);
   const [hover, setHover] = useState(0);
 
   if (state?.ok) {

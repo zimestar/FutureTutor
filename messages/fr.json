@@ -1,10 +1,24 @@
 {
+  "reviewRequestEmail": {
+    "subject": "Comment s'est passée votre séance avec {tutor} ?",
+    "preheader": "Un clic sur une étoile : ça prend 10 secondes.",
+    "heading": "Comment s'est passée la séance ?",
+    "greeting": "Bonjour {name},",
+    "greetingNoName": "Bonjour,",
+    "introParent": "{learner} vient d'avoir une séance de {subject} avec {tutor}. Comment ça s'est passé ?",
+    "introSelf": "Vous venez d'avoir une séance de {subject} avec {tutor}. Comment ça s'est passé ?",
+    "tapStar": "Touchez une étoile pour noter la séance",
+    "starTitle": "{count, plural, one {# étoile} other {# étoiles}}",
+    "why": "Votre note aide les autres familles à choisir leur tuteur et aide {tutor} à progresser. Vous pouvez ajouter un commentaire privé pour notre équipe.",
+    "cta": "Noter la séance",
+    "footer": "Vous recevez ce courriel parce qu'une séance réservée sur FutureTutor vient de se terminer. FutureTutor · futuretutor.ca"
+  },
   "reviews": {
-    "prompt": "Comment s'est passée votre séance avec {name} ?",
+    "prompt": "Comment s'est passée votre séance avec {name} ?",
     "starsLabel": "Votre note, de 1 à 5 étoiles",
     "starN": "{count, plural, one {# étoile} other {# étoiles}}",
     "labels": { "1": "Décevant", "2": "Moyen", "3": "Bien", "4": "Très bien", "5": "Excellent" },
-    "commentLabel": "Un mot à ajouter ? (facultatif)",
+    "commentLabel": "Un mot à ajouter ? (facultatif)",
     "commentPrivate": "Seule l'équipe FutureTutor lit ce commentaire. Seules vos étoiles comptent dans la note publique du tuteur.",
     "submit": "Envoyer ma note",
     "sending": "Envoi…",

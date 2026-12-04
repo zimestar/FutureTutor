@@ -3,6 +3,7 @@ import { sweepDueSessionReminders, dispatchSessionNotificationsAfterCommit } fro
 import { processDueCampaigns } from "@/services/emailCampaigns";
 import { sendSessionReportReminders } from "@/services/sessionReports";
 import { dispatchPendingPushNotifications } from "@/services/webPush";
+import { sweepReviewRequests } from "@/services/tutorReviews";
 
 /**
  * PROD-SESSION-NOTIFICATIONS1 — same shared-secret liveness-sweep pattern
@@ -75,5 +76,11 @@ export async function POST(request: Request) {
     return null;
   });
 
-  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns, sessionReports, push });
+  // RATINGS1 — one "rate your session" ask per completed session and rater.
+  const reviewRequests = await sweepReviewRequests().catch((error) => {
+    console.error("[reviews] request sweep failed", error instanceof Error ? error.message : String(error));
+    return null;
+  });
+
+  return NextResponse.json({ ok: true, reminders: { bookingsTouched: reminders.bookingIds.length }, campaigns, sessionReports, push, reviewRequests });
 }
