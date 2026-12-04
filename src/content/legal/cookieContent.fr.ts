@@ -8,7 +8,7 @@ import type { LegalDocumentContent } from "./types";
  * témoins », déjà référencée depuis la Politique de confidentialité). */
 export const cookieContentFr: LegalDocumentContent = {
   effectiveDate: "30 août 2026",
-  lastUpdated: "1er décembre 2026",
+  lastUpdated: "4 décembre 2026",
   sections: [
     {
       number: 1,
@@ -349,6 +349,10 @@ export const cookieContentFr: LegalDocumentContent = {
         {
           type: "p",
           text: "Les données de PostHog sont traitées par PostHog, Inc. sur des serveurs situés à l'extérieur du Canada, dans l'Union européenne. Les visiteurs qui avaient déjà consenti à l'analytique sont consultés de nouveau avant que PostHog soit activé pour eux, et peuvent refuser ou retirer leur consentement en tout temps au moyen des préférences de témoins de la page Politique sur les témoins.",
+        },
+        {
+          type: "p",
+          text: "Lorsqu'un visiteur arrive par un lien suivi de FutureTutor (une adresse web contenant des étiquettes de campagne utm_, par exemple un lien partagé dans un groupe WhatsApp ou une publicité), FutureTutor conserve ces étiquettes dans un témoin interne nommé ft_src pendant au plus 90 jours. Ce témoin ne contient que les étiquettes de campagne écrites dans le lien de FutureTutor et la première page visitée, jamais un identifiant, et il n'est communiqué à aucun tiers. Si le visiteur crée ensuite un compte, ces étiquettes sont enregistrées avec le compte afin que FutureTutor sache quelle invitation ou campagne l'a amené ; elles ne sont visibles que par les administrateurs de FutureTutor. Le visiteur peut supprimer ce témoin à tout moment dans les réglages de son navigateur.",
         },
         {
           type: "p",

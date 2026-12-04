@@ -30,8 +30,8 @@ describe("Cookie Policy content — FG-LEGAL1C", () => {
   });
 
   it("COOKIE-05: has the real Last Updated date", () => {
-    expect(cookieContentEn.lastUpdated).toBe("December 1, 2026");
-    expect(cookieContentFr.lastUpdated).toBe("1er décembre 2026");
+    expect(cookieContentEn.lastUpdated).toBe("December 4, 2026");
+    expect(cookieContentFr.lastUpdated).toBe("4 décembre 2026");
   });
 
   it("COOKIE_POLICY_VERSION matches the Effective Date convention", () => {

@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { routing } from "@/i18n/routing";
 import { canAccessSection, homePathForRole } from "@/lib/authorization";
 import { canonicalWwwRedirectForHost } from "@/lib/canonicalHost";
+import { SIGNUP_SOURCE_COOKIE, SIGNUP_SOURCE_MAX_AGE_SECONDS, serializeSignupSource, signupSourceFromLanding } from "@/lib/signupAttribution";
 
 const intlMiddleware = createMiddleware(routing);
 const locales: readonly string[] = routing.locales;
@@ -60,7 +61,24 @@ export const proxy = auth((req) => {
     }
   }
 
-  return intlMiddleware(req);
+  const response = intlMiddleware(req);
+
+  // SIGNUP-SOURCE1 — remember the first tracked link (utm_*) a visitor came
+  // from, so a later signup can record its source. First touch wins.
+  if (req.nextUrl.searchParams.has("utm_source") && !req.cookies.has(SIGNUP_SOURCE_COOKIE)) {
+    const source = signupSourceFromLanding(req.nextUrl.searchParams, pathname);
+    if (source) {
+      response.cookies.set(SIGNUP_SOURCE_COOKIE, serializeSignupSource(source), {
+        maxAge: SIGNUP_SOURCE_MAX_AGE_SECONDS,
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+      });
+    }
+  }
+
+  return response;
 });
 
 export const config = {

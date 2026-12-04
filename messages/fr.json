@@ -2289,6 +2289,16 @@
         "overdue": "En retard (plus de 24 h)",
         "cta": "Traiter les demandes"
       },
+      "signupSources": {
+        "title": "Inscriptions par lien suivi",
+        "empty": "Aucune inscription venue d’un lien suivi sur la période.",
+        "campaign": "Campagne",
+        "source": "Source",
+        "content": "Groupe / contenu",
+        "families": "Familles",
+        "tutors": "Tuteurs",
+        "view": "Voir"
+      },
       "campaigns": {
         "title": "Demandes par campagne et par source",
         "empty": "Aucune demande issue d'une campagne sur la période.",
@@ -3088,7 +3098,9 @@
         "deactivated": "Désactivé",
         "apply": "Appliquer les filtres",
         "empty": "Aucun utilisateur ne correspond à ces filtres.",
-        "unnamed": "Utilisateur sans nom"
+        "unnamed": "Utilisateur sans nom",
+        "signupSource": "Arrivé via {source}",
+        "campaignFilter": "Filtré sur la campagne « {campaign} »"
       }
     },
     "tutors": {

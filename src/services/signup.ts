@@ -1,6 +1,7 @@
 import "server-only";
 import type { PrismaClient, Prisma } from "@/generated/prisma/client";
 import { closedBetaOnlineOnlyActive } from "@/lib/closedBetaConfig";
+import type { SignupSource } from "@/lib/signupAttribution";
 
 /**
  * Phase H.3 — the atomic User+profile creation core shared by every signup
@@ -50,10 +51,12 @@ export interface CreateUserForSignupInput {
   termsAcceptedLocale?: string;
   /** CAMPAIGNS1 — the optional, never pre-checked newsletter box (CASL express consent). */
   marketingEmailOptIn?: boolean;
+  /** SIGNUP-SOURCE1 — first tracked link (utm_*) the browser arrived from, if any. */
+  signupSource?: SignupSource | null;
 }
 
 export async function createUserForSignup(client: SignupClient, input: CreateUserForSignupInput) {
-  const { firstName, lastName, email, passwordHash, role, dateOfBirth, province, tutorSlug, termsAcceptedAt, termsAcceptedVersion, termsAcceptedLocale, marketingEmailOptIn } = input;
+  const { firstName, lastName, email, passwordHash, role, dateOfBirth, province, tutorSlug, termsAcceptedAt, termsAcceptedVersion, termsAcceptedLocale, marketingEmailOptIn, signupSource } = input;
   const name = `${firstName} ${lastName}`;
 
   let profileData;
@@ -107,6 +110,15 @@ export async function createUserForSignup(client: SignupClient, input: CreateUse
       // TUTOR-PIPELINE1 — the signup language is the first known preference.
       preferredLocale: termsAcceptedLocale,
       ...(marketingEmailOptIn ? { marketingEmailOptInAt: new Date(), marketingEmailOptInSource: "signup" } : {}),
+      ...(signupSource
+        ? {
+            signupUtmSource: signupSource.source,
+            signupUtmMedium: signupSource.medium,
+            signupUtmCampaign: signupSource.campaign,
+            signupUtmContent: signupSource.content,
+            signupLandingPath: signupSource.landingPath,
+          }
+        : {}),
       ...profileData,
     },
   });

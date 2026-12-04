@@ -2289,6 +2289,16 @@
         "overdue": "Overdue (over 24 h)",
         "cta": "Handle requests"
       },
+      "signupSources": {
+        "title": "Signups by tracked link",
+        "empty": "No signups from a tracked link in this period.",
+        "campaign": "Campaign",
+        "source": "Source",
+        "content": "Group / content",
+        "families": "Families",
+        "tutors": "Tutors",
+        "view": "View"
+      },
       "campaigns": {
         "title": "Requests by campaign and source",
         "empty": "No campaign requests in this period.",
@@ -3088,7 +3098,9 @@
         "deactivated": "Deactivated",
         "apply": "Apply filters",
         "empty": "No users match these filters.",
-        "unnamed": "Unnamed user"
+        "unnamed": "Unnamed user",
+        "signupSource": "Came via {source}",
+        "campaignFilter": "Filtered on campaign “{campaign}”"
       }
     },
     "tutors": {

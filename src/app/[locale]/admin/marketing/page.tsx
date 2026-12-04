@@ -136,6 +136,31 @@ export default async function AdminMarketingPage({ params, searchParams }: { par
         </section>
       </div>
 
+      <section className="mt-6 rounded-2xl border border-border bg-white p-6" aria-labelledby="signup-sources-title">
+        <h2 id="signup-sources-title" className="text-lg font-bold text-navy">{t("signupSources.title")}</h2>
+        {data.signupSources.length === 0 ? (
+          <p className="mt-2 text-sm text-text-secondary">{t("signupSources.empty")}</p>
+        ) : (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-text-secondary"><th className="py-1 font-medium">{t("signupSources.source")}</th><th className="py-1 font-medium">{t("signupSources.campaign")}</th><th className="py-1 font-medium">{t("signupSources.content")}</th><th className="py-1 text-right font-medium">{t("signupSources.families")}</th><th className="py-1 text-right font-medium">{t("signupSources.tutors")}</th><th className="py-1" /></tr></thead>
+              <tbody>
+                {data.signupSources.map((row) => (
+                  <tr key={`${row.source}-${row.campaign}-${row.content}`} className="border-t border-border">
+                    <td className="py-1.5 text-navy">{row.source}</td>
+                    <td className="py-1.5 text-navy">{row.campaign ?? "—"}</td>
+                    <td className="py-1.5 text-navy">{row.content ?? "—"}</td>
+                    <td className="py-1.5 text-right font-bold text-navy">{row.families}</td>
+                    <td className="py-1.5 text-right font-bold text-navy">{row.tutors}</td>
+                    <td className="py-1.5 text-right">{row.campaign && <a href={`/${locale}/admin/users?campaign=${encodeURIComponent(row.campaign)}`} className="font-semibold text-blue hover:underline">{t("signupSources.view")}</a>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-border bg-white p-6" aria-labelledby="promo-title">
           <h2 id="promo-title" className="text-lg font-bold text-navy">{t("promotions.title")}</h2>

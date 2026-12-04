@@ -123,6 +123,15 @@ model User {
   marketingEmailOptInSource String?
   marketingEmailOptOutAt    DateTime?
 
+  // SIGNUP-SOURCE1 — first tracked link (utm_*) the person arrived from
+  // before creating the account (first touch, kept 90 days in a cookie).
+  // Null for direct visits and for accounts created before this existed.
+  signupUtmSource   String?
+  signupUtmMedium   String?
+  signupUtmCampaign String?
+  signupUtmContent  String?
+  signupLandingPath String?
+
   accounts                        Account[]
   sessions                        Session[]
   studentProfile                  StudentProfile?

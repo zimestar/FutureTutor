@@ -10,7 +10,7 @@ export const COOKIE_POLICY_VERSION = "2026-11-30";
 
 export const cookieContentEn: LegalDocumentContent = {
   effectiveDate: "August 30, 2026",
-  lastUpdated: "December 1, 2026",
+  lastUpdated: "December 4, 2026",
   sections: [
     {
       number: 1,
@@ -351,6 +351,10 @@ export const cookieContentEn: LegalDocumentContent = {
         {
           type: "p",
           text: "PostHog data is processed by PostHog, Inc. on servers located outside Canada, in the European Union. Visitors who previously consented to analytics are asked again before PostHog is activated for them, and may decline or withdraw consent at any time through the cookie preferences on the Cookie Policy page.",
+        },
+        {
+          type: "p",
+          text: "When a visitor arrives from a tracked FutureTutor link (a web address containing utm_ campaign labels, for example a link shared in a WhatsApp group or an advertisement), FutureTutor stores those labels in a first-party cookie named ft_src for up to 90 days. The cookie contains only the campaign labels written in FutureTutor's own link and the page first visited, never an identifier, and is not shared with any third party. If the visitor then creates an account, these labels are saved with the account so FutureTutor knows which invitation or campaign brought it; they are visible only to FutureTutor administrators. Visitors can delete this cookie at any time in their browser settings.",
         },
         {
           type: "p",

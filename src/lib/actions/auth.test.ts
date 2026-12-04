@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => {
   return {
     findUnique: vi.fn(),
     createUserForSignup: vi.fn(),
+    cookies: vi.fn(async () => ({ get: (): { value: string } | undefined => undefined })),
     signIn: vi.fn(),
     signOut: vi.fn(),
     redirect: vi.fn(),
@@ -36,7 +37,7 @@ const mocks = vi.hoisted(() => {
 // to "always allowed" so every pre-existing test's behavior is unchanged;
 // see the "BETA-OPS1 rate limiting" describe blocks below for the
 // rate-limited branch.
-vi.mock("next/headers", () => ({ headers: vi.fn().mockResolvedValue(new Headers()) }));
+vi.mock("next/headers", () => ({ headers: vi.fn().mockResolvedValue(new Headers()), cookies: mocks.cookies }));
 vi.mock("@/lib/rateLimit", () => ({
   checkActionRateLimit: mocks.checkActionRateLimit,
   getClientIp: vi.fn().mockReturnValue(null),
@@ -354,6 +355,22 @@ describe("registerAction — BETA-AGE1 Student age-of-majority gate", () => {
       expect.anything(),
       expect.objectContaining({ role: "PARENT", province: undefined })
     );
+  });
+
+  it("SIGNUP-SOURCE1: records the tracked link the visitor arrived from", async () => {
+    mocks.createUserForSignup.mockResolvedValue({ id: "parent-user", email: "parent.qa@futuretutor.local" });
+    mocks.cookies.mockResolvedValueOnce({ get: () => ({ value: '{"s":"whatsapp","m":"social","c":"parents_whatsapp","t":"groupe_a","p":"/fr/immersion"}' }) });
+    await registerAction(undefined, parentForm());
+    expect(mocks.createUserForSignup).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ signupSource: { source: "whatsapp", medium: "social", campaign: "parents_whatsapp", content: "groupe_a", landingPath: "/fr/immersion" } })
+    );
+  });
+
+  it("SIGNUP-SOURCE1: a direct visit records no source", async () => {
+    mocks.createUserForSignup.mockResolvedValue({ id: "parent-user", email: "parent.qa@futuretutor.local" });
+    await registerAction(undefined, parentForm());
+    expect(mocks.createUserForSignup).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ signupSource: null }));
   });
 
   // TUTOR-AGE1 — tutors give a date of birth and province; minors are refused.

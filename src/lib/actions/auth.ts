@@ -3,7 +3,7 @@
 import { attachReferralOnSignup } from "@/services/tutorReferrals";
 import { attachFamilyReferralOnSignup } from "@/services/familyReferrals";
 import bcrypt from "bcryptjs";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { signIn, signOut } from "@/lib/auth";
@@ -38,6 +38,16 @@ import { resolveSendVerificationEmail } from "@/lib/email/sendVerificationEmail"
 import { isEligibleForSelfManagedSignup, isOfAgeOfMajority, type CanadianProvinceCode } from "@/lib/studentAgePolicy";
 
 import { TERMS_VERSION } from "@/content/legal/termsContent.en";
+import { parseSignupSource, SIGNUP_SOURCE_COOKIE, type SignupSource } from "@/lib/signupAttribution";
+
+/** SIGNUP-SOURCE1 — the first tracked link this browser arrived from, if any. Never blocks signup. */
+async function readSignupSource(): Promise<SignupSource | null> {
+  try {
+    return parseSignupSource((await cookies()).get(SIGNUP_SOURCE_COOKIE)?.value);
+  } catch {
+    return null;
+  }
+}
 
 type RegisterField = "firstName" | "lastName" | "email" | "password" | "role" | "dateOfBirth" | "province" | "termsAccepted";
 
@@ -150,6 +160,7 @@ export async function registerAction(
       termsAcceptedVersion: TERMS_VERSION,
       termsAcceptedLocale: locale,
       marketingEmailOptIn: formData.get("marketingOptIn") === "true",
+      signupSource: await readSignupSource(),
     });
   } catch (error) {
     logAuthFailure("user-profile-create", error);

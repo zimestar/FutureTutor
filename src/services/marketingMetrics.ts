@@ -31,6 +31,8 @@ export interface MarketingOverview {
   matchingLeads: { created: PeriodValue; directoryForm: number; quickMatchNoTutor: number; stillNew: number; overdue: number };
   /** IMMERSION1 — leads from campaign landing pages, by campaign and UTM source (from the audit trail). */
   campaignLeads: { campaign: string; source: string; count: number }[];
+  /** SIGNUP-SOURCE1 — accounts created in the period from a tracked link, by source/campaign/content. */
+  signupSources: { source: string; campaign: string | null; content: string | null; families: number; tutors: number }[];
   promotions: { redemptions: PeriodValue; discountCents: number; topCodes: { code: string; uses: number }[] };
   referrals: { familySignups: PeriodValue; familyQualified: number; tutorInvites: PeriodValue; tutorQualified: number };
   weekly: { weekStart: string; families: number; firstPayments: number }[];
@@ -61,7 +63,7 @@ export async function getMarketingOverview(params: { periodDays?: number; now?: 
     recentSignups, leadsNow, leadsBefore, leadsBySource, leadsNew, leadsOverdue,
     redemptionsNow, redemptionsBefore, redemptionStats, topCodes,
     famRefNow, famRefBefore, famQualified, tutRefNow, tutRefBefore, tutQualified,
-    weeklyFamilies, campaignLeadRows,
+    weeklyFamilies, campaignLeadRows, signupSourceRows,
   ] = await Promise.all([
     countUsers(FAMILY_ROLES, inPeriod),
     countUsers(FAMILY_ROLES, inPrevious),
@@ -89,6 +91,7 @@ export async function getMarketingOverview(params: { periodDays?: number; now?: 
     db.tutorReferral.count({ where: { status: { in: ["QUALIFIED", "REWARDED"] }, qualifiedAt: inPeriod } }),
     db.user.findMany({ where: { role: { in: FAMILY_ROLES as never }, createdAt: { gte: weeksStart, lt: to } }, select: { createdAt: true } }),
     db.auditLog.findMany({ where: { action: "matching_lead.created", createdAt: inPeriod }, select: { metadata: true } }),
+    db.user.groupBy({ by: ["signupUtmSource", "signupUtmCampaign", "signupUtmContent", "role"], where: { createdAt: inPeriod, signupUtmSource: { not: null } }, _count: true }),
   ]);
 
   const firstPaidAt = new Map(firstPayments.map((row) => [row.payerUserId, row._min.capturedAt as Date]));
@@ -121,6 +124,16 @@ export async function getMarketingOverview(params: { periodDays?: number; now?: 
     campaignCounts.set(key, entry);
   }
   const campaignLeads = [...campaignCounts.values()].sort((a, b) => b.count - a.count);
+  const signupSourceMap = new Map<string, MarketingOverview["signupSources"][number]>();
+  for (const row of signupSourceRows) {
+    if (!row.signupUtmSource) continue;
+    const key = `${row.signupUtmSource}|${row.signupUtmCampaign ?? ""}|${row.signupUtmContent ?? ""}`;
+    const entry = signupSourceMap.get(key) ?? { source: row.signupUtmSource, campaign: row.signupUtmCampaign, content: row.signupUtmContent, families: 0, tutors: 0 };
+    if (row.role === "TUTOR") entry.tutors += row._count;
+    else if ((FAMILY_ROLES as readonly string[]).includes(row.role)) entry.families += row._count;
+    signupSourceMap.set(key, entry);
+  }
+  const signupSources = [...signupSourceMap.values()].sort((a, b) => b.families + b.tutors - (a.families + a.tutors));
   const bySource = (source: string) => leadsBySource.find((r) => r.source === source)?._count ?? 0;
 
   return {
@@ -141,6 +154,7 @@ export async function getMarketingOverview(params: { periodDays?: number; now?: 
     },
     referrals: { familySignups: { current: famRefNow, previous: famRefBefore }, familyQualified: famQualified, tutorInvites: { current: tutRefNow, previous: tutRefBefore }, tutorQualified: tutQualified },
     campaignLeads,
+    signupSources,
     weekly,
   };
 }
