@@ -52,7 +52,18 @@ export function TutorWorkAuthorizationCard({
       <form action={action} className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <label className="block text-sm font-semibold text-navy">
           {t("question")}
-          <Select name="workAuthorizationStatus" required className="mt-1.5" value={value} onChange={(e) => setValue(e.target.value)}>
+          <Select
+            name="workAuthorizationStatus"
+            required
+            className="mt-1.5"
+            value={value}
+            onChange={(e) => {
+              setValue(e.target.value);
+              // Save as soon as an answer is picked: a forgotten "Save" click
+              // used to leave an uploaded proof without a declared status.
+              if (e.target.value && e.target.value !== saved) e.currentTarget.form?.requestSubmit();
+            }}
+          >
             <option value="" disabled>{t("choose")}</option>
             {WORK_AUTHORIZATION_OPTIONS.map((option) => (
               <option key={option} value={option}>{t(`options.${option}`)}</option>

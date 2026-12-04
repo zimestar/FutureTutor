@@ -3781,7 +3781,8 @@
       "cannotModify": "Ce document ne peut plus être modifié.",
       "replaceFailed": "Le document n'a pas pu être téléversé. Votre document précédent a été conservé.",
       "storage": "Le document n'a pas pu être téléversé. Veuillez réessayer.",
-      "generic": "Une erreur est survenue. Veuillez réessayer."
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "declareWorkAuthorizationFirst": "Répondez d'abord à la question « Avez-vous le droit de travailler au Canada ? » plus haut, puis téléversez votre preuve."
     }
   },
   "tutorTraining": {

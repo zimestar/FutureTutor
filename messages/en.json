@@ -3781,7 +3781,8 @@
       "cannotModify": "This document can no longer be changed.",
       "replaceFailed": "The document could not be uploaded. Your previous document was preserved.",
       "storage": "The document could not be uploaded. Please try again.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "declareWorkAuthorizationFirst": "First answer “Do you have the right to work in Canada?” above, then upload your proof."
     }
   },
   "tutorTraining": {

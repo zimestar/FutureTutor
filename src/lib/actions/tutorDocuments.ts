@@ -63,6 +63,12 @@ export async function uploadDocumentAction(
   if (!(file instanceof File) || file.size === 0) {
     return { error: t("invalidInput") };
   }
+  // A proof of the right to work only counts with a saved declaration of
+  // which status it proves; ask for the answer first so the two never drift.
+  if (type === "WORK_AUTHORIZATION") {
+    const declared = await db.tutorProfile.findUnique({ where: { id: tutorProfile.id }, select: { workAuthorizationStatus: true } });
+    if (!declared?.workAuthorizationStatus) return { error: t("declareWorkAuthorizationFirst") };
+  }
 
   const existingCount = await db.tutorDocument.count({ where: { tutorProfileId: tutorProfile.id } });
   if (existingCount >= MAX_DOCUMENTS_PER_TUTOR) return { error: t("tooManyDocuments") };
