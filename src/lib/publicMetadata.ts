@@ -8,6 +8,7 @@ export function publicPageMetadata({
   title,
   description,
   index = true,
+  image,
 }: {
   locale: string;
   path: string;
@@ -19,7 +20,10 @@ export function publicPageMetadata({
    * shouldn't surface as search results — standard practice, not a security
    * boundary (real access control is unchanged, server-side auth). */
   index?: boolean;
+  /** A page-specific share card (e.g. a campaign landing page); defaults to the brand card. */
+  image?: { url: string; width: number; height: number; alt?: string };
 }): Metadata {
+  const og = image ?? { ...ogImageFor(locale), alt: site.name };
   const normalizedPath = path === "/" ? "" : path;
   const localizedPath = `/${locale}${normalizedPath}`;
   return {
@@ -46,8 +50,8 @@ export function publicPageMetadata({
       siteName: site.name,
       title,
       description,
-      images: [{ url: ogImageFor(locale).url, width: ogImageFor(locale).width, height: ogImageFor(locale).height, alt: site.name }],
+      images: [{ url: og.url, width: og.width, height: og.height, alt: og.alt ?? site.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImageFor(locale).url] },
+    twitter: { card: "summary_large_image", title, description, images: [og.url] },
   };
 }

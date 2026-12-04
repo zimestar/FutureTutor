@@ -21,7 +21,13 @@ import { publicPageMetadata } from "@/lib/publicMetadata";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "immersionPage" });
-  return publicPageMetadata({ locale, path: "/immersion", title: t("metaTitle"), description: t("metaDescription") });
+  return publicPageMetadata({
+    locale,
+    path: "/immersion",
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    image: { url: `/images/og-immersion-${locale === "en" ? "en" : "fr"}.jpg`, width: 1200, height: 630, alt: t("metaTitle") },
+  });
 }
 
 /** Weeks left before the late-January exam period, never below 1. */
