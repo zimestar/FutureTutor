@@ -69,6 +69,8 @@ export interface AnalyticsEventPropertiesMap {
   welcome_chat_message_sent: { locale?: Locale; user_intent?: UserIntent };
   /** A visitor left their email for the team to answer. */
   welcome_chat_contact_left: { locale?: Locale; user_intent?: UserIntent };
+  /** A visitor sent a tutor request through a campaign lead form (Google Ads conversion). Never the form contents. */
+  lead_submitted: { locale?: Locale; lead_source: "immersion" };
 }
 
 export type AnalyticsEventName = keyof AnalyticsEventPropertiesMap;

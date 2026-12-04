@@ -42,7 +42,7 @@ export function ImmersionLeadForm() {
   }, [state]);
 
   useEffect(() => {
-    if (state?.sent) trackEvent("signup_started", { locale, user_intent: "find_tutor" });
+    if (state?.sent) trackEvent("lead_submitted", { locale, lead_source: "immersion" });
   }, [state?.sent, locale]);
 
   if (state?.sent) {

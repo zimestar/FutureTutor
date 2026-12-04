@@ -46,6 +46,7 @@ const eventNames: (keyof AnalyticsEventPropertiesMap)[] = [
   "welcome_chat_opened",
   "welcome_chat_message_sent",
   "welcome_chat_contact_left",
+  "lead_submitted",
 ];
 
 describe("AnalyticsEventPropertiesMap — no GA4-reserved event names", () => {
