@@ -6182,6 +6182,11 @@
       "opened": "Opened",
       "clicked": "Clicked",
       "bounced": "Bounced",
+      "peopleTitle": "Who opened?",
+      "peopleSummary": "{opened} opened · {notOpened} not opened yet",
+      "colRecipient": "Recipient",
+      "colLanguage": "Language",
+      "notOpened": "Not opened yet",
       "statsNote": "Opens are approximate: some mail apps block images. Figures update over the following minutes.",
       "failures": "{count} failed delivery(ies)"
     },

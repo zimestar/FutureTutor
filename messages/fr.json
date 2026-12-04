@@ -6182,6 +6182,11 @@
       "opened": "Ouverts",
       "clicked": "Clics",
       "bounced": "Rebonds",
+      "peopleTitle": "Qui a ouvert ?",
+      "peopleSummary": "{opened} ouverture(s) · {notOpened} pas encore ouvert(s)",
+      "colRecipient": "Destinataire",
+      "colLanguage": "Langue",
+      "notOpened": "Pas encore ouvert",
       "statsNote": "Les ouvertures sont approximatives : certaines boîtes courriel bloquent les images. Les chiffres se mettent à jour au fil des minutes.",
       "failures": "{count} envoi(s) en échec"
     },

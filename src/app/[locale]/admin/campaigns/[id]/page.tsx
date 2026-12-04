@@ -63,11 +63,19 @@ export default async function CampaignPage({ params }: { params: Promise<{ local
   // SENDING / SENT — read-only report.
   const intl = locale === "fr" ? "fr-CA" : "en-CA";
   const dateTime = new Intl.DateTimeFormat(intl, { dateStyle: "long", timeStyle: "short", timeZone: CAMPAIGN_TIME_ZONE });
-  const [byLocale, failures, statsMap] = await Promise.all([
+  const [byLocale, failures, statsMap, people] = await Promise.all([
     db.emailCampaignRecipient.groupBy({ by: ["locale"], where: { campaignId: id }, _count: { _all: true } }),
     db.emailCampaignRecipient.findMany({ where: { campaignId: id, status: "FAILED" }, select: { email: true, error: true }, take: 50 }),
     campaignStats([id]),
+    // Who opened / clicked, most engaged first (capped for very large sends).
+    db.emailCampaignRecipient.findMany({
+      where: { campaignId: id },
+      select: { id: true, email: true, firstName: true, locale: true, status: true, openedAt: true, clickedAt: true, bouncedAt: true },
+      orderBy: [{ clickedAt: { sort: "desc", nulls: "last" } }, { openedAt: { sort: "desc", nulls: "last" } }, { email: "asc" }],
+      take: 500,
+    }),
   ]);
+  const shortDate = new Intl.DateTimeFormat(intl, { dateStyle: "medium", timeStyle: "short", timeZone: CAMPAIGN_TIME_ZONE });
   const st = statsMap.get(id)!;
   const previews = (["fr", "en"] as const).flatMap((l) => {
     const chosen = versionFor(content, l);
@@ -121,6 +129,45 @@ export default async function CampaignPage({ params }: { params: Promise<{ local
             </ul>
           </details>
         )}
+      </Surface>
+      <Surface className="mt-6">
+        <h2 className="text-lg font-extrabold text-navy">{t("report.peopleTitle")}</h2>
+        <p className="mt-1 text-sm text-text-secondary">{t("report.peopleSummary", { opened: st.opened, notOpened: Math.max(0, st.sent - st.opened) })}</p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-border text-xs font-bold uppercase tracking-wide text-text-muted">
+                <th className="py-2 pr-3">{t("report.colRecipient")}</th>
+                <th className="py-2 pr-3">{t("report.colLanguage")}</th>
+                <th className="py-2 pr-3">{t("report.opened")}</th>
+                <th className="py-2">{t("report.clicked")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {people.map((p) => (
+                <tr key={p.id} className="border-b border-border/60 last:border-0">
+                  <td className="py-2.5 pr-3">
+                    <span className="font-semibold text-navy">{p.firstName ?? "—"}</span>
+                    <span className="ml-2 text-text-secondary">{p.email}</span>
+                  </td>
+                  <td className="py-2.5 pr-3 uppercase text-text-secondary">{p.locale}</td>
+                  <td className="py-2.5 pr-3">
+                    {p.status === "FAILED" ? (
+                      <Badge variant="outline" className="border-error/40 text-error">{t("report.failed")}</Badge>
+                    ) : p.bouncedAt ? (
+                      <Badge variant="outline" className="border-error/40 text-error">{t("report.bounced")}</Badge>
+                    ) : p.openedAt ? (
+                      <Badge variant="mint">{shortDate.format(p.openedAt)}</Badge>
+                    ) : (
+                      <span className="text-text-muted">{t("report.notOpened")}</span>
+                    )}
+                  </td>
+                  <td className="py-2.5">{p.clickedAt ? <Badge variant="blue">{shortDate.format(p.clickedAt)}</Badge> : <span className="text-text-muted">—</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Surface>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         {previews.map((p) => (
