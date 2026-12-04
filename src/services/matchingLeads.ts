@@ -163,9 +163,17 @@ export type CreateDirectoryLeadResult =
   | { ok: false; reason: "VALIDATION"; field?: string };
 
 /** Public form — a signed-in user or a visitor without an account. */
+/** IMMERSION1 — a landing-page campaign and where the visitor came from (UTM), for the marketing report. */
+export interface LeadCampaign {
+  name: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+}
+
 export async function createDirectoryMatchingLead(
   input: CreateMatchingLeadInput,
-  context: { userId: string | null; locale: string }
+  context: { userId: string | null; locale: string; campaign?: LeadCampaign }
 ): Promise<CreateDirectoryLeadResult> {
   const parsed = createMatchingLeadSchema.safeParse(input);
   if (!parsed.success) {
@@ -191,7 +199,10 @@ export async function createDirectoryMatchingLead(
         tutoringMode: data.tutoringMode,
         city: data.city ?? null,
         availability: data.availability ?? null,
-        message: data.message ?? null,
+        // The team reads the campaign first when calling the family back.
+        message: context.campaign
+          ? [`[${context.campaign.name}${context.campaign.utmSource ? ` · ${context.campaign.utmSource}` : ""}]`, data.message].filter(Boolean).join("\n")
+          : (data.message ?? null),
         locale,
       },
     });
@@ -205,7 +216,7 @@ export async function createDirectoryMatchingLead(
       inAppTitle: IN_APP.fr.adminTitle,
       inAppBody: IN_APP.fr.adminBody(created.contactName),
     });
-    await writeAuditLog({ actorUserId: context.userId, action: "matching_lead.created", entityType: "MatchingLead", entityId: created.id, metadata: { source: created.source } }, tx);
+    await writeAuditLog({ actorUserId: context.userId, action: "matching_lead.created", entityType: "MatchingLead", entityId: created.id, metadata: { source: created.source, ...(context.campaign ? { campaign: context.campaign.name, utmSource: context.campaign.utmSource ?? null, utmMedium: context.campaign.utmMedium ?? null, utmCampaign: context.campaign.utmCampaign ?? null } : {}) } }, tx);
     return created;
   });
 

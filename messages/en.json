@@ -2289,6 +2289,13 @@
         "overdue": "Overdue (over 24 h)",
         "cta": "Handle requests"
       },
+      "campaigns": {
+        "title": "Requests by campaign and source",
+        "empty": "No campaign requests in this period.",
+        "campaign": "Campaign",
+        "source": "Source",
+        "leads": "Requests"
+      },
       "promotions": {
         "title": "Promo codes",
         "summary": "{count} uses this period, {amount} in discounts given.",
@@ -6336,6 +6343,151 @@
       "online-classroom": "The online classroom",
       "become-a-tutor": "Become a tutor",
       "contact": "Contact us"
+    }
+  },
+  "immersionPage": {
+    "metaTitle": "Bilingual tutors for French immersion students in Edmonton",
+    "metaDescription": "Is your child in French immersion? A bilingual tutor helps with homework and January exam prep. Online or in Edmonton.",
+    "hero": {
+      "eyebrow": "French immersion · Edmonton",
+      "titleStart": "Your child is in French immersion?",
+      "titleHighlight": "We've got homework covered.",
+      "description": "Don't speak French? No problem. A bilingual tutor explains the material to your child in French, and keeps you updated in English.",
+      "points": [
+        "Bilingual tutors trained and approved by FutureTutor",
+        "French, math, science and social studies in French, K to Grade 12",
+        "Online, or in person in Edmonton",
+        "No subscription: pay per session, price shown before you pay"
+      ],
+      "countdown": "January exams: only {weeks, plural, one {# week} other {# weeks}} left to prepare"
+    },
+    "form": {
+      "eyebrow": "Free, no commitment",
+      "title": "Get a tutor recommendation",
+      "subtitle": "One minute to fill in, and the team emails you a bilingual tutor match within 24 hours.",
+      "need": "What does your child need?",
+      "needs": {
+        "homework": "Homework",
+        "exams": "Exams",
+        "both": "Both"
+      },
+      "grade": "Grade",
+      "choose": "Choose…",
+      "subject": "Subject",
+      "subjects": {
+        "french": "French",
+        "math": "Math in French",
+        "science": "Science in French",
+        "social": "Social studies in French",
+        "several": "Several subjects"
+      },
+      "name": "Your name",
+      "email": "Your email",
+      "phone": "Phone",
+      "optional": "(optional)",
+      "mode": "Format",
+      "modes": {
+        "online": "Online",
+        "both": "Online or in Edmonton"
+      },
+      "message": "A word about your child",
+      "messagePlaceholder": "E.g. struggling with reading, French exam in January…",
+      "consent": "I agree that FutureTutor may contact me about this request.",
+      "privacy": "Privacy",
+      "submit": "Get my recommendation",
+      "sending": "Sending…",
+      "reassurance": "Your details stay private. No payment at this step.",
+      "invalid": "Please check the form fields and try again.",
+      "rateLimited": "Too many requests sent. Try again shortly, or email us at bonjour@futuretutor.ca.",
+      "sentTitle": "Thank you! Your request is in.",
+      "sentBody": "The FutureTutor team will email you within 24 hours with a bilingual tutor recommendation. A confirmation email is on its way."
+    },
+    "strip": [
+      "Tutors approved after training and an interview",
+      "Secure payment with Stripe",
+      "Exact price shown before you pay"
+    ],
+    "why": {
+      "eyebrow": "Why a bilingual tutor",
+      "title": "Immersion is a gift. Homework can be a puzzle.",
+      "description": "When you don't speak the language of the classroom, evenings can feel helpless. A bilingual tutor bridges the school, your child and you.",
+      "imageAlt": "A parent and child doing homework together",
+      "quote": "Finally, someone who explains it in French.",
+      "items": [
+        {
+          "title": "Explains in French",
+          "text": "The material is covered in the language of the school, with the vocabulary of the class."
+        },
+        {
+          "title": "The Alberta program",
+          "text": "Sessions aligned with what your child sees in class, from Kindergarten to Grade 12."
+        },
+        {
+          "title": "You stay in the loop",
+          "text": "After each session, a short summary: what was covered and what to practise at home."
+        },
+        {
+          "title": "Simply online",
+          "text": "A built-in online classroom: whiteboard and screen sharing, nothing to install."
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Three steps to the right support",
+      "items": [
+        {
+          "title": "Fill in the form",
+          "text": "One minute: your child's grade, subject and need."
+        },
+        {
+          "title": "We recommend a tutor",
+          "text": "Within 24 hours, by email: a bilingual tutor suited to your child."
+        },
+        {
+          "title": "First session",
+          "text": "Book when it suits you, at the price shown before you pay."
+        }
+      ]
+    },
+    "exams": {
+      "eyebrow": "January exams",
+      "title": "Exams are coming fast. Let's start now.",
+      "description": "End-of-semester finals in high school, diploma exams in Grade 12: a few regular sessions starting in December make a real difference, especially for exams written in French.",
+      "weeksLabel": "{weeks, plural, one {week} other {weeks}} until exams",
+      "cta": "Save a spot"
+    },
+    "faqTitle": "Parents' questions",
+    "faq": [
+      {
+        "q": "I don't speak French. Is that a problem?",
+        "a": "Not at all. The tutor works in French with your child and can talk with you in English about progress."
+      },
+      {
+        "q": "Which grades and subjects?",
+        "a": "Kindergarten to Grade 12: French, math, science and social studies taught in French."
+      },
+      {
+        "q": "Online or in person?",
+        "a": "Sessions are mostly online, in our virtual classroom. In-person sessions are possible in Edmonton depending on tutor availability."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "The price depends on the subject and grade. It's shown before you pay, with no subscription or sign-up fee: you pay per session."
+      },
+      {
+        "q": "What if the tutor isn't a good fit?",
+        "a": "Let us know: we'll suggest another tutor."
+      },
+      {
+        "q": "Does the form commit me to anything?",
+        "a": "No. It's free with no commitment: you get a recommendation, and you decide."
+      }
+    ],
+    "cta": {
+      "title": "Give your child a real boost in French",
+      "description": "One minute to fill in the form, a tutor recommendation within 24 hours.",
+      "button": "Get my recommendation"
     }
   }
 }

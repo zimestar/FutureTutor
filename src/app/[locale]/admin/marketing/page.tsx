@@ -118,6 +118,21 @@ export default async function AdminMarketingPage({ params, searchParams }: { par
             <div><dt className="text-text-secondary">{t("leads.overdue")}</dt><dd className={`mt-1 text-xl font-bold ${data.matchingLeads.overdue ? "text-[#b91c1c]" : "text-navy"}`}>{data.matchingLeads.overdue}</dd></div>
           </dl>
           {data.matchingLeads.stillNew > 0 && <Button href="/admin/matching-leads" variant="outline" size="sm" className="mt-4">{t("leads.cta")}</Button>}
+          <div className="mt-6 border-t border-border pt-4">
+            <h3 className="text-sm font-bold text-navy">{t("campaigns.title")}</h3>
+            {data.campaignLeads.length === 0 ? (
+              <p className="mt-2 text-sm text-text-secondary">{t("campaigns.empty")}</p>
+            ) : (
+              <table className="mt-2 w-full text-sm">
+                <thead><tr className="text-left text-text-secondary"><th className="py-1 font-medium">{t("campaigns.campaign")}</th><th className="py-1 font-medium">{t("campaigns.source")}</th><th className="py-1 text-right font-medium">{t("campaigns.leads")}</th></tr></thead>
+                <tbody>
+                  {data.campaignLeads.map((row) => (
+                    <tr key={`${row.campaign}-${row.source}`} className="border-t border-border"><td className="py-1.5 text-navy">{row.campaign}</td><td className="py-1.5 text-navy">{row.source}</td><td className="py-1.5 text-right font-bold text-navy">{row.count}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
         </section>
       </div>
 

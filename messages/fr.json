@@ -2289,6 +2289,13 @@
         "overdue": "En retard (plus de 24 h)",
         "cta": "Traiter les demandes"
       },
+      "campaigns": {
+        "title": "Demandes par campagne et par source",
+        "empty": "Aucune demande issue d'une campagne sur la période.",
+        "campaign": "Campagne",
+        "source": "Source",
+        "leads": "Demandes"
+      },
       "promotions": {
         "title": "Codes promo",
         "summary": "{count} utilisations sur la période, {amount} de rabais accordés.",
@@ -6336,6 +6343,151 @@
       "online-classroom": "La classe en ligne",
       "become-a-tutor": "Devenir tuteur",
       "contact": "Nous joindre"
+    }
+  },
+  "immersionPage": {
+    "metaTitle": "Tuteur bilingue pour élèves en immersion française à Edmonton",
+    "metaDescription": "Votre enfant est en immersion française ? Un tuteur bilingue l'aide avec ses devoirs et le prépare aux examens de janvier. En ligne ou à Edmonton.",
+    "hero": {
+      "eyebrow": "Immersion française · Edmonton",
+      "titleStart": "Votre enfant est en immersion française ?",
+      "titleHighlight": "On s'occupe des devoirs.",
+      "description": "Vous ne parlez pas français ? Aucun souci. Un tuteur bilingue explique la matière à votre enfant en français, et vous tient au courant en anglais.",
+      "points": [
+        "Tuteurs bilingues formés et approuvés par FutureTutor",
+        "Français, maths, sciences et études sociales en français, de la maternelle à la 12e année",
+        "En ligne, ou en personne à Edmonton",
+        "Aucun abonnement : vous payez séance par séance, prix affiché avant de payer"
+      ],
+      "countdown": "Examens de janvier : plus que {weeks, plural, one {# semaine} other {# semaines}} pour se préparer"
+    },
+    "form": {
+      "eyebrow": "Gratuit et sans engagement",
+      "title": "Recevez une proposition de tuteur",
+      "subtitle": "Une minute pour remplir, et l'équipe vous propose un tuteur bilingue par courriel sous 24 h.",
+      "need": "De quoi votre enfant a-t-il besoin ?",
+      "needs": {
+        "homework": "Devoirs",
+        "exams": "Examens",
+        "both": "Les deux"
+      },
+      "grade": "Année scolaire",
+      "choose": "Choisir…",
+      "subject": "Matière",
+      "subjects": {
+        "french": "Français",
+        "math": "Maths en français",
+        "science": "Sciences en français",
+        "social": "Études sociales en français",
+        "several": "Plusieurs matières"
+      },
+      "name": "Votre nom",
+      "email": "Votre courriel",
+      "phone": "Téléphone",
+      "optional": "(facultatif)",
+      "mode": "Format",
+      "modes": {
+        "online": "En ligne",
+        "both": "En ligne ou à Edmonton"
+      },
+      "message": "Un mot sur votre enfant",
+      "messagePlaceholder": "Ex. : difficultés en lecture, examen de français en janvier…",
+      "consent": "J'accepte que FutureTutor me contacte au sujet de cette demande.",
+      "privacy": "Confidentialité",
+      "submit": "Recevoir ma proposition",
+      "sending": "Envoi…",
+      "reassurance": "Vos informations restent confidentielles. Aucun paiement à cette étape.",
+      "invalid": "Vérifiez les champs du formulaire, puis réessayez.",
+      "rateLimited": "Trop de demandes envoyées. Réessayez dans un moment, ou écrivez-nous à bonjour@futuretutor.ca.",
+      "sentTitle": "Merci ! Votre demande est envoyée.",
+      "sentBody": "L'équipe FutureTutor vous écrit sous 24 h avec une proposition de tuteur bilingue. Un courriel de confirmation vient de partir."
+    },
+    "strip": [
+      "Tuteurs approuvés après formation et entrevue",
+      "Paiement sécurisé par Stripe",
+      "Prix exact affiché avant de payer"
+    ],
+    "why": {
+      "eyebrow": "Pourquoi un tuteur bilingue",
+      "title": "L'immersion, c'est une chance. Les devoirs, c'est parfois un casse-tête.",
+      "description": "Quand on ne parle pas la langue de l'école, on se sent démuni le soir venu. Un tuteur bilingue fait le pont entre l'école, votre enfant et vous.",
+      "imageAlt": "Un parent et son enfant font les devoirs ensemble",
+      "quote": "Enfin, quelqu'un qui lui explique en français.",
+      "items": [
+        {
+          "title": "Il explique en français",
+          "text": "La matière est travaillée dans la langue de l'école, avec le vocabulaire de la classe."
+        },
+        {
+          "title": "Le programme de l'Alberta",
+          "text": "Des séances alignées sur ce que votre enfant voit en classe, de la maternelle à la 12e année."
+        },
+        {
+          "title": "Vous restez au courant",
+          "text": "Après chaque séance, un court résumé : ce qui a été travaillé et quoi pratiquer à la maison."
+        },
+        {
+          "title": "En ligne, simplement",
+          "text": "Une classe virtuelle intégrée : tableau, partage d'écran, sans rien installer."
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "Comment ça marche",
+      "title": "Trois étapes, et votre enfant est accompagné",
+      "items": [
+        {
+          "title": "Vous remplissez le formulaire",
+          "text": "Une minute : l'année, la matière et le besoin de votre enfant."
+        },
+        {
+          "title": "On vous propose un tuteur",
+          "text": "Sous 24 h, par courriel : un tuteur bilingue adapté à votre enfant."
+        },
+        {
+          "title": "Première séance",
+          "text": "Vous réservez au moment qui vous convient, au prix affiché avant de payer."
+        }
+      ]
+    },
+    "exams": {
+      "eyebrow": "Examens de janvier",
+      "title": "Les examens arrivent vite. Commençons maintenant.",
+      "description": "Fin de semestre au secondaire, examens de diplôme en 12e année : quelques séances régulières dès décembre font une vraie différence, surtout pour les examens passés en français.",
+      "weeksLabel": "{weeks, plural, one {semaine} other {semaines}} avant les examens",
+      "cta": "Réserver une place"
+    },
+    "faqTitle": "Questions des parents",
+    "faq": [
+      {
+        "q": "Je ne parle pas français. Est-ce un problème ?",
+        "a": "Pas du tout. Le tuteur travaille en français avec votre enfant, et peut échanger avec vous en anglais pour le suivi."
+      },
+      {
+        "q": "Quelles années et quelles matières ?",
+        "a": "De la maternelle à la 12e année : français, maths, sciences et études sociales enseignées en français."
+      },
+      {
+        "q": "En ligne ou en personne ?",
+        "a": "Les séances se font surtout en ligne, dans notre classe virtuelle. En personne, c'est possible à Edmonton selon les disponibilités des tuteurs."
+      },
+      {
+        "q": "Combien ça coûte ?",
+        "a": "Le prix dépend de la matière et de l'année. Il est affiché avant de payer, sans abonnement ni frais d'inscription : vous payez séance par séance."
+      },
+      {
+        "q": "Et si le tuteur ne convient pas ?",
+        "a": "Dites-le-nous : nous vous proposons un autre tuteur."
+      },
+      {
+        "q": "Remplir le formulaire m'engage-t-il ?",
+        "a": "Non. C'est gratuit et sans engagement : vous recevez une proposition, et vous décidez."
+      }
+    ],
+    "cta": {
+      "title": "Donnez à votre enfant un vrai coup de pouce en français",
+      "description": "Une minute pour remplir le formulaire, une proposition de tuteur sous 24 h.",
+      "button": "Recevoir ma proposition"
     }
   }
 }
